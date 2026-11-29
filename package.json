@@ -13,6 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "data:local": "node scripts/import-local-catalog.mjs",
+    "data:static-review": "node scripts/prepare-static-catalog-review.mjs",
+    "preview:static-review": "node scripts/serve-static-catalog-review.mjs",
     "dev:local": "astro dev --host 127.0.0.1",
     "qa:release": "node tests/browser-release.mjs",
     "release:plan": "node scripts/prepare-release.mjs",
