@@ -18,7 +18,7 @@ export function defenseFactor(attack:string,defenders:string[],rule:RuleSet,tera
  if(rule!=='Gen IX'&&(tera!=='None'||ability!=='None'))throw Error('Tera and ability scenarios are supported only in Gen IX mode.');
  const effective=tera==='None'||tera==='Stellar'?defenders:[tera];
  const base=typeFactor(attack,effective,rule);
- if(ignoreAbility)return base;
+ if(ignoreAbility&&ability!=='Prism Armor')return base;
  if(immunities[ability]===attack)return 0;
  if(ability==='Dry Skin'&&attack==='Fire')return base*1.25;
  if((ability==='Thick Fat'&&['Fire','Ice'].includes(attack))||(ability==='Heatproof'&&attack==='Fire'))return base*.5;
