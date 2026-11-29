@@ -32,6 +32,8 @@ try{
     await page.locator('#result .lock-action').first().click();assert.equal(await page.locator('#lock-count').textContent(),'0 locked');
     await page.locator('[data-directory-group="Play"]').click();assert.equal(await page.locator('.related-card:visible').count(),2);
     await page.locator('[data-directory-group="All"]').click();assert.equal(await page.locator('.related-card:visible').count(),12);
+    await page.goto(host+'/?count=3&team=1,2,999');await page.locator('#message').waitFor();assert.match(await page.locator('#message').innerText(),/does not match/);assert.equal(await page.locator('#result .result-card').count(),0);
+    await page.goto(host+'/?count=3&team=1,2,3&traits=bad');assert.match(await page.locator('#message').innerText(),/Invalid shared trait/);assert.equal(await page.locator('#result .result-card').count(),0);
     await page.goto(host+'/?count=3&team=1,2,3');await page.locator('#result .result-card').first().waitFor();assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Emberlyn','Brookfin','Fernwhistle']);
     await page.locator('[data-count="1"]').click();assert.equal(await page.locator('#count').inputValue(),'1');
     await page.locator('#tool-form button[type="submit"]').click();
