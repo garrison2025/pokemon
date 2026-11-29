@@ -1,4 +1,5 @@
 import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog} from '../data/catalog';
+import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
 const id=main?.dataset.tool||'';
@@ -65,5 +66,6 @@ if(autoStatic){
 }
 
 const ivSpecies=document.querySelector<HTMLSelectElement>('#ivSpecies'),ivStat=document.querySelector<HTMLSelectElement>('#ivStat'),baseStat=document.querySelector<HTMLInputElement>('#base'),kind=document.querySelector<HTMLSelectElement>('#kind');
-function syncIV(){if(!ivSpecies||!ivStat||!baseStat||!kind)return;const selected=creatures.find(c=>c.name===ivSpecies.value);const i=['HP','Attack','Defense','Sp. Attack','Sp. Defense','Speed'].indexOf(ivStat.value);baseStat.readOnly=!!selected;kind.disabled=!!selected;if(selected&&i>=0){baseStat.value=String(selected.stats[i]);kind.value=i===0?(selected.speciesId===292?'Fixed 1 HP':'HP'):'Other';}}
-ivSpecies?.addEventListener('change',syncIV);ivStat?.addEventListener('change',syncIV);form?.addEventListener('reset',()=>queueMicrotask(syncIV));syncIV();
+const ivGeneration=document.querySelector<HTMLSelectElement>('#ivGeneration');
+function syncIV(){if(!ivSpecies||!ivStat||!baseStat||!kind)return;const selected=creatures.find(c=>c.name===ivSpecies.value);const i=['HP','Attack','Defense','Sp. Attack','Sp. Defense','Speed'].indexOf(ivStat.value);baseStat.setCustomValidity('');baseStat.readOnly=!!selected;kind.disabled=!!selected;if(selected&&i>=0){try{baseStat.value=String(ivGeneration&&ivGeneration.value!=='Current'?historicalBaseStat(selected,i,Number(ivGeneration.value)):selected.stats[i]);baseStat.setCustomValidity('');}catch(e){baseStat.value='';baseStat.setCustomValidity(e instanceof Error?e.message:String(e));}kind.value=i===0?(selected.speciesId===292?'Fixed 1 HP':'HP'):'Other';}}
+ivGeneration?.addEventListener('change',syncIV);ivSpecies?.addEventListener('change',syncIV);ivStat?.addEventListener('change',syncIV);form?.addEventListener('reset',()=>queueMicrotask(syncIV));syncIV();
