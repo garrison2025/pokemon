@@ -14,7 +14,14 @@ export function csv(text){
 export async function loadCatalog(onProgress=()=>{}){
 const tables={},manifest={};
 let completed=0;
-for(const file of files){const url=base+'data/v2/csv/'+file+'.csv';const response=await fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));tables[file]=data;manifest[file]={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);}
+// Bounded concurrent batches; preserve source order in manifest and publish nothing until all files validate.
+for(let i=0;i<files.length;i+=4){
+ const batch=files.slice(i,i+4);
+ const downloaded=await Promise.all(batch.map(async file=>{
+  const url=base+'data/v2/csv/'+file+'.csv';const response=await fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));const entry={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);return {file,data,entry};
+ }));
+ for(const {file,data,entry} of downloaded){tables[file]=data;manifest[file]=entry;}
+}
 const licenceResponse=await fetch(base+'LICENSE.md',{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(licenceResponse.ok);const license=await licenceResponse.text();assert.ok(license.includes('Pokémon character names are trademarks'));manifest.license={url:base+'LICENSE.md',sha256:await hash(new TextEncoder().encode(license))};
 onProgress(++completed,files.length+1);
 const byId=rows=>new Map(rows.map(r=>[Number(r.id),r]));
