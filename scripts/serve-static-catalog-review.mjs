@@ -6,12 +6,12 @@ import {pathToFileURL} from 'node:url';
 export async function serveStaticReview(port=0,directory='.private-static-review/site'){
  const root=resolve(directory);
  const lines=(await readFile(join(root,'_headers'),'utf8')).split(/\r?\n/);
- const headers={},dataHeaders={};let scope='';
+ const headers={},dataHeaders={},provenanceHeaders={};let scope='';
  for(const line of lines){
   if(!line.trim()||line.trim().startsWith('#'))continue;
   if(/^\S/.test(line)){scope=line.trim();continue;}
   const p=line.trim(),i=p.indexOf(':');if(i<0)continue;
-  const target=scope==='/*'?headers:scope==='/data/*'?dataHeaders:null;
+  const target=scope==='/*'?headers:scope==='/data/pokemon-*'?dataHeaders:scope==='/data/provenance.json'?provenanceHeaders:null;
   if(target)target[p.slice(0,i).trim()]=p.slice(i+1).trim();
  }
  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
@@ -21,7 +21,7 @@ export async function serveStaticReview(port=0,directory='.private-static-review
   let file=resolve(root,'.'+p);if(file!==root&&!file.startsWith(root+'/'))throw Error('Invalid path');
   if(p.endsWith('/'))file=join(file,'index.html');
   const body=await readFile(file);
-  res.writeHead(200,{...headers,...(p.startsWith('/data/')?dataHeaders:{}),'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':/^\/data\/pokemon-(catalog|evolution)-/.test(p)?'public, max-age=31536000, immutable':'no-store','Content-Length':body.length});
+  res.writeHead(200,{...headers,...(p.startsWith('/data/pokemon-')?dataHeaders:p==='/data/provenance.json'?provenanceHeaders:{}),'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':/^\/data\/pokemon-(catalog|evolution)-/.test(p)?'public, max-age=31536000, immutable':'no-store','Content-Length':body.length});
   res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(404,headers);res.end('Not found');}});
  await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',ok);});
