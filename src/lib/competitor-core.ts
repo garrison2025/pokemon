@@ -1,10 +1,31 @@
 import type {Creature} from '../data/catalog';
 import {types} from './engine.ts';
+// Explicit form aliases checked against Showdown v0.11.11's Pokédex.
+const showdownAliases:Record<string,string>={
+ 'frillish-male':'Frillish','jellicent-male':'Jellicent','pyroar-male':'Pyroar',
+ 'minior-red-meteor':'Minior-Meteor','indeedee-male':'Indeedee','basculegion-male':'Basculegion','oinkologne-male':'Oinkologne',
+ 'maushold-family-of-four':'Maushold-Four','squawkabilly-green-plumage':'Squawkabilly',
+ 'raticate-totem-alola':'Raticate-Alola-Totem','marowak-totem':'Marowak-Alola-Totem',
+ 'mimikyu-totem-disguised':'Mimikyu-Totem','mimikyu-totem-busted':'Mimikyu-Busted-Totem',
+ 'darmanitan-galar-standard':'Darmanitan-Galar','indeedee-female':'Indeedee-F','basculegion-female':'Basculegion-F','oinkologne-female':'Oinkologne-F',
+ 'tauros-paldea-combat-breed':'Tauros-Paldea-Combat','tauros-paldea-blaze-breed':'Tauros-Paldea-Blaze','tauros-paldea-aqua-breed':'Tauros-Paldea-Aqua',
+ 'maushold-family-of-three':'Maushold','squawkabilly-blue-plumage':'Squawkabilly-Blue','squawkabilly-yellow-plumage':'Squawkabilly-Yellow','squawkabilly-white-plumage':'Squawkabilly-White',
+ 'meowstic-male-mega':'Meowstic-M-Mega','meowstic-female-mega':'Meowstic-F-Mega',
+ ...Object.fromEntries(['original','hoenn','sinnoh','unova','kalos','alola','partner','world'].map(x=>['pikachu-'+x+'-cap','Pikachu-'+x[0].toUpperCase()+x.slice(1)]))
+};
+export function showdownSpecies(c:Creature){
+ const identifier=c.identifier;
+ if(!identifier)throw Error('Load real game data before exporting a roster.');
+ if(Object.hasOwn(showdownAliases,identifier))return showdownAliases[identifier];
+ if(/^(?:koraidon-|miraidon-|zygarde-(?:10|50)-power-construct$|rockruff-own-tempo$|minior-(?!red-)[a-z]+-meteor$)/.test(identifier))throw Error('Exact Showdown form mapping unavailable for '+c.name+'. Choose a different form.');
+ // Showdown normalizes identifiers and resolves known aliases itself.
+ return c.isDefault===true&&c.identifier===c.name.toLowerCase()?c.name:identifier;
+}
 export function showdownRoster(team:Creature[],traits:(c:Creature)=>{shiny:boolean;sex:string;nature:string;ability:string}){
  if(!team.length||team.length>6||team.some(c=>!c.identifier))throw Error('Load real game data before exporting a species roster.');
  return team.map(c=>{
   // Display names can contain a parenthesized form; Showdown uses a hyphen suffix.
-  const name=c.name.replace(/ \(([^()]+)\)$/,'-$1');
+  const name=showdownSpecies(c);
   const t=traits(c);
   return [name+(['Male','Female'].includes(t.sex)?' ('+t.sex[0]+')':''),...(t.ability&&t.ability!=='Unknown'&&t.ability!=='Not recorded'?['Ability: '+t.ability]:[]),...(t.shiny?['Shiny: Yes']:[]),...(t.nature?[t.nature+' Nature']:[])].join('\n');
  }).join('\n\n');
