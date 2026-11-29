@@ -1,4 +1,5 @@
 import './catalog-ui';
+import {abilities} from '../lib/type-rules';
 import {showdownRoster,sharePayload,readSharePayload,existingTypePairs,guessFeedback,dailyProgress} from '../lib/competitor-core';
 import {gridCandidates,cellKey,readGrid,gridCSV,type FavoriteGrid} from '../lib/favorite-grid';
 import {simulatedTraits,typeRoots,adventureStart,advanceAdventure} from '../lib/core-finish';
