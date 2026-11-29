@@ -3,3 +3,6 @@ dist/
 .astro/
 .env*
 !.env.example
+
+# Private local source review snapshot
+src/data/local-catalog.json

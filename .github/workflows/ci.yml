@@ -47,3 +47,13 @@ jobs:
           name: ui-browser-screenshots
           path: ui-screenshots
           if-no-files-found: ignore
+      - name: Import pinned catalog for private local validation
+        run: npm run data:local
+      - name: Assert real-data deployment is blocked
+        run: |
+          if node scripts/gate.mjs; then exit 1; fi
+      - name: Validate local factual catalog UI
+        run: node tests/catalog-browser.mjs
+      - name: Remove local catalog
+        if: always()
+        run: rm -f src/data/local-catalog.json

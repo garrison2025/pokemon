@@ -1,6 +1,6 @@
 asset_id,kind,source_url,upstream_version,sha256,rights_holder,license_or_basis,allowed_public,allowed_commercial,status,affected_routes
 fixture,synthetic,local,0.1.0,,project,original fixture,false,false,pending,G01 G02 G05 G11 G13
-species,data,https://github.com/PokeAPI/api-data,,,,unreviewed,false,false,pending,G01 G02 G05 G08 G11 G13
+species,data,https://github.com/PokeAPI/pokeapi/tree/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv,de6760be38b60a3024f1d9054330ff265f0dc619,local manifest per CSV,Nintendo and respective rights holders,BSD software license only; factual-field review pending,false,false,local-review,G01 G02 G05 G08 G11 G13
 sprites,art,https://github.com/PokeAPI/sprites,,,,unreviewed,false,false,blocked,G05
 cries,audio,https://github.com/PokeAPI/cries,,,,unreviewed,false,false,blocked,G05
 go,data,,,,,unreviewed,false,false,blocked,G12

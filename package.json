@@ -11,7 +11,9 @@
     "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "data:local": "node scripts/import-local-catalog.mjs",
+    "dev:local": "astro dev --host 127.0.0.1"
   },
   "dependencies": {
     "astro": "^5.0.0"
