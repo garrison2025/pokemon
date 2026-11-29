@@ -1,0 +1,25 @@
+---
+import '../styles/go-calculator.css';
+---
+<section class="panel go-tool" aria-labelledby="go-heading">
+  <div class="go-top"><div><span class="section-kicker">POKÉMON GO · EVOLUTION CP</span><h2 id="go-heading">Predict CP after evolving</h2><p>Load GO-specific base stats and evolution branches. Main-series data is not used.</p></div><button id="go-load" class="primary" type="button">Load GO data</button></div>
+  <p id="go-status" role="status" aria-live="polite">No external request until you choose Load GO data.</p>
+  <div id="go-loaded" hidden>
+    <div class="go-snapshot"><span id="go-source-date"></span><button class="ghost" type="button" id="go-clear">Clear GO data</button></div>
+    <form id="go-form">
+      <div class="go-fields">
+        <div class="field"><label for="go-search">Find Pokémon</label><input id="go-search" type="search" placeholder="Name or dex number" autocomplete="off"/></div>
+        <div class="field"><label for="go-from">Current form</label><select id="go-from" required></select></div>
+        <div class="field"><label for="go-to">Evolution target</label><select id="go-to" required></select></div>
+        <div class="field"><label for="go-cp">Current CP (optional if level and IVs known)</label><input id="go-cp" type="number" min="10" max="100000" step="1" placeholder="e.g. 600"/></div>
+        <div class="field"><label for="go-level">Level (blank = unknown)</label><input id="go-level" type="number" min="1" max="51" step=".5" placeholder="1–51"/></div>
+        <div class="field"><label for="go-hp">Current HP (optional)</label><input id="go-hp" type="number" min="10" max="10000" step="1"/></div>
+        {["Attack","Defense","Stamina"].map((name,i)=><div class="field"><label for={'go-iv-'+i}>{name} IV (blank = unknown)</label><input id={'go-iv-'+i} type="number" min="0" max="15" step="1"/></div>)}
+      </div>
+      <p id="go-branch"></p><button type="submit" class="primary">Calculate evolution CP →</button>
+    </form>
+    <div id="go-result" aria-live="polite"></div>
+  </div>
+  <details class="catalog-source-note"><summary>GO sources and limitations</summary><p>Community data: <a href="https://pogoapi.net/documentation/">PoGoAPI</a> (source freshness and game release status not guaranteed). CPM levels 1–51 from <a href="https://github.com/pvpoke/pvpoke/blob/04ee0835e80f30c45376415725c0039cbdd12c5e/src/js/pokemon/Pokemon.js">pinned PvPoke revision</a> (<a href="/notices/PVPoke-LICENSE.txt">MIT notice</a>). Source evolution conditions may omit event, nickname or quest requirements. Candidate counts are not probabilities. Data is loaded on demand, cached in this tab; artwork is not loaded. Manual calculator remains available below.</p></details>
+</section>
+<script>import '../scripts/go-calculator';</script>

@@ -49,6 +49,8 @@ jobs:
           if-no-files-found: ignore
       - name: Validate opt-in game data on static preview
         run: node tests/browser-catalog.mjs
+      - name: Validate GO source and evolution calculator
+        run: node tests/go-browser.mjs
       - name: Import pinned catalog for private local validation
         run: npm run data:local
       - name: Assert real-data deployment is blocked
