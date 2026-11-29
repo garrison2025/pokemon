@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-11-29",
+  "productionOrigin": null,
+  "approval": "pending",
+  "routes": [
+    {
+      "id": "G01",
+      "url": "/",
+      "assets": [
+        "fixture",
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [
+        "sprites"
+      ],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "assets": [
+        "fixture",
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [
+        "sprites"
+      ],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "assets": [
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "assets": [
+        "fixture",
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [
+        "sprites"
+      ],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "wheel and independent six-stage adventure",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "assets": [
+        "fixture",
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [
+        "sprites",
+        "cries"
+      ],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "text clues only",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "assets": [
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "assets": [
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "assets": [
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "assets": [
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "assets": [
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "assets": [
+        "fixture",
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [
+        "sprites"
+      ],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "implemented core task",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "assets": [
+        "go",
+        "cpm",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "GO estimate, community source and manual inputs",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    },
+    {
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "assets": [
+        "fixture",
+        "species",
+        "marks",
+        "ui",
+        "original-content"
+      ],
+      "optionalBlockedAssets": [
+        "sprites",
+        "cries"
+      ],
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "scope": "daily text clues only",
+      "publicApproval": false,
+      "commercialApproval": false,
+      "indexing": false,
+      "approvalEvidence": null
+    }
+  ]
+}
