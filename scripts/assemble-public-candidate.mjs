@@ -10,8 +10,8 @@ export async function assemblePublicCandidate({decision,review,stage}){
  const data=JSON.parse(await readFile(join(review,'manifest.json'),'utf8'));
  assert.equal(data.records,1351);assert.equal(data.evolution.rules,702);
  await cp(join(review,'site'),stage,{recursive:true});
- for(const item of [data,data.evolution]){assert.match(item.url,/^\/data\/pokemon-(catalog|evolution)-[a-z0-9-]+\.json$/);assert.equal(createHash('sha256').update(await readFile(join(stage,item.url))).digest('hex'),item.sha256);}
- await writeFile(join(stage,'data','provenance.json'),JSON.stringify({schema:1,source:data.source,pin:data.pin,catalog:{url:data.url,sha256:data.sha256,records:data.records,defaultSpecies:data.defaultSpecies,alternateVarieties:data.alternateVarieties,sourceManifest:data.sourceManifest,quality:data.quality},evolution:data.evolution,notice:'/notices/pokeapi-license.txt',scope:'Normalized game-rule reference fields only; no official art, audio or flavor text; no claim of trademark license.'},null,2)+'\n');
+ for(const item of [data,data.evolution,data.eggMoves]){assert.match(item.url,/^\/data\/pokemon-(catalog|evolution|egg-moves)-[a-z0-9-]+\.json$/);assert.equal(createHash('sha256').update(await readFile(join(stage,item.url))).digest('hex'),item.sha256);}
+ await writeFile(join(stage,'data','provenance.json'),JSON.stringify({schema:1,source:data.source,pin:data.pin,catalog:{url:data.url,sha256:data.sha256,records:data.records,defaultSpecies:data.defaultSpecies,alternateVarieties:data.alternateVarieties,sourceManifest:data.sourceManifest,quality:data.quality},evolution:data.evolution,eggMoves:data.eggMoves,notice:'/notices/pokeapi-license.txt',scope:'Normalized game-rule reference fields only; no official art, audio or flavor text; no claim of trademark license.'},null,2)+'\n');
  for(const route of decision.plan.routes){
   const file=join(stage,route.url,'index.html');
   const html=publicToolHtml(await readFile(file,'utf8'),route);
@@ -29,7 +29,7 @@ export async function assemblePublicCandidate({decision,review,stage}){
  // Keep non-indexable HTML crawlable so crawlers can observe its noindex directive.
  await writeFile(join(stage,'robots.txt'),'User-agent: *\nDisallow:\n'+(decision.plan.indexable.length?'Sitemap: '+decision.origin+'/sitemap.xml\n':''));
  const info=JSON.parse(await readFile(join(stage,'build-info.json'),'utf8'));
- await writeFile(join(stage,'build-info.json'),JSON.stringify({...info,profile:'public',origin:decision.origin,indexing:decision.plan.indexable.length>0,ads:false,catalogSha256:data.sha256,evolutionSha256:data.evolution.sha256},null,2)+'\n');
+ await writeFile(join(stage,'build-info.json'),JSON.stringify({...info,profile:'public',origin:decision.origin,indexing:decision.plan.indexable.length>0,ads:false,catalogSha256:data.sha256,evolutionSha256:data.evolution.sha256,eggMoveSha256:data.eggMoves.sha256},null,2)+'\n');
 
  return data;
 }
