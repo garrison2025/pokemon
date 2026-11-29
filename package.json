@@ -14,7 +14,8 @@
     "check": "astro check",
     "data:local": "node scripts/import-local-catalog.mjs",
     "dev:local": "astro dev --host 127.0.0.1",
-    "qa:release": "node tests/browser-release.mjs"
+    "qa:release": "node tests/browser-release.mjs",
+    "release:plan": "node scripts/prepare-release.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

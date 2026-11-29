@@ -43,7 +43,7 @@ export const guides:Record<string,Guide>={
     "qa": [
       [
         "Can I find a favorite Pokémon of each type?",
-        "Filter one type at a time and run a separate ranking. An automatic combined chart across all types is not implemented."
+        "The Favorites by type summary shows the highest ranked candidates of each type in your ranked pool, including ties. Filter a type separately if you want to compare more candidates."
       ],
       [
         "What happens when I choose tie?",
@@ -95,15 +95,15 @@ export const guides:Record<string,Guide>={
     "desc": "Spin a custom Pokémon wheel with up to 100 entries, remove winners, undo spins or try an original three-stage adventure. No prizes or wagers.",
     "intro": "The Pokémon wheel selects one item at random from a custom list. Use it as a spin-the-wheel picker for Pokémon names or your own challenge rules.",
     "steps": [
-      "Enter a name per line, up to 100 distinct entries.",
-      "Choose wheel mode and optionally remove the selected item after each spin or use a seed.",
+      "Enter a name per line, up to 100 distinct custom entries, or choose Catalog pool and filter by generation and type. Load game data for real Pokémon.",
+      "Choose wheel mode and optionally remove the selected item after each spin or use a seed. The pool resets when its source, filter results, mode or seed changes.",
       "Spin, reveal the winner, undo a spin or choose the original adventure mode."
     ],
     "example": "Enter Bulbasaur, Charmander and Squirtle on separate lines. Each has the same chance on the first spin. Remove the winner to draw without replacement.",
     "qa": [
       [
         "Can I put every Pokémon on the wheel?",
-        "No. The current custom wheel accepts at most 100 entries. For a broader pool, use the random generator."
+        "The custom list accepts up to 100 entries. Catalog pool supports the whole filtered catalog (default species or alternate varieties after loading game data). For large pools the wheel is decorative; the random draw still uses every eligible entry."
       ],
       [
         "Is this a roulette adventure?",
@@ -231,7 +231,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this cover Emerald breeding or hatch steps?",
-        "No. Older games, exact hatch steps, species-specific exceptions, abilities and egg moves are not modeled."
+        "Older games, exact hatch timing, species-specific exceptions, abilities and egg moves are not modeled. A reference hatch-step range uses the source egg cycle counter for a single unboosted egg (Sword/Shield also offers ability acceleration). The compatibility checker can show the typical earliest species in a compatible pair’s lineage; it does not guarantee the offspring species."
       ]
     ],
     "related": [
