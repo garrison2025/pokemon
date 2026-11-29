@@ -52,6 +52,9 @@ jobs:
         run: |
           if RELEASE_PROFILE=commercial node scripts/gate.mjs; then exit 1; fi
           if ENABLE_ADS=true node scripts/gate.mjs; then exit 1; fi
+          if npm run release:check; then exit 1; fi
+          if npm run build:public; then exit 1; fi
+          test ! -d dist-public
       - uses: actions/upload-artifact@v4
         with:
           name: static-budget-report
