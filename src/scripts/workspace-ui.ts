@@ -16,7 +16,7 @@ form?.addEventListener('reset',()=>{if(!result)return;if(isGenerator){const pane
 
 const adv=document.querySelector<HTMLButtonElement>('#advanced-toggle');
 function setAdvanced(open:boolean){if(!adv)return;adv.setAttribute('aria-expanded',String(open));const span=adv.querySelector('span');if(span)span.textContent=open?'−':'+';document.querySelectorAll<HTMLElement>('[data-advanced]').forEach(el=>el.hidden=!open);}
-if(adv){const q=new URLSearchParams(location.search);setAdvanced(['stage','rarity','seed','unique','shiny','speciesSearch','secondType','abilitySearch','forms'].some(k=>q.has(k)));adv.addEventListener('click',()=>setAdvanced(adv.getAttribute('aria-expanded')!=='true'));}
+if(adv){const q=new URLSearchParams(location.search);setAdvanced(['stage','rarity','seed','unique','shiny','speciesSearch','secondType','abilitySearch','forms','sexFilter','starterFilter','assignedNature'].some(k=>q.has(k)));adv.addEventListener('click',()=>setAdvanced(adv.getAttribute('aria-expanded')!=='true'));}
 const count=form?.elements.namedItem('count');const presets=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-count]'));
 function syncCount(){if(count instanceof HTMLInputElement)presets.forEach(b=>{const active=b.dataset.count===count.value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});}
 if(count instanceof HTMLInputElement){presets.forEach(b=>b.addEventListener('click',()=>{count.value=b.dataset.count||'3';count.dispatchEvent(new Event('input',{bubbles:true}));}));count.addEventListener('input',syncCount);syncCount();form?.addEventListener('reset',()=>{queueMicrotask(()=>{syncCount();setAdvanced(false);});});}

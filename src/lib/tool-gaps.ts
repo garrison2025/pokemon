@@ -1,0 +1,5 @@
+export const regionalStarterIds=new Set([1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912]);
+export function supportsSex(rate:number|undefined,sex:string){if(sex==='Any'||!sex)return true;if(rate===undefined||!Number.isInteger(rate)||rate< -1||rate>8)return false;return sex==='Genderless'?rate===-1:sex==='Male'?rate>=0&&rate<8:sex==='Female'?rate>0&&rate<=8:false;}
+export function normalGuess(value:string){return value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/♀/g,'female').replace(/♂/g,'male').replace(/[^\p{L}\p{N}]/gu,'');}
+export function answerMatches(guess:string,name:string,identifier?:string){const g=normalGuess(guess);return !!g&&(g===normalGuess(name)||!!identifier&&g===normalGuess(identifier));}
+export function parseSharedIds(value:string|null,min:number,max:number){if(!value||!/^\d+(,\d+)*$/.test(value))return null;const ids=value.split(',').map(Number);return ids.length>=min&&ids.length<=max&&ids.every(x=>Number.isSafeInteger(x)&&x>0)&&new Set(ids).size===ids.length?ids:null;}
