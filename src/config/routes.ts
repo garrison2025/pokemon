@@ -3,7 +3,7 @@ export const routes = [
     "id": "G01",
     "slug": "",
     "title": "Random Pokémon Generator",
-    "description": "Generate one creature or a team using filters, unique picks and a reproducible seed.",
+    "description": "Generate one creature or a team with filters, simulated traits, unique picks and a reproducible seed.",
     "group": "Explore",
     "guide": "Choose a pool, set quantity and generate. Use demo or opt-in game data."
   },
@@ -19,17 +19,17 @@ export const routes = [
     "id": "G03",
     "slug": "pokemon-name-generator",
     "title": "Pokémon Name Generator",
-    "description": "Generate original nickname ideas from seven themes.",
+    "description": "Generate original nickname ideas by theme and type; save favorites locally.",
     "group": "Create",
-    "guide": "Choose a theme, length and quantity. Names are original combinations, not official species."
+    "guide": "Choose a theme, optional type inspiration, length and quantity. Names are original combinations, not official species."
   },
   {
     "id": "G04",
     "slug": "pokemon-wheel",
     "title": "Pokémon Wheel",
-    "description": "Spin a custom pool or play an original three-stage adventure.",
+    "description": "Spin a custom pool or play an original six-stage adventure.",
     "group": "Explore",
-    "guide": "Enter distinct names, spin and review results. Adventure has no wagering or prizes."
+    "guide": "Enter names and spin, or recruit, explore and rest in a six-stage journey. No wagering or prizes."
   },
   {
     "id": "G05",
@@ -75,9 +75,9 @@ export const routes = [
     "id": "G10",
     "slug": "pokemon-iv-calculator",
     "title": "Pokémon IV Calculator",
-    "description": "Find possible IVs from one or multiple stat observations.",
+    "description": "Find possible IVs from observations or all six stats together.",
     "group": "Calculate",
-    "guide": "Enter base stat and observations; each line is level, observed stat, EV or ?. Unknown nature considers all three multipliers."
+    "guide": "Enter base stat and observations; each line is level, observed stat, EV or ?. Unknown nature considers all three multipliers; the six-stat panel checks a shared nature and optional characteristic."
   },
   {
     "id": "G11",
@@ -91,7 +91,7 @@ export const routes = [
     "id": "G12",
     "slug": "pokemon-go-evolution-calculator",
     "title": "Pokémon GO Evolution Calculator",
-    "description": "Estimate evolution CP using GO-specific stats, branching evolutions, level and IV ranges.",
+    "description": "Estimate evolution CP using GO-specific stats, branching evolutions, level and IV ranges, with a combination median.",
     "group": "Calculate",
     "guide": "Load the independent GO community dataset to choose an evolution, or use the manual base-stat and multiplier calculator below. Results depend on source coverage."
   },
