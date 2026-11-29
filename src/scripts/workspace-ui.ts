@@ -20,3 +20,6 @@ if(adv){const q=new URLSearchParams(location.search);setAdvanced(['stage','rarit
 const count=form?.elements.namedItem('count');const presets=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-count]'));
 function syncCount(){if(count instanceof HTMLInputElement)presets.forEach(b=>{const active=b.dataset.count===count.value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});}
 if(count instanceof HTMLInputElement){presets.forEach(b=>b.addEventListener('click',()=>{count.value=b.dataset.count||'3';count.dispatchEvent(new Event('input',{bubbles:true}));}));count.addEventListener('input',syncCount);syncCount();form?.addEventListener('reset',()=>{queueMicrotask(()=>{syncCount();setAdvanced(false);});});}
+
+const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-directory-group]'));
+tabs.forEach(tab=>tab.addEventListener('click',()=>{const group=tab.dataset.directoryGroup;tabs.forEach(b=>{const active=b===tab;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});document.querySelectorAll<HTMLElement>('[data-tool-group]').forEach(card=>card.hidden=group!=='All'&&card.dataset.toolGroup!==group);}));

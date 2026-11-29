@@ -1,0 +1,2 @@
+# UI V4
+Result-focused polish: original abstract preview specimens, live eligible-pool and lineup counts, visible lock state, responsive team grids, result animation with reduced-motion support, distinct nickname and CP cards, default type-chart results, filterable tool directory. All 13 routes and preview rights gates retained. No official sprites or claims of actual species data. Prior UI V3 browser checks passed; V4 extended tests verify counts, lock controls and directory filtering.
