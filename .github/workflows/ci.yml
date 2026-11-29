@@ -114,6 +114,13 @@ jobs:
         run: node tests/go-browser.mjs
       - name: Import pinned catalog for private local validation
         run: npm run data:local
+      - name: Validate roster export with isolated Showdown v0.11.11 parser
+        env:
+          SHOWDOWN_TEST_ROOT: ${{ runner.temp }}/atlas-showdown
+        run: |
+          npm install --prefix "$SHOWDOWN_TEST_ROOT" --no-save --package-lock=false --ignore-scripts --omit=optional --no-audit --no-fund pokemon-showdown@0.11.11
+          node --experimental-strip-types tests/showdown-import.mjs
+          git diff --exit-code -- package.json package-lock.json
       - name: Assert real-data deployment is blocked
         run: |
           if node scripts/gate.mjs; then exit 1; fi
