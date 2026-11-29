@@ -19,12 +19,11 @@ export function showdownSpecies(c:Creature){
  if(Object.hasOwn(showdownAliases,identifier))return showdownAliases[identifier];
  if(/^(?:koraidon-|miraidon-|zygarde-(?:10|50)-power-construct$|rockruff-own-tempo$|minior-(?!red-)[a-z]+-meteor$)/.test(identifier))throw Error('Exact Showdown form mapping unavailable for '+c.name+'. Choose a different form.');
  // Showdown normalizes identifiers and resolves known aliases itself.
- return c.isDefault===true&&c.identifier===c.name.toLowerCase()?c.name:identifier;
+ return c.identifier===c.name.toLowerCase()?c.name:identifier;
 }
 export function showdownRoster(team:Creature[],traits:(c:Creature)=>{shiny:boolean;sex:string;nature:string;ability:string}){
  if(!team.length||team.length>6||team.some(c=>!c.identifier))throw Error('Load real game data before exporting a species roster.');
  return team.map(c=>{
-  // Display names can contain a parenthesized form; Showdown uses a hyphen suffix.
   const name=showdownSpecies(c);
   const t=traits(c);
   return [name+(['Male','Female'].includes(t.sex)?' ('+t.sex[0]+')':''),...(t.ability&&t.ability!=='Unknown'&&t.ability!=='Not recorded'?['Ability: '+t.ability]:[]),...(t.shiny?['Shiny: Yes']:[]),...(t.nature?[t.nature+' Nature']:[])].join('\n');
