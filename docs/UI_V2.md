@@ -1,0 +1,7 @@
+# Atlas UI V2 — workspace redesign
+Implementation reference: randompokemon.com (immediate generator), randompokemonpicker.com (tool categories and discovery), PokeTools type calculator (task-specific workspace/results), modern application-shell patterns (persistent navigation, reusable design tokens, responsive form controls). Original green/ink visual identity and abstract type emblems; no Pokémon artwork. No additional JS libraries, external fonts, or analytics. No route or game algorithm scope expansion.
+- Desktop: persistent 13-tool navigation, search, compact breadcrumbs, distinct hero, side-by-side settings/results, 3 related links and directory.
+- Mobile: collapsible navigation, responsive stacking, 44px action targets, native fields and checkbox chips. Escape closes navigation. Reduced-motion support; accessible keyboard focus.
+- Results: default preview generator lineup, explicit fixture badge, abstract element emblems, stat indicators and type chips, contextual table factors. Automatic initial draw is not added to local history. Existing copy, lock, seed, reset and other tool interactions retained.
+- Preview noindex, release gates, no ads and fictional data limitations unchanged. UI redesign does not establish competitor function parity.
+- Browser visual validation and measured accessibility/performance remain pending unless CI/browser evidence is available. Live site is https://pokemon-5nj.pages.dev/; Cloudflare production branch main.
