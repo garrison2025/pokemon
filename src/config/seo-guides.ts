@@ -217,7 +217,7 @@ export const guides:Record<string,Guide>={
     "steps": [
       "Enter each parent's six IVs, true nature and held item.",
       "Set exact desired IVs (leave irrelevant stats blank), desired nature, Masuda language setting, Shiny Charm and egg count.",
-      "Calculate IV, nature and shiny odds separately, and the chance of at least one success in a batch."
+      "Calculate IV, nature and shiny odds separately, and the chance of at least one success in a batch. Use the historical rule panel for Hidden Ability transmission and game-specific shiny odds."
     ],
     "example": "With two 6IV parents and Destiny Knot, five stats are inherited and the remaining IV is uniform from 0 to 31. The chance of all six perfect IVs is 1/32, or 3.125%.",
     "qa": [
@@ -231,7 +231,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this cover Emerald breeding or hatch steps?",
-        "Inheritance odds remain limited to Sword/Shield and Scarlet/Violet. With loaded species data, select a generation to estimate offspring species, including nine incense families, Nidoran and Volbeat/Illumise counterparts, and Manaphy/Phione with Ditto. Current egg groups are not a complete historical archive. The single-egg walking reference covers eight ordinary cycle rule groups from Gen II through IX and supports appropriate ability acceleration. Enter a counter verified for your selected game. Regional forms, game availability, other species exceptions, temporary powers, special dates, exact timing and egg moves remain outside this model. Rule source: Bulbapedia, Egg cycle."
+        "The full IV and nature probability planner remains limited to Sword/Shield and Scarlet/Violet. The separate historical panel covers Hidden Ability rules from Gen III–IX and standard egg shiny rolls from Gen III–VII, Sword/Shield and Scarlet/Violet. Generation II DV-linked shininess is excluded. With loaded species data, select a generation to estimate offspring species, including nine incense families, Nidoran and Volbeat/Illumise counterparts, and Manaphy/Phione with Ditto. Current egg groups are not a complete historical archive. The single-egg walking reference covers eight ordinary cycle rule groups from Gen II through IX and supports appropriate ability acceleration. Enter a counter verified for your selected game. Regional forms, game availability, other species exceptions, temporary powers, special dates, exact timing and egg moves remain outside this model. Rule source: Bulbapedia, Egg cycle."
       ]
     ],
     "related": [
