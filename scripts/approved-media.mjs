@@ -45,12 +45,12 @@ export async function addApprovedMedia({stage,packDir,rights,decision,day=new Da
  const payload=JSON.stringify({schema:1,rows}),hash=sha(payload),url='/data/media-index-'+hash+'.json';await writeFile(join(stage,url),payload);
  for(const route of decision.plan.routes.filter(r=>['G01','G02','G04','G05','G11'].includes(r.id))){
   const path=join(stage,route.url,'index.html'),html=await readFile(path,'utf8');
-  await writeFile(path,html.replace('</head>','<meta name="atlas-default-media" content="'+url+'"></head>').replaceAll('no official artwork','optional reviewed character media'));
+  await writeFile(path,html.replace('</head>','<meta name="atlas-default-media" content="'+url+'"></head>').replaceAll('no official artwork','optional reviewed character media').replaceAll('No official artwork, sounds or descriptions are included.','A separately reviewed media pack may be included; see Credits. No official descriptions are included.'));
  }
  const headersPath=join(stage,'_headers'),headers=await readFile(headersPath,'utf8');
  await writeFile(headersPath,headers.replace('media-src blob:;',"media-src 'self' blob:;")+'\n/media/*\n  Cache-Control: public, max-age=31536000, immutable\n  X-Robots-Tag: noindex, nofollow\n/data/media-index-*\n  Cache-Control: public, max-age=31536000, immutable\n  X-Robots-Tag: noindex, nofollow\n');
  const counts=Object.fromEntries(Object.keys(kinds).map(k=>[k,rows.filter(x=>x.kind===k).length]));
- provenance.media={url,sha256:hash,counts,bytes:total,evidence:manifest.evidence};await writeFile(join(stage,'data/provenance.json'),JSON.stringify(provenance,null,2)+'\n');
+ provenance.scope='Normalized game-rule reference fields; separately reviewed optional media pack; no claim of trademark license.';provenance.media={url,sha256:hash,counts,bytes:total,evidence:manifest.evidence};await writeFile(join(stage,'data/provenance.json'),JSON.stringify(provenance,null,2)+'\n');
  const credits=join(stage,'credits/index.html');await writeFile(credits,(await readFile(credits,'utf8')).replace('No official media pack is supplied or hosted.','This release includes a separately reviewed media pack; see dataset provenance for its recorded source basis.'));
  const info=join(stage,'build-info.json'),build=JSON.parse(await readFile(info,'utf8'));build.mediaSha256=hash;await writeFile(info,JSON.stringify(build,null,2)+'\n');
  return provenance.media;
@@ -58,5 +58,6 @@ export async function addApprovedMedia({stage,packDir,rights,decision,day=new Da
 export async function configuredApprovedMedia(stage,decision,env=process.env){
  if(!env.APPROVED_MEDIA_PACK_DIR)return null;
  const rights=csv(await readFile('docs/ASSET_RIGHTS_REGISTER.csv','utf8'));
+ const manifest=JSON.parse(await readFile(join(resolve(env.APPROVED_MEDIA_PACK_DIR),'manifest.json'),'utf8'));if(typeof manifest.evidence!=='string'||/test only|synthetic qa|pending|not approved/i.test(manifest.evidence))throw Error('Actual media evidence required; no test or placeholder evidence.');
  return addApprovedMedia({stage,packDir:env.APPROVED_MEDIA_PACK_DIR,rights,decision});
 }
