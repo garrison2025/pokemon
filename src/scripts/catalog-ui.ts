@@ -32,13 +32,15 @@ if(browserCatalog&&form){
 if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent='1,025 default species + 326 alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load 1,025 real species and 326 alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
+const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen();
 let loadingCatalog=false;
 if(staticPath){
+ if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
  if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · no official artwork':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
  if(load)load.textContent='Load real Pokémon data';
  const note=document.querySelector('.catalog-source-note p');
- if(note)note.textContent='This isolated review build serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Evolution conditions are also served from this origin when requested. The optional GO source still uses an external request. No official artwork or sounds are included.';
+ if(note)note.textContent=(publicRelease?'This website':'This isolated review build')+' serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Evolution conditions are also served from this origin when requested. The optional GO source still uses an external request. No official artwork or sounds are included.';
 }
 async function activateCatalog(automatic=false){
  if(!load||loadingCatalog)return;

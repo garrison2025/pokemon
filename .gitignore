@@ -9,3 +9,7 @@ src/data/local-catalog.json
 
 # Isolated static factual-catalog review; never publish or upload
 .private-static-review/
+
+# Approved public candidate / atomic staging output
+dist-public/
+.public-build-stage/

@@ -18,7 +18,9 @@
     "dev:local": "astro dev --host 127.0.0.1",
     "qa:release": "node tests/browser-release.mjs",
     "release:plan": "node scripts/prepare-release.mjs",
-    "release:verify": "node scripts/deployment-evidence.mjs verify"
+    "release:verify": "node scripts/deployment-evidence.mjs verify",
+    "release:check": "node scripts/public-release-check.mjs",
+    "build:public": "node scripts/build-public.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

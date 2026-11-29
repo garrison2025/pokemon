@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {csv} from '../src/data/catalog-source.mjs';
+import {publicReleaseCheck} from '../scripts/public-release-check.mjs';
+import {publicToolHtml,publicHeaders,publicSupportHtml} from '../scripts/public-assembly.mjs';
+const ledger=JSON.parse(readFileSync('docs/keyword-ledger-v15.json','utf8'));
+const manifest=JSON.parse(readFileSync('docs/route-release-manifest.json','utf8'));
+const rights=csv(readFileSync('docs/ASSET_RIGHTS_REGISTER.csv','utf8'));
+const day='2026-11-29';
+test('actual pending decisions reject public candidate',()=>{
+ const result=publicReleaseCheck({manifest,ledger,rights,day});
+ assert.equal(result.ready,false);assert.ok(result.blockers.length>=3);
+});
+test('synthetic approval is explicit, never enables advertisements',()=>{
+ const m=structuredClone(manifest);
+ Object.assign(m,{productionOrigin:'https://example.test',approval:'approved',rightsContactEmail:'contact@example.test',rightsContactEvidence:'TEST ONLY',releaseEvidence:'TEST ONLY'});
+ for(const r of m.routes){r.publicApproval=true;r.approvalEvidence='TEST ONLY';r.indexing=r.id==='G01';}
+ const reviewed=rights.map(r=>({...r,status:'approved',allowed_public:'true',reviewer:'TEST ONLY',territories:'TEST ONLY',evidence_ref:'TEST ONLY',expires_at:''}));
+ const args={manifest:m,ledger,rights:reviewed,day};
+ const result=publicReleaseCheck(args);
+ assert.equal(result.ready,true);assert.equal(result.plan?.adsEnabled,false);assert.deepEqual(result.plan?.indexable,['https://example.test/']);
+ assert.equal(publicReleaseCheck({...args,env:{ENABLE_ADS:'true'}}).ready,false);
+ assert.equal(publicReleaseCheck({...args,env:{RELEASE_PROFILE:'commercial'}}).ready,false);
+ assert.equal(publicReleaseCheck({...args,manifest:{...m,rightsContactEmail:'bad'}}).ready,false);
+ assert.equal(publicReleaseCheck({...args,rights:reviewed.map(r=>r.asset_id==='species'?{...r,status:'pending'}:r)}).ready,false);
+ const h='<html><head><meta name="robots" content="noindex,nofollow"><meta name="atlas-static-catalog" content="/data/catalog.json"><meta name="atlas-static-evolution" content="/data/evolution.json"></head><body></body></html>';
+ const a=publicToolHtml(h,result.plan!.routes[0]);assert.match(a,/content="index,follow"/);assert.match(a,/rel="canonical" href="https:\/\/example.test\//);
+ assert.match(publicToolHtml(h,result.plan!.routes[1]),/content="noindex,follow"/);
+ assert.throws(()=>publicToolHtml(h.replace('atlas-static-evolution','missing'),result.plan!.routes[0]));
+ const headers=publicHeaders('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n');assert.doesNotMatch(headers,/X-Robots-Tag/);assert.match(headers,/immutable/);assert.match(headers,/nosniff/);
+ const contact=publicSupportHtml(readFileSync('src/pages/contact.astro','utf8'),'contact','https://example.test','contact@example.test');assert.match(contact,/mailto:contact@example.test/);assert.doesNotMatch(contact,/not yet configured/);
+});
