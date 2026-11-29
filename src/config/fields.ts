@@ -1,4 +1,4 @@
-import {types,themes} from '../lib/engine';
+import {types,themes,natures} from '../lib/engine';
 import {ruleSets,abilities} from '../lib/type-rules';
 import {creatures,realCatalog} from '../data/catalog';
 export type Field={name:string,label:string,kind?:'number'|'select'|'textarea'|'text'|'multi'|'check',options?:string[],value?:string,min?:number,max?:number};
@@ -12,7 +12,7 @@ const eggs=['Monster','Water 1','Bug','Flying','Field','Fairy','Grass','Human-Li
 const sexes=['Female','Male','Genderless','Unknown'];
 const filter=[select('generation','Species generation',['Any',...Array.from({length:realCatalog?9:4},(_,i)=>String(i+1))]),select('type','Type',['Any',...types]),...(realCatalog?[select('forms','Varieties',['Default','All','Regional','Mega','Battle-only','Other'])]:[])];
 export const fields:Record<string,Field[]>={
-G01:[num('count','Team size','3',1,6),...filter,txt('speciesSearch','Name contains'),select('secondType','Additional type',['Any',...types]),txt('abilitySearch','Ability contains'),select('stage','Stage',realCatalog?['Any','Basic','Middle','Final','Single stage']:['Any','Starter','Basic','Final']),select('rarity','Rarity',realCatalog?['Any','Standard','Legendary','Mythical']:['Any','Common','Rare','Legendary']),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
+G01:[num('count','Team size','3',1,6),...filter,txt('speciesSearch','Name contains'),select('secondType','Additional type',['Any',...types]),txt('abilitySearch','Ability contains'),select('stage','Stage',realCatalog?['Any','Basic','Middle','Final','Single stage']:['Any','Starter','Basic','Final']),select('rarity','Rarity',realCatalog?['Any','Standard','Legendary','Mythical']:['Any','Common','Rare','Legendary']),...(realCatalog?[select('sexFilter','Eligible sex',['Any','Female','Male','Genderless']),select('starterFilter','First partner pool',['Any','Regional starter trios']),select('assignedNature','Assign nature (simulation)',['Any',...natures.map(n=>n.name)])]:[]),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
 G02:[select('rankMode','Ranking mode',['Shortlist then rank','Rank all']),...filter,txt('speciesSearch','Name contains'),txt('abilitySearch','Ability contains'),num('top','Export top N','5',1,realCatalog?100:12)],
 G03:[select('theme','Theme',Object.keys(themes)),num('count','Ideas','12',1,60),num('min','Min length','3',2,20),num('max','Max length','12',2,20),seed],
 G04:[area('pool','One candidate per line',creatures.slice(0,6).map(c=>c.name).join('\n')),{name:'remove',label:'Remove after spin',kind:'check'},select('mode','Mode',['Wheel','Adventure']),seed],

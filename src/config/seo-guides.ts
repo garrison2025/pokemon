@@ -17,7 +17,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Can I get a shiny or a starter?",
-        "Shiny is a display flag, not an in-game shiny encounter or official shiny artwork. Starter-specific data is not verified; filter by name or use your own criteria."
+        "Shiny is a display flag, not an in-game encounter or artwork. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data; assigned nature is a simulation setting, not a species attribute."
       ],
       [
         "Does the seed reproduce a team?",
@@ -127,9 +127,9 @@ export const guides:Record<string,Guide>={
     "steps": [
       "Load game data for real species; choose question mode, generation, type and difficulty.",
       "Identify the creature from type, generation, stage and ability clues.",
-      "Choose an answer or type a guess; reveal the answer and review your score."
+      "Choose an answer or type a guess; punctuation and accent variants of the English name or source identifier are accepted. Reveal the answer and review your score."
     ],
-    "example": "A clue showing Electric type, generation one and Static can match several creatures. The game chooses one target and reveals the answer; clues are not guaranteed unique.",
+    "example": "A clue showing Electric type, generation one and Static can match several creatures. Six base stats help distinguish targets; if the displayed facts still match more than one candidate, the catalog record ID is shown.",
     "qa": [
       [
         "Does this show Pokémon silhouettes?",
@@ -309,7 +309,7 @@ export const guides:Record<string,Guide>={
       "Search by name and select two to six creatures; selected entries remain available while searching.",
       "Calculate to compare six stats, total base stats, typing and ordinary type weaknesses."
     ],
-    "example": "Compare Bulbasaur and Pikachu after loading the catalog to see how their base Speed and defensive attributes differ. The result does not account for EV, IV, level or nature.",
+    "example": "Compare Bulbasaur and Pikachu after loading the catalog to see how their base Speed and defensive attributes differ. The result does not account for EV, IV, level or nature. Copy the comparison link to reopen the same selection in the matching data mode.",
     "qa": [
       [
         "Can I compare more than two Pokémon?",
@@ -367,9 +367,9 @@ export const guides:Record<string,Guide>={
     "steps": [
       "Load game data if you want real species, or continue in demo mode.",
       "Choose the daily UTC challenge and read the text clues.",
-      "Type an answer, request a hint or reveal; use practice mode for another target."
+      "Type an answer, request a hint or reveal; use practice mode for another target. Copy a spoiler-free score after finishing."
     ],
-    "example": "A player using the same catalog version and UTC date gets the same target. The date changes at midnight UTC, not necessarily your local midnight.",
+    "example": "A player using the same catalog version and UTC date gets the same target from default species in game-data mode. The date changes at midnight UTC, not necessarily your local midnight.",
     "qa": [
       [
         "Is this Pokémon Wordle?",
