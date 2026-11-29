@@ -8,6 +8,7 @@ import {csv} from '../src/data/catalog-source.mjs';
 import {publicReleaseCheck} from '../scripts/public-release-check.mjs';
 import {adsenseVerificationConfig,addAdSenseVerification} from '../scripts/adsense-verification.mjs';
 import {assemblePublicCandidate} from '../scripts/assemble-public-candidate.mjs';
+import {staticSponsorConfig,addStaticSponsor} from '../scripts/static-sponsorship.mjs';
 import {verifyPublic} from '../scripts/verify-public.mjs';
 import {serveStaticReview} from '../scripts/serve-static-catalog-review.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
@@ -67,5 +68,22 @@ try{
  assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
  await page.locator('#result .detail-action').first().click();await page.getByRole('button',{name:'Load evolution conditions'}).click();await page.locator('.evolution-rule').first().waitFor();assert.match(await page.locator('.evolution-rule-list').innerText(),/Minimum level: 16/);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ const sponsorDecision=structuredClone(decision);
+ sponsorDecision.plan.routes.find(r=>r.id==='G06').commercialReady=true;
+ const fixture={name:'Synthetic advertisement',text:'Layout test only; not an actual sponsor.',url:'https://www.iana.org/domains/reserved',routes:['G06'],evidence:'Synthetic QA fixture — never deployed'};
+ const sponsor=staticSponsorConfig(JSON.stringify(fixture),sponsorDecision);
+ await addStaticSponsor(stage,sponsor,sponsorDecision);
+ const sponsorReport=await verifyPublic({origin,decision:sponsorDecision,expectedCommit:info.commit,adsense:verification,sponsor});
+ assert.ok(sponsorReport.pass,JSON.stringify(sponsorReport.rows.filter(r=>!r.pass)));
+ await page.goto(origin+'/pokemon-type-calculator/');
+ const ad=page.locator('[data-static-sponsor]');await ad.waitFor();
+ assert.equal(await ad.count(),1);assert.equal(await ad.locator('a').getAttribute('referrerpolicy'),'no-referrer');
+ for(const width of [360,390,768,1280]){
+  await page.setViewportSize({width,height:900});const rect=await ad.boundingBox();assert.ok(rect&&rect.x>=0&&rect.x+rect.width<=width+1);
+ }
+ await page.goto(origin+'/guess-the-pokemon/');assert.equal(await page.locator('[data-static-sponsor]').count(),0);
+ assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
+ assert.match(await readFile(join(stage,'privacy/index.html'),'utf8'),/No sponsor scripts, tracking pixels/);
+ console.log('Static sponsorship QA passed: one approved calculator, no game placements, four viewport widths, no third-party requests.');
  console.log('Public candidate QA passed: 13 pages, exact selective sitemap, headers, data hashes, contact and privacy, first-visit catalog, exact shared team, evolution and zero external main-series requests. TEST ONLY approvals; no deployment.');
 }finally{await browser?.close();server?.close();await rm(dir,{recursive:true,force:true});}
