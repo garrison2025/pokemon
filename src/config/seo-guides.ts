@@ -17,7 +17,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Can I get a shiny or a starter?",
-        "Shiny is a display flag, not an in-game encounter or artwork. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data; assigned nature is a simulation setting, not a species attribute."
+        "Choose Off, Force or Random shiny with your chosen simulated 1-in-N rate; shiny is a flag, not an in-game encounter or artwork. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data. Random sex uses the source gender ratio; random nature and assigned abilities are simulated from the source rules and slots. Species debut region is grouped by generation, not a game roster."
       ],
       [
         "Does the seed reproduce a team?",
@@ -65,9 +65,9 @@ export const guides:Record<string,Guide>={
     "desc": "Create original Pokémon nickname ideas with seven themes, custom lengths and up to 60 results. Copy each name or the whole list.",
     "intro": "Use the Pokémon nickname generator to brainstorm original names for a companion, party member or GO nickname. It combines authored word fragments rather than creating new official species.",
     "steps": [
-      "Choose Cute, Cool, Nature, Funny, Space, Mystic or Classic.",
+      "Choose Cute, Cool, Nature, Funny, Space, Mystic or Classic, optionally with type inspiration from the original wordlist.",
       "Set minimum and maximum length and the number of nicknames; optionally enter a seed.",
-      "Generate and copy the name you like."
+      "Generate, copy or save the nicknames you like locally."
     ],
     "example": "For a nature-themed nickname, try short lengths and choose Nature. The available pool depends on the selected length range.",
     "qa": [
@@ -92,7 +92,7 @@ export const guides:Record<string,Guide>={
   },
   "G04": {
     "title": "Pokémon Wheel – Spin a Custom Pokémon Picker",
-    "desc": "Spin a custom Pokémon wheel with up to 100 entries, remove winners, undo spins or try an original three-stage adventure. No prizes or wagers.",
+    "desc": "Spin a custom Pokémon wheel with up to 100 entries, remove winners, undo spins or try an original six-stage adventure. No prizes or wagers.",
     "intro": "The Pokémon wheel selects one item at random from a custom list. Use it as a spin-the-wheel picker for Pokémon names or your own challenge rules.",
     "steps": [
       "Enter a name per line, up to 100 distinct custom entries, or choose Catalog pool and filter by generation and type. Load game data for real Pokémon.",
@@ -107,7 +107,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Is this a roulette adventure?",
-        "There is an original three-stage adventure mode, but it does not reproduce another site's game rules."
+        "The original six-stage journey lets you recruit, explore or rest. Finish with energy, two companions and two challenge points to win. It does not reproduce another site's game rules."
       ],
       [
         "Is the wheel fair?",
@@ -261,7 +261,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does a nature change HP?",
-        "No. Nature modifiers apply to Attack, Defense, Special Attack, Special Defense and Speed."
+        "No. Nature modifiers apply to Attack, Defense, Special Attack, Special Defense and Speed. From Gen VIII in supported games, mints alter stat alignment without changing the original nature inherited by Everstone."
       ]
     ],
     "related": [
@@ -277,7 +277,7 @@ export const guides:Record<string,Guide>={
     "steps": [
       "Enter base stat manually or load game data and choose a variety and stat.",
       "Select the standard Gen III–V (0–255 EV) or Gen VI–IX (0–252 EV) formula, HP or non-HP, and nature multiplier. Enter each observation as level, stat, EV or ?.",
-      "Calculate and inspect the highlighted possible IVs. Use fixed EV for unchanged training, or separate EV per observation when training differs. Nature multiplier stays shared. Use the base stat from your game; the loaded catalog is not a historical stat archive."
+      "Calculate and inspect the highlighted possible IVs, or open the all-six-stat panel for shared nature and optional highest-IV characteristic constraints (Gen IV onward). Use fixed EV for unchanged training, or separate EV per observation when training differs. Nature multiplier stays shared. Use the base stat from your game; the loaded catalog is not a historical stat archive."
     ],
     "example": "At level 100, a neutral non-HP stat with base 49, EV 0 and observed value 134 gives IV 31: 2×49 + 31 + 5 = 134.",
     "qa": [
@@ -347,7 +347,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Why is the result a range?",
-        "A single current CP can match several level and IV combinations. The range is not a probability distribution."
+        "A single current CP can match several level and IV combinations. The range and combination median are not probability-weighted predictions."
       ],
       [
         "Does it guarantee an evolution is available?",

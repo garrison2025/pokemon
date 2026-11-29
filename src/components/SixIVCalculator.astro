@@ -1,0 +1,15 @@
+---
+import {natures} from '../lib/engine';
+import {ivStatNames} from '../lib/core-finish';
+---
+<details class="panel breed-tool" id="six-iv-panel"><summary><strong>All six stats · IV calculator</strong></summary>
+<p>Enter base stats, observed stats and EVs for one level. All six rows use the same nature. If the nature is unknown, every possible shared nature is checked.</p>
+<form id="six-iv-form"><div class="breed-pair"><div class="field"><label for="six-species">Use loaded species base stats (optional)</label><select id="six-species"><option value="">Manual base stats</option></select></div><div class="field"><label for="six-rule">EV rule</label><select id="six-rule"><option>Gen VI–IX</option><option>Gen III–V</option></select></div><div class="field"><label for="six-level">Level</label><input id="six-level" type="number" min="1" max="100" value="100" required/></div><div class="field"><label for="six-nature">Nature / effective stat alignment</label><select id="six-nature"><option>Unknown</option>{natures.map(n=><option selected={n.name==='Hardy'}>{n.name}</option>)}</select></div></div>
+<div class="table-wrap"><table><thead><tr><th>Stat</th><th>Base</th><th>Observed</th><th>EV (blank = unknown)</th></tr></thead><tbody>{ivStatNames.map((s,i)=><tr><th scope="row">{s}</th><td><input aria-label={s+' base'} id={'six-base-'+i} type="number" min="1" max="255" value="100" required/></td><td><input aria-label={s+' observed'} id={'six-observed-'+i} type="number" min="1" max="9999" value={i===0?'341':'236'} required/></td><td><input aria-label={s+' EV'} id={'six-ev-'+i} type="number" min="0" max="255" value="0"/></td></tr>)}</tbody></table></div>
+<label class="check"><input type="checkbox" id="six-fixed-hp"/> Fixed 1 HP (Shedinja)</label>
+<div class="breed-pair"><div class="field"><label for="six-characteristic">Characteristic's highest-IV stat (Gen IV onward only)</label><select id="six-characteristic"><option value="">None / unknown</option>{ivStatNames.map((s,i)=><option value={String(i)}>{s}</option>)}</select></div><div class="field"><label for="six-remainder">Highest IV remainder (modulo 5)</label><select id="six-remainder">{[0,1,2,3,4].map(i=><option>{i}</option>)}</select></div></div>
+<p class="fine">A characteristic identifies one of the highest IVs and its remainder when divided by 5. Tied highest IVs are possible; the tie-breaker is not inferred. For older Gen III rules, leave the characteristic blank. <a href="https://bulbapedia.bulbagarden.net/wiki/Characteristic">Characteristic reference</a>.</p>
+<button type="submit" class="primary">Calculate all six IVs</button><button type="reset" class="ghost">Reset</button></form>
+<div id="six-iv-result" aria-live="polite"></div><p class="fine">Candidate sets are marginal values compatible with a shared nature and the selected characteristic, not a list of all complete IV spreads. Known and unknown EVs must admit a shared total of at most 510. Use known EVs for tighter results. Hyper Training and alternate stat systems are excluded.</p>
+</details>
+<script>import '../scripts/six-iv-ui';</script>

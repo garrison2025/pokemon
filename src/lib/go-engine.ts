@@ -13,10 +13,10 @@ export function solveGo(x:CandidateInput){
  if(x.hp!==null&&(!Number.isInteger(x.hp)||x.hp<10||x.hp>10000))throw Error('Current HP must be a whole number from 10.');
  if(x.currentCP===null&&(x.level===null||x.ivs.some(v=>v===null)))throw Error('Enter current CP when the level or any IV is unknown.');
  const ivs=x.ivs.map(v=>v===null?Array.from({length:16},(_,i)=>i):[v]);
- let count=0,min=Infinity,max=-Infinity,minLevel=Infinity,maxLevel=-Infinity,first:{level:number;ivs:GoIV;before:number;after:number}|null=null;
+ const outcomes:number[]=[];let count=0,min=Infinity,max=-Infinity,minLevel=Infinity,maxLevel=-Infinity,first:{level:number;ivs:GoIV;before:number;after:number}|null=null;
  for(const [i,m] of cpmValues.entries()){const level=1+i/2;if(x.level!==null&&level!==x.level)continue;
  for(const s of ivs[2]){if(x.hp!==null&&Math.max(10,Math.floor((x.before[2]+s)*m))!==x.hp)continue;
- for(const d of ivs[1])for(const a of ivs[0]){const iv:GoIV=[a,d,s],before=goCP(x.before,iv,m);if(x.currentCP!==null&&before!==x.currentCP)continue;const after=goCP(x.after,iv,m);count++;min=Math.min(min,after);max=Math.max(max,after);minLevel=Math.min(minLevel,level);maxLevel=Math.max(maxLevel,level);if(!first)first={level,ivs:iv,before,after};}}
+ for(const d of ivs[1])for(const a of ivs[0]){const iv:GoIV=[a,d,s],before=goCP(x.before,iv,m);if(x.currentCP!==null&&before!==x.currentCP)continue;const after=goCP(x.after,iv,m);count++;outcomes.push(after);min=Math.min(min,after);max=Math.max(max,after);minLevel=Math.min(minLevel,level);maxLevel=Math.max(maxLevel,level);if(!first)first={level,ivs:iv,before,after};}}
  }
- return count?{count,min,max,minLevel,maxLevel,first}:null;
+ if(!count)return null;outcomes.sort((a,b)=>a-b);const median=(outcomes[Math.floor((count-1)/2)]+outcomes[Math.floor(count/2)])/2;return {count,min,max,median,minLevel,maxLevel,first};
 }
