@@ -1,0 +1,23 @@
+---
+import {routes,url} from '../config/routes';
+import type {Tool} from '../config/routes';
+import {fields} from '../config/fields';
+import '../styles/global.css';
+const {tool}=Astro.props as {tool:Tool};
+const groups=['Explore','Create','Play','Calculate'];
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{tool.title} | Creature Atlas Preview</title><meta name="description" content={tool.description}/><meta name="theme-color" content="#f5f7fa"/><link rel="icon" href="/icon.svg" type="image/svg+xml"/></head>
+<body>
+<a class="skip" href="#main">Skip to tool</a>
+<header><div class="head"><a class="brand" href="/"><span class="mark" aria-hidden="true">✳</span> Creature<span>Atlas</span></a><nav aria-label="Primary">{routes.slice(0,6).map(r=><a class:list={[r.id===tool.id&&'active']} href={url(r.slug)}>{r.id==='G01'?'Generator':r.id==='G02'?'Favorites':r.id==='G03'?'Names':r.id==='G04'?'Wheel':r.id==='G05'?'Quiz':'Types'}</a>)}</nav><button type="button" id="theme" class="ghost">Theme</button></div></header>
+<main id="main" data-tool={tool.id}>
+<div class="crumb"><a href="/">Tools</a> / {tool.group} / {tool.id}</div>
+<div class="intro"><span class="eyebrow">CREATURE WORKSHOP / {tool.group.toUpperCase()}</span><h1>{tool.title}</h1><p>{tool.description}</p><div class="status"><span>Development preview</span> · Fictional fixtures where species data is needed · No ads or tracking</div></div>
+<div class="workspace"><section class="panel" aria-labelledby="settings"><div class="panel-title"><span class="step">01</span><h2 id="settings">Configure</h2></div><form id="tool-form"><div class="fields">{fields[tool.id].map(f=><div class:list={['field',f.kind==='textarea'||f.kind==='multi'?'wide':'']}>{f.kind==='check'?<label class="check"><input type="checkbox" name={f.name}/>{f.label}</label>:<><label for={f.name}>{f.label}</label>{f.kind==='select'||f.kind==='multi'?<select id={f.name} name={f.name} multiple={f.kind==='multi'} size={f.kind==='multi'?Math.min(8,f.options!.length):undefined}>{f.options!.map((v,i)=><option value={v} selected={f.kind==='multi'?f.value==='ALL'||f.value?.split('|').includes(v):f.value?v===f.value:i===0}>{v}</option>)}</select>:f.kind==='textarea'?<textarea id={f.name} name={f.name} rows="4" maxlength="4000">{f.value}</textarea>:<input id={f.name} name={f.name} type={f.kind==='number'?'number':'text'} value={f.value} min={f.min} max={f.max} maxlength="200" required={f.kind==='number'}/>}</>}</div>)}</div><div class="actions"><button class="primary" type="submit">{['G01','G03','G07'].includes(tool.id)?'Generate':tool.id==='G04'?'Spin / advance': ['G02','G05','G13'].includes(tool.id)?'Start / restart':'Calculate / filter'} <span aria-hidden="true">→</span></button><button type="reset" class="ghost">Reset</button></div></form><p class="fine">{tool.guide}</p></section>
+<section class="panel output"><div class="panel-title"><span class="step">02</span><h2>Results</h2><button type="button" class="ghost small" id="copy">Copy</button></div><div id="result" aria-live="polite"><div class="empty"><span aria-hidden="true">✳</span><h3>Ready when you are</h3><p>Choose your settings to begin.</p></div></div><p id="message" role="status"></p><details><summary>Session history</summary><div id="history"></div><button type="button" class="ghost" id="clear">Clear local history</button></details></section></div>
+<section class="learn"><article class="panel"><h2>How to use this tool</h2><p>{tool.guide}</p><h3>Inputs and results</h3><p>{tool.description} Your choices and results are processed in your browser. Use Copy to save a text result.</p><h3>Data and limitations</h3><p>Development fixture v0.1.0. No official artwork, audio, species database or endorsement is claimed. Calculation rules still require independent game-version validation before publication. <a href="/credits/">Data and credits</a>.</p></article><aside class="panel"><h2>More tools</h2>{groups.map(group=><div class="related"><h3>{group}</h3>{routes.filter(r=>r.group===group&&r.id!==tool.id).map(r=><a href={url(r.slug)}>{r.title}<span aria-hidden="true">↗</span></a>)}</div>)}</aside></section>
+</main><footer><span>Creature Atlas · independent development project</span><a href="/credits/">Credits &amp; copyright</a><a href="/privacy/">Privacy</a><a href="/about/">About</a></footer>
+<script>import '../scripts/client';</script>
+</body></html>

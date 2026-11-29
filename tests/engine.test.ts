@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {types,multiplier,seeded,sample,natures,names,compatibility,statValue,ivCandidates,cp} from '../src/lib/engine.ts';
+test('sample is unique, deterministic and rejects empty pool',()=>{assert.deepEqual(sample([1,2,3],3,seeded('x')),sample([1,2,3],3,seeded('x')));assert.equal(new Set(sample([1,2,3],3,seeded('x'))).size,3);assert.throws(()=>sample([],1));});
+test('modern matrix has all 324 cells and valid factors',()=>{for(const a of types)for(const d of types)assert.ok([0,.5,1,2].includes(multiplier(a,[d])));assert.equal(multiplier('Electric',['Water','Ground']),0);assert.equal(multiplier('Ice',['Grass','Flying']),4);assert.equal(multiplier('Fire',['Water','Dragon']),.25);assert.throws(()=>multiplier('Fire',['Water','Water']));});
+test('natures complete and correct examples',()=>{assert.equal(natures.length,25);assert.equal(natures.filter(n=>n.up==='Neutral').length,5);assert.deepEqual(natures.find(n=>n.name==='Adamant'),{name:'Adamant',up:'Attack',down:'Sp. Attack'});assert.deepEqual(natures.find(n=>n.name==='Timid'),{name:'Timid',up:'Speed',down:'Attack'});});
+test('names unique and bounded',()=>{const n=names('Cute',60,2,20,seeded('x'));assert.equal(new Set(n).size,60);assert.throws(()=>names('Cute',60,20,20));});
+test('breeding edge cases',()=>{assert.match(compatibility(['Ditto'],['Ditto'],'Genderless','Genderless'),/Incompatible/);assert.match(compatibility(['Field'],['Field'],'Female','Male'),/Potentially/);assert.match(compatibility(['Field'],['Undiscovered'],'Male','Female'),/Incompatible/);});
+test('IV exact and ambiguous cases',()=>{assert.equal(statValue(100,31,0,100,1),236);assert.deepEqual(ivCandidates(100,[{level:100,stat:236,ev:0}],1),[31]);assert.ok(ivCandidates(100,[{level:1,stat:7,ev:null}],null).length>1);assert.throws(()=>ivCandidates(100,[{level:0,stat:1,ev:0}],1));});
+test('CP independent arithmetic',()=>{assert.equal(cp([100,100,100],[0,0,0],.5),250);assert.equal(cp([150,150,150],[0,0,0],.5),562);assert.throws(()=>cp([100,100,100],[16,0,0],.5));});
