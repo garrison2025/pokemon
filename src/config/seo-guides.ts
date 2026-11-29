@@ -231,7 +231,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this cover Emerald breeding or hatch steps?",
-        "Inheritance odds remain limited to Sword/Shield and Scarlet/Violet. The single-egg walking reference covers eight ordinary cycle rule groups from Gen II through IX and supports appropriate ability acceleration. Enter a counter verified for your selected game. Species exceptions, game availability, temporary powers, special dates, exact timing and egg moves remain outside this model. Rule source: Bulbapedia, Egg cycle."
+        "Inheritance odds remain limited to Sword/Shield and Scarlet/Violet. With loaded species data, select a generation to estimate offspring species, including nine incense families, Nidoran and Volbeat/Illumise counterparts, and Manaphy/Phione with Ditto. Current egg groups are not a complete historical archive. The single-egg walking reference covers eight ordinary cycle rule groups from Gen II through IX and supports appropriate ability acceleration. Enter a counter verified for your selected game. Regional forms, game availability, other species exceptions, temporary powers, special dates, exact timing and egg moves remain outside this model. Rule source: Bulbapedia, Egg cycle."
       ]
     ],
     "related": [
