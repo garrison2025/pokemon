@@ -25,5 +25,5 @@ G09:[txt('search','Search nature'),select('up','Increases',['Any','Neutral','Att
 G10:[...(realCatalog?[select('ivSpecies','Pokémon / variety',['Manual',...creatures.map(x=>x.name)]),select('ivStat','Base stat to use',['HP','Attack','Defense','Sp. Attack','Sp. Defense','Speed'],'Attack')]:[]),num('base','Base stat','100',1,255),select('ivRule','Stat formula / EV limit',['Gen VI–IX','Gen III–V']),select('ivEVMode','EV across observations',['Fixed EV','Separate EV per observation']),select('kind','Stat kind',['Other','HP','Fixed 1 HP']),select('nature','Nature multiplier',['Unknown','0.9','1','1.1']),area('observations','Level, observed stat, EV or ?','100, 236, 0')],
 G11:[multi('creatures','Select 2–6 creatures',creatures.map(c=>c.name),creatures.slice(0,2).map(c=>c.name).join('|'))],
 G12:[txt('before','Current base attack, defense, stamina','100,100,100'),txt('after','Evolved base attack, defense, stamina','150,150,150'),txt('ivs','Attack, defense, stamina IVs','10,10,10'),txt('cpm','CP multiplier (known level)','0.5'),num('current','Current CP (0 = not checked)','0',0,100000)],
-G13:[select('mode','Mode',['Daily UTC','Unlimited'])]
+G13:[{name:'feedbackMode',label:'Six guesses with attribute feedback',kind:'check'},select('mode','Mode',['Daily UTC','Unlimited'])]
 };
