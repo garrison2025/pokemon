@@ -3,7 +3,7 @@ export const pin='de6760be38b60a3024f1d9054330ff265f0dc619';
 const base='https://raw.githubusercontent.com/PokeAPI/pokeapi/'+pin+'/';
 const assert={ok(v,m='Invalid source data'){if(!v)throw Error(m)},equal(a,b,m='Unexpected source value'){if(a!==b)throw Error(m)},deepEqual(a,b,m='Unexpected source values'){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m)}};
 async function hash(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
-export const files=['pokemon','pokemon_species','pokemon_species_names','pokemon_stats','pokemon_types','pokemon_abilities','abilities','types','pokemon_forms','pokemon_form_names','pokemon_egg_groups','egg_groups'];
+export const files=['pokemon','pokemon_species','pokemon_species_names','pokemon_stats','pokemon_types','pokemon_abilities','abilities','types','pokemon_forms','pokemon_form_names','pokemon_egg_groups','egg_groups','pokedexes','pokemon_dex_numbers','pokedex_version_groups','version_groups','pokemon_stats_past'];
 export function csv(text){
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=ch;}
@@ -48,6 +48,17 @@ const records=tables.pokemon.map(r=>{
 assert.equal(new Set(records.map(x=>x.id)).size,records.length);assert.equal(records.filter(r=>r.isDefault).length,species.size,'Default species coverage');assert.equal(records.length,tables.pokemon.length,'Variety coverage');const labelCounts=new Map();for(const r of records)labelCounts.set(r.name,(labelCounts.get(r.name)||0)+1);for(const r of records)if(labelCounts.get(r.name)>1)r.name+=' · '+r.identifier;assert.equal(new Set(records.map(r=>r.name)).size,records.length,'Unique display names');
 const bulba=records.find(r=>r.id===1),pika=records.find(r=>r.id===25),mewtwo=records.find(r=>r.id===150);
 assert.deepEqual(bulba.stats,[45,49,49,65,65,45]);assert.deepEqual(bulba.types,['Grass','Poison']);assert.equal(pika.name,'Pikachu');assert.deepEqual(pika.types,['Electric']);assert.equal(mewtwo.rarity,'Legendary');
+// A regional dex is a species index, not a game transfer/encounter roster.
+const dexById=byId(tables.pokedexes),versionById=byId(tables.version_groups),dexBySpecies=group(tables.pokemon_dex_numbers,'species_id'),linksByDex=group(tables.pokedex_version_groups,'pokedex_id'),pastByPokemon=group(tables.pokemon_stats_past,'pokemon_id');
+assert.equal(tables.pokemon_dex_numbers.length,8010);assert.equal(tables.pokedexes.length,35);assert.equal(tables.pokedex_version_groups.length,45);assert.equal(tables.version_groups.length,32);assert.equal(tables.pokemon_stats_past.length,235);
+for(const row of tables.pokemon_dex_numbers){assert.ok(species.has(Number(row.species_id))&&dexById.has(Number(row.pokedex_id))&&Number(row.pokedex_number)>0,'Invalid dex link');}
+for(const row of tables.pokedex_version_groups){assert.ok(dexById.has(Number(row.pokedex_id))&&versionById.has(Number(row.version_group_id)),'Invalid version link');}
+for(const r of records){
+ r.dexVersions=r.isDefault?[...new Set((dexBySpecies.get(r.speciesId)||[]).flatMap(d=>dexById.get(Number(d.pokedex_id)).is_main_series==='1'?(linksByDex.get(Number(d.pokedex_id))||[]).map(l=>versionById.get(Number(l.version_group_id)).identifier):[]))].sort():[];
+ r.pastStats=(pastByPokemon.get(r.id)||[]).filter(x=>Number(x.stat_id)>=1&&Number(x.stat_id)<=6&&Number(x.generation_id)>=2).map(x=>({through:Number(x.generation_id),stat:Number(x.stat_id)-1,value:Number(x.base_stat)})).sort((a,b)=>a.through-b.through||a.stat-b.stat);
+ assert.ok(r.pastStats.every(x=>Number.isInteger(x.through)&&x.through<=9&&Number.isInteger(x.value)&&x.value>=1&&x.value<=255),'Invalid past stat');
+}
+assert.ok(pika.dexVersions.includes('red-blue'));assert.ok(!mewtwo.dexVersions.includes('scarlet-violet'));
 const snapshot={schema:2,source:'PokeAPI/pokeapi',pin,manifest,license,records};
 return snapshot;
 }
