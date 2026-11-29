@@ -14,6 +14,14 @@ const incenseRules=[
 ] as const;
 export const incenseItems=['None',...incenseRules.map(r=>r.item)];
 const sid=(x:ParentSpecies)=>x.speciesId??x.id;
+// Documented Gen VIII additions. Keep the existing pinned catalog unchanged.
+// https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_breeding_attributes#Changes
+const historicalGroups:Record<number,string>={280:'Amorphous',281:'Amorphous',282:'Amorphous',475:'Amorphous',328:'Bug',329:'Bug',330:'Bug',701:'Human-Like',712:'Monster',713:'Monster',714:'Flying',715:'Flying'};
+export function eggGroupsForGeneration(parent:ParentSpecies,gen:number):string[]{
+ if(!Number.isInteger(gen)||gen<2||gen>9)throw Error('Invalid breeding generation.');
+ const old=historicalGroups[sid(parent)];
+ return gen<8&&old?[old]:[...(parent.eggGroups??[])];
+}
 export function breedingOutcomes(a:ParentSpecies,b:ParentSpecies,sa:string,sb:string,all:ParentSpecies[],gen:number,items:string[]){
  if(!Number.isInteger(gen)||gen<2||gen>9||items.length!==2||items.some(i=>!incenseItems.includes(i)))throw Error('Invalid breeding rule inputs.');
  const result=(status:string,ids:number[]=[],reason='')=>({status,ids,reason});
@@ -23,7 +31,7 @@ export function breedingOutcomes(a:ParentSpecies,b:ParentSpecies,sa:string,sb:st
  if((da&&!db&&[489,490].includes(sid(b)))||(db&&!da&&[489,490].includes(sid(a)))){
   return gen>=4?result('Potentially compatible: special Ditto pairing',[489],'Manaphy or Phione with Ditto produces Phione.'):result('Unavailable before Gen IV');
  }
- const status=compatibility(a.eggGroups??[],b.eggGroups??[],sa,sb);
+ const status=compatibility(eggGroupsForGeneration(a,gen),eggGroupsForGeneration(b,gen),sa,sb);
  if(!status.startsWith('Potentially compatible'))return result(status);
  const root=offspringCandidate(a,b,sa,sb,all);
  if(!root)return result(status,[],'Lineage data or parent sex is incomplete.');

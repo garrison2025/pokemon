@@ -10,3 +10,11 @@ test('two power items select one; different values at same stat',()=>{const x=in
 test('nature with zero, one and two everstones',()=>{const x=input();x.b.item='None';close(breeding(x).nature,1/25);x.b.item='Everstone';close(breeding(x).nature,1);x.a.item='Everstone';x.a.nature='Adamant';close(breeding(x).nature,.5)});
 test('SwSh/SV shiny rolls and stable batch math',()=>{const x=input();close(breeding(x).shiny,1/4096);x.charm=true;assert.equal(breeding(x).rolls,2);x.masuda=true;assert.equal(breeding(x).rolls,8);x.charm=false;assert.equal(breeding(x).rolls,6);close(atLeastOne(0,100),0);close(atLeastOne(1,100),1)});
 test('invalid targets and parent inputs rejected',()=>{const x=input();x.targets=[null,null,null,null,null,null];assert.throws(()=>breeding(x));x.targets[0]=32;assert.throws(()=>breeding(x));});
+
+test('historic distinct IV inheritance and Emerald/DPPt overwrite distribution',()=>{
+ const x=input();x.a.item='None';x.b.item='None';x.ivGame='Ruby / Sapphire / FRLG';close(breeding(x).iv,1/32**3);
+ x.ivGame='Emerald / DPPt';const r=breeding(x);close(r.iv,(4/32**5+52/32**4+64/32**3)/120);close(r.dist.reduce((a,b)=>a+b,0),1);
+ x.ivGame='HGSS / Gen V';close(breeding(x).iv,1/32**3);
+ x.a.item='Power Speed';x.a.ivs[5]=0;x.targets=[null,null,null,null,null,0];close(breeding(x).iv,1);
+ x.ivGame='Emerald / DPPt';assert.throws(()=>breeding(x));x.a.item='Destiny Knot';assert.throws(()=>breeding(x));
+});

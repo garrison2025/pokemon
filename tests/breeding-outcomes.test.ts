@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {breedingOutcomes} from '../src/lib/breeding-outcomes.ts';
+import {breedingOutcomes,eggGroupsForGeneration} from '../src/lib/breeding-outcomes.ts';
 const species=(id:number,eggs:string[],generation=1,evolvesFrom?:number)=>({id,speciesId:id,name:'Species '+id,eggGroups:eggs,isDefault:true,generation,evolvesFrom});
 const ditto=species(132,['Ditto']);
 test('all nine incense families: before introduction, without incense, with incense, Gen IX',()=>{
@@ -34,4 +34,16 @@ test('ordinary lineage, invalid generations, unavailable species and two Ditto',
  assert.match(breedingOutcomes(future,ditto,'Female','Genderless',[future,ditto],8,['None','None']).status,/Unavailable/);
  assert.match(breedingOutcomes(ditto,ditto,'Genderless','Genderless',[ditto],8,['None','None']).status,/Incompatible/);
  assert.throws(()=>breedingOutcomes(parent,ditto,'Male','Genderless',[parent,ditto],1,['None','None']));
+});
+
+test('all twelve documented egg group changes apply only from Gen VIII',()=>{
+ const groups=[[280,'Amorphous','Human-Like'],[281,'Amorphous','Human-Like'],[282,'Amorphous','Human-Like'],[475,'Amorphous','Human-Like'],[328,'Bug','Dragon'],[329,'Bug','Dragon'],[330,'Bug','Dragon'],[701,'Human-Like','Flying'],[712,'Monster','Mineral'],[713,'Monster','Mineral'],[714,'Flying','Dragon'],[715,'Flying','Dragon']] as const;
+ for(const [id,old,added] of groups){
+  const p=species(id,[old,added],6),partner=species(999,[added],6),all=[p,partner];
+  assert.deepEqual(eggGroupsForGeneration(p,7),[old]);
+  assert.deepEqual(eggGroupsForGeneration(p,8),[old,added]);
+  assert.deepEqual(eggGroupsForGeneration(p,9),[old,added]);
+  assert.match(breedingOutcomes(p,partner,'Female','Male',all,7,['None','None']).status,/Incompatible/);
+  assert.match(breedingOutcomes(p,partner,'Female','Male',all,8,['None','None']).status,/Potentially compatible/);
+ }
 });
