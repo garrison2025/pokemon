@@ -43,9 +43,9 @@ export const routes = [
     "id": "G06",
     "slug": "pokemon-type-calculator",
     "title": "Pokémon Type Calculator",
-    "description": "Inspect modern type strengths, weaknesses, resistances and immunities.",
+    "description": "Calculate historical and modern weaknesses, resistances, inverse battles, defensive Tera typing and team coverage.",
     "group": "Calculate",
-    "guide": "Select defending types or an attacking type. Basic Gen 6+ matrix; no abilities or special battle rules."
+    "guide": "Choose a ruleset and view. Defense supports Gen IX Tera and selected ability scenarios for ordinary damaging moves. Team coverage is type-only, not a moveset or damage simulation. Stellar attacks, special moves, field effects and species legality are not modeled."
   },
   {
     "id": "G07",
