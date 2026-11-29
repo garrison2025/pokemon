@@ -181,12 +181,12 @@ export const guides:Record<string,Guide>={
     ]
   },
   "G07": {
-    "title": "Random Pokémon Type Generator – Pick One or Two Types",
-    "desc": "Pick a random Pokémon type or a distinct two-type combination from an editable pool of 18 modern types. Optional reproducible seed.",
-    "intro": "This random Pokémon type picker chooses types, not species. It is useful for type challenges or deciding a theme for your next playthrough.",
+    "title": "Random Pokémon Type Generator – Picker and Type Wheel",
+    "desc": "Pick one or two random Pokémon types or spin a type wheel using an editable pool of 18 modern types. Optional reproducible seed.",
+    "intro": "This random Pokémon type picker and spinner chooses types, not species. Use the picker for one or two distinct types, or spin the wheel for a single type challenge.",
     "steps": [
       "Choose the types allowed in your pool.",
-      "Set one or two types and optionally enter a seed.",
+      "Choose Picker for one or two types, or Wheel for one type; optionally enter a seed.",
       "Generate a distinct type selection. Use the type calculator to check weaknesses."
     ],
     "example": "If your pool is Fire, Water and Grass, a two-type draw returns two different entries. An order-independent pair has a 1-in-3 chance when drawing uniformly.",
@@ -201,7 +201,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Is this a type wheel?",
-        "It is a random picker rather than an animated type wheel. The separate wheel accepts a custom list."
+        "Yes. Wheel mode spins the selected type pool and reveals one uniformly selected type. The animation illustrates the preselected result; Picker mode still supports two distinct types."
       ]
     ],
     "related": [
@@ -212,10 +212,10 @@ export const guides:Record<string,Guide>={
   },
   "G08": {
     "title": "Pokémon Breeding Calculator – IV, Nature and Shiny Odds",
-    "desc": "Check egg-group compatibility and calculate exact IV inheritance, Everstone nature odds and shiny egg probabilities for standard Sword/Shield and Scarlet/Violet rules.",
-    "intro": "Plan egg breeding with two separate tools: a basic compatibility checker and an exact probability planner for standard Sword/Shield and Scarlet/Violet breeding. Probabilities assume a compatible pair.",
+    "desc": "Check egg groups, offspring, historical and modern IV inheritance, nature, Hidden Ability, hatch and shiny egg probability references.",
+    "intro": "Plan breeding with compatibility and offspring checks, historical and modern IV models, and separate nature, Hidden Ability, shiny and hatch references. Results are conditional on compatible parents and the selected rules.",
     "steps": [
-      "Enter each parent's six IVs, true nature and held item.",
+      "Choose the IV inheritance rule group. Enter each parent's six IVs, true nature and held item.",
       "Set exact desired IVs (leave irrelevant stats blank), desired nature, Masuda language setting, Shiny Charm and egg count.",
       "Calculate IV, nature and shiny odds separately, and the chance of at least one success in a batch. Use the historical rule panel for Hidden Ability transmission and game-specific shiny odds."
     ],

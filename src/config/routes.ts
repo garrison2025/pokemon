@@ -51,9 +51,9 @@ export const routes = [
     "id": "G07",
     "slug": "random-pokemon-type-generator",
     "title": "Random Pokémon Type Generator",
-    "description": "Generate one or two distinct types from an editable pool.",
+    "description": "Pick one or two distinct types, or spin a one-type wheel from an editable pool.",
     "group": "Create",
-    "guide": "Select the allowed types and draw without replacement."
+    "guide": "Select the allowed types. Picker draws without replacement; Wheel selects one type uniformly."
   },
   {
     "id": "G08",
@@ -61,7 +61,7 @@ export const routes = [
     "title": "Pokémon Breeding Calculator",
     "description": "Check breeding compatibility and calculate IV, nature and shiny egg probabilities.",
     "group": "Calculate",
-    "guide": "Use the probability planner for Sword/Shield or Scarlet/Violet, assuming compatible parents; check egg groups and sexes separately below. Species exceptions are not inferred."
+    "guide": "Choose the IV rule group and use separate nature, shiny and Hidden Ability references. Check egg groups and sexes separately; loaded species data enables selected historical offspring and incense rules. Results assume a compatible pair and do not certify game-specific availability."
   },
   {
     "id": "G09",

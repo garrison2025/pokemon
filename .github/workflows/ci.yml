@@ -17,6 +17,12 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run build
+      - name: Review keyword feature scope against built pages
+        run: node scripts/keyword-coverage.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keyword-coverage-report
+          path: qa-output/keyword-coverage.json
       - name: Verify draft release metadata without changing preview
         run: |
           npm run release:plan -- https://example.test
