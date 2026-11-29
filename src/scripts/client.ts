@@ -58,7 +58,7 @@ function setupLocalMedia(){
  const skipped=await localMedia.replace(files,new Set(creatures.map(c=>c.id)));status.textContent=localMedia.count('image')+' images · '+localMedia.count('shiny')+' shiny images · '+localMedia.count('cry')+' sounds · '+skipped+' skipped';refreshLocalArt();
  }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{input.value='';input.disabled=false;remove.disabled=false;}});
  form.append(panel);
- form.addEventListener('reset',()=>queueMicrotask(()=>{if(!input.disabled)reset();}));
+ form.addEventListener('reset',()=>queueMicrotask(()=>{if(!input.disabled)reset();else status.textContent='File import in progress; clear local media when it completes.';}));
 }
 function fixturePortrait(creature:typeof creatures[number]){
  const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 144 132');s.setAttribute('aria-hidden','true');s.classList.add('fixture-portrait');
