@@ -242,5 +242,8 @@
       "indexing": false,
       "approvalEvidence": null
     }
-  ]
+  ],
+  "rightsContactEmail": null,
+  "rightsContactEvidence": null,
+  "releaseEvidence": null
 }
