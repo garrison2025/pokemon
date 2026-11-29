@@ -29,6 +29,6 @@ test('synthetic approval is explicit, never enables advertisements',()=>{
  const a=publicToolHtml(h,result.plan!.routes[0]);assert.match(a,/content="index,follow"/);assert.match(a,/rel="canonical" href="https:\/\/example.test\//);
  assert.match(publicToolHtml(h,result.plan!.routes[1]),/content="noindex,follow"/);
  assert.throws(()=>publicToolHtml(h.replace('atlas-static-evolution','missing'),result.plan!.routes[0]));
- const headers=publicHeaders('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n');assert.doesNotMatch(headers,/X-Robots-Tag/);assert.match(headers,/immutable/);assert.match(headers,/nosniff/);
+ const headers=publicHeaders('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n');assert.doesNotMatch(headers.split('/data/pokemon-*')[0],/X-Robots-Tag/);assert.match(headers,/X-Robots-Tag: noindex, nofollow/);assert.match(headers,/immutable/);assert.match(headers,/nosniff/);
  const contact=publicSupportHtml(readFileSync('src/pages/contact.astro','utf8'),'contact','https://example.test','contact@example.test');assert.match(contact,/mailto:contact@example.test/);assert.doesNotMatch(contact,/not yet configured/);
 });
