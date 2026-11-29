@@ -5,7 +5,7 @@ export const routes = [
     "title": "Random Pokémon Generator",
     "description": "Generate one creature or a team using filters, unique picks and a reproducible seed.",
     "group": "Explore",
-    "guide": "Choose a pool, set quantity and generate. Preview uses fictional creatures."
+    "guide": "Choose a pool, set quantity and generate. Use demo or opt-in game data."
   },
   {
     "id": "G02",
@@ -35,7 +35,7 @@ export const routes = [
     "id": "G05",
     "slug": "guess-the-pokemon",
     "title": "Guess the Pokémon",
-    "description": "Practice a text clue quiz with fictional preview creatures.",
+    "description": "Practice a text clue quiz with demo creatures or locally loaded game data.",
     "group": "Play",
     "guide": "Answer clues, skip or reveal. Image and audio modes are not enabled."
   },
@@ -83,9 +83,9 @@ export const routes = [
     "id": "G11",
     "slug": "compare-pokemon",
     "title": "Compare Pokémon",
-    "description": "Compare two to six fictional preview creatures by stats and weaknesses.",
+    "description": "Compare two to six creatures by stats and weaknesses.",
     "group": "Calculate",
-    "guide": "Select at least two creatures. Values are illustrative, not game data."
+    "guide": "Select at least two creatures. Demo values are illustrative; game data is available through local loading."
   },
   {
     "id": "G12",
@@ -101,7 +101,7 @@ export const routes = [
     "title": "Daily Pokémon Guess",
     "description": "Solve a reproducible UTC daily clue challenge.",
     "group": "Play",
-    "guide": "Guess a fictional creature from its attributes. Daily seed uses UTC, unlimited mode uses a fresh seed."
+    "guide": "Guess a creature from its attributes. Daily seed uses UTC, unlimited mode uses a fresh seed."
   }
 ] as const;
 export type Tool = typeof routes[number];
