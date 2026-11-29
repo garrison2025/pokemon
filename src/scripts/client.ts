@@ -1,4 +1,4 @@
-import {creatures,stats} from '../data/fixtures';
+import {creatures,stats,realCatalog,catalogKey} from '../data/catalog';
 import {types,multiplier,seeded,random,sample,natures,names,compatibility,ivCandidates,cp} from '../lib/engine';
 const main=document.querySelector<HTMLElement>('main[data-tool]')!;
 const id=main.dataset.tool!;
@@ -6,7 +6,7 @@ const form=document.querySelector<HTMLFormElement>('#tool-form')!;
 const result=document.querySelector<HTMLElement>('#result')!;
 const message=document.querySelector<HTMLElement>('#message')!;
 const history=document.querySelector<HTMLElement>('#history')!;
-const key='atlas:v1:'+id;
+const key='atlas:v1:'+id+(realCatalog?':'+catalogKey:'');
 const read=(k:string)=>{try{return localStorage.getItem(k)}catch{return null}};
 const write=(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* in-memory session continues */}};
 let logs:string[]=[];try{const x=JSON.parse(read(key)||'[]');if(Array.isArray(x))logs=x.filter(v=>typeof v==='string').slice(0,20)}catch{}
@@ -43,11 +43,23 @@ function fixturePortrait(creature:typeof creatures[number]){
  add('path',{d:'M67 83Q72 88 77 83',fill:'none',stroke:colors[1],'stroke-width':2,'stroke-linecap':'round'});
  const e=emblem(type);e.setAttribute('x','59');e.setAttribute('y','24');e.setAttribute('width','26');e.setAttribute('height','26');e.setAttribute('color',colors[1]);e.classList.add('portrait-symbol');s.append(e);return s;
 }
+function showCreatureDetails(creature:typeof creatures[number],trigger:HTMLButtonElement){
+ const dialog=document.createElement('dialog');dialog.className='creature-dialog';dialog.setAttribute('aria-labelledby','creature-detail-title');
+ const header=node('div','','detail-header'),heading=node('h2',creature.name);heading.id='creature-detail-title';header.append(heading);button('Close',()=>dialog.close(),header);dialog.append(header,node('p',realCatalog?'Local data · default species · no official artwork':'Fictional preview specimen · illustrative values','detail-caption'));
+ const tags=node('div','','type-chips');for(const type of creature.types){const chip=node('span',type,'type-chip');elementColor(chip,type);tags.append(chip)}dialog.append(tags);
+ const meta=node('p','Generation '+creature.generation+' · '+creature.stage+' · '+creature.rarity);dialog.append(meta);
+ const statGrid=node('div','','detail-stats');for(const [i,label] of stats.entries()){const line=node('div','','detail-stat'),track=node('span','','detail-track'),bar=node('i');bar.style.width=Math.min(100,creature.stats[i]/255*100)+'%';track.append(bar);line.append(node('span',label),track,node('b',String(creature.stats[i])));statGrid.append(line)}dialog.append(statGrid,node('p','Base stat total: '+creature.stats.reduce((a,b)=>a+b,0)));
+ const abilities=creature.abilities?.map(a=>a.name+(a.hidden?' (hidden)':'')).join(', ')||creature.ability;dialog.append(node('h3','Abilities'),node('p',abilities));
+ if(creature.heightDm!==undefined)dialog.append(node('p','Height: '+creature.heightDm/10+' m · Weight: '+(creature.weightHg??0)/10+' kg'));
+ const weak=types.filter(t=>multiplier(t,creature.types)>1);dialog.append(node('h3','Weaknesses'),node('p',weak.join(', ')||'None'));
+ if(realCatalog)dialog.append(node('p','Source: PokéAPI/pokeapi · '+catalogKey+'. Local review only.'));
+ dialog.addEventListener('close',()=>{dialog.remove();if(trigger.isConnected)trigger.focus()},{once:true});document.body.append(dialog);dialog.showModal();
+}
 function cards(items:{name:string,detail:string,action?:()=>void,label?:string}[]){
  const g=node('div','','result-grid');g.dataset.count=String(items.length);
  for(const [index,item] of items.entries()){
  const c=node('div','','result-card');c.style.setProperty('--card-index',String(Math.min(index,5)));if(id==='G01'){c.dataset.slot=String(index);c.classList.toggle('reveal-card',animatedSlot===-1||animatedSlot===index);}const creature=creatures.find(x=>x.name===item.name);const type=creature?.types[0]||(types.includes(item.name)?item.name:undefined);
- if(type){const art=node('div','','creature-art');elementColor(art,type);if(creature){art.append(node('span','#'+String(creature.id).padStart(3,'0'),'number'),node('span','Preview specimen','fixture-mark'));art.append(fixturePortrait(creature));if(id==='G01'){const slot=node('span','SLOT '+String(index+1).padStart(2,'0'),'slot-label');art.append(slot);}}else art.append(emblem(type));c.append(art);}
+ if(type){const art=node('div','','creature-art');elementColor(art,type);if(creature){art.append(node('span','#'+String(creature.id).padStart(3,'0'),'number'),node('span',realCatalog?'Type symbol':'Preview specimen','fixture-mark'));art.append(realCatalog?emblem(type):fixturePortrait(creature));if(id==='G01'){const slot=node('span','SLOT '+String(index+1).padStart(2,'0'),'slot-label');art.append(slot);}}else art.append(emblem(type));c.append(art);}
  else if(id==='G12'){c.classList.add('cp-card');c.append(node('span','COMBAT POWER','metric-label'));}
  else if(id==='G03'){c.classList.add('name-card');c.append(node('span',String(index+1).padStart(2,'0'),'nickname-index'));}
  else c.append(node('span','✦','glyph'));
@@ -56,6 +68,7 @@ function cards(items:{name:string,detail:string,action?:()=>void,label?:string}[
  if(id==='G01'){for(const [i,label] of [[0,'HP'],[1,'ATK'],[5,'SPD']] as const){const row=node('div','','stat-mini'),track=node('span','','stat-track'),bar=node('i');bar.style.width=Math.min(100,creature.stats[i]/150*100)+'%';track.append(bar);row.append(node('span',label),track,node('span',String(creature.stats[i]),'stat-val'));c.append(row);}}}
  c.append(node('span',item.detail,'card-detail'));
  if(item.action){const b=button(item.label||'Select',item.action,c);if(id==='G01'){const isLocked=locked.has(creature?.id||-1);c.classList.toggle('is-locked',isLocked);b.setAttribute('aria-pressed',String(isLocked));b.classList.add('lock-action');b.setAttribute('aria-label',(isLocked?'Unlock ':'Lock ')+item.name);b.classList.add('card-control');const rr=button('↻ Reroll',()=>rerollSlot(index),c);rr.classList.add('slot-reroll','card-control');rr.disabled=isLocked;rr.setAttribute('aria-label','Reroll slot '+(index+1));}}
+ if(creature&&['G01','G02'].includes(id)){const b=button('View details',()=>showCreatureDetails(creature,b),c);b.classList.add('detail-action');}
  if(id==='G03'){const b=button('Copy name',()=>copy(item.name),c);b.setAttribute('aria-label','Copy '+item.name);}
  g.append(c);
  }result.append(g);output=items.map(x=>x.name+' — '+x.detail).join('\n');
@@ -80,12 +93,12 @@ function generate(save=true){
  const kept=slots.filter((x):x is typeof creatures[number]=>!!x);
  if(check('unique')&&!distinctTypes(kept))throw Error('Locked results share a type. Unlock or disable unique types.');
  const available=eligible.filter(c=>!kept.includes(c));const order=available.length?sample(available,available.length,rng()):[];
- function fill(i:number,used:typeof creatures):boolean{if(i===slots.length)return true;if(slots[i])return fill(i+1,used);for(const x of order){if(used.includes(x)||check('unique')&&used.some(y=>y.types.some(t=>x.types.includes(t))))continue;slots[i]=x;if(fill(i+1,[...used,x]))return true;slots[i]=undefined;}return false;}
+ const failed=new Set<string>();function fill(i:number,used:typeof creatures):boolean{if(i===slots.length)return true;if(slots[i])return fill(i+1,used);const unique=check('unique'),usedTypes=new Set(used.flatMap(x=>x.types)),key=i+':'+[...usedTypes].sort().join(',');if(unique&&failed.has(key))return false;const tried=new Set<string>();for(const x of order){if(used.includes(x)||unique&&x.types.some(t=>usedTypes.has(t)))continue;const pattern=x.types.slice().sort().join(',');if(unique&&tried.has(pattern))continue;tried.add(pattern);slots[i]=x;if(fill(i+1,[...used,x]))return true;slots[i]=undefined;}if(unique)failed.add(key);return false;}
  if(!fill(0,kept))throw Error('No valid team matches these filters and locks.');
  drawn=slots.filter((x):x is typeof creatures[number]=>!!x);locked=new Set(kept.map(x=>x.id));drawSignature=settingsSignature();drawShiny=check('shiny');rerollSerial=0;animatedSlot=-1;showDraw();if(save)record(output);msg(eligible.length+' eligible · '+count+' generated');
 }
 function rerollSlot(index:number){if(!drawn[index]||locked.has(drawn[index].id))return;if(drawSignature!==settingsSignature())throw Error('Filters changed. Generate a new team before rerolling a slot.');const candidates=eligibleForSlot(index);if(!candidates.length)throw Error('No different eligible creature for this slot. Change filters or unlock a card.');const r=val('seed')?seeded(val('seed')+':slot:'+index+':'+(++rerollSerial)):random;const next=sample(candidates,1,r)[0];drawn[index]=next;animatedSlot=index;showDraw();record(output);msg('Slot '+(index+1)+' rerolled · '+next.name);result.querySelector<HTMLButtonElement>('[data-slot="'+index+'"] .slot-reroll')?.focus();}
-function showDraw(){clear();cards(drawn.map(c=>({name:c.name,detail:c.types.join(' / ')+' · Gen '+c.generation+' · '+c.stage+' · '+c.ability+(drawShiny?' · Shiny flag':''),label:locked.has(c.id)?'Unlock':'Lock',action:()=>{const index=drawn.indexOf(c);locked.has(c.id)?locked.delete(c.id):locked.add(c.id);animatedSlot=-2;showDraw();result.querySelector<HTMLButtonElement>('[data-slot="'+index+'"] .lock-action')?.focus()}})));animatedSlot=-2;syncLineup();updateDrawStatus();const actions=node('div','','result-actions');result.append(actions);const again=button('↻ Generate again',()=>generate(),actions);again.classList.add('reroll-action');button('Copy team link',()=>{if(drawSignature!==settingsSignature())throw Error('Generate a new team before sharing changed filters.');const u=new URL(location.pathname,location.origin);for(const [k,v] of new FormData(form))u.searchParams.set(k,String(v));u.searchParams.set('team',drawn.map(x=>x.id).join(','));copy(u.href)},actions);}
+function showDraw(){clear();cards(drawn.map(c=>({name:c.name,detail:c.types.join(' / ')+' · Gen '+c.generation+' · '+c.stage+' · '+c.ability+(drawShiny?' · Shiny flag':''),label:locked.has(c.id)?'Unlock':'Lock',action:()=>{const index=drawn.indexOf(c);locked.has(c.id)?locked.delete(c.id):locked.add(c.id);animatedSlot=-2;showDraw();result.querySelector<HTMLButtonElement>('[data-slot="'+index+'"] .lock-action')?.focus()}})));animatedSlot=-2;syncLineup();updateDrawStatus();const actions=node('div','','result-actions');result.append(actions);const again=button('↻ Generate again',()=>generate(),actions);again.classList.add('reroll-action');button('Copy team link',()=>{if(drawSignature!==settingsSignature())throw Error('Generate a new team before sharing changed filters.');const u=new URL(location.pathname,location.origin);for(const [k,v] of new FormData(form))u.searchParams.set(k,String(v));u.searchParams.set('team',drawn.map(x=>x.id).join(','));u.searchParams.set('catalog',catalogKey);copy(u.href)},actions);}
 if(id==='G01'){form.addEventListener('input',updateDrawStatus);form.addEventListener('change',updateDrawStatus);form.addEventListener('reset',()=>queueMicrotask(updateDrawStatus));}
 function snapshot(){return JSON.stringify({order:favoriteOrder.map(c=>c.id),pending:pending.map(c=>c.id),position})}
 function restore(s:string){const x=JSON.parse(s);const resolve=(ids:number[])=>ids.map(i=>creatures.find(c=>c.id===i)).filter((c):c is typeof creatures[number]=>!!c);favoriteOrder=resolve(x.order);pending=resolve(x.pending);position=x.position;}
@@ -121,7 +134,7 @@ document.querySelector('#copy')?.addEventListener('click',()=>copy(output));
 document.querySelector('#clear')?.addEventListener('click',()=>{logs=[];write(key,'[]');historyRender()});
 if(read('atlas:theme')==='dark')document.documentElement.classList.add('dark');
 document.querySelector('#theme')?.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');write('atlas:theme',dark?'dark':'light')});
-if(id==='G01'){const q=new URLSearchParams(location.search);for(const name of ['count','generation','type','stage','rarity','seed','unique','shiny']){const f=form.elements.namedItem(name);const v=q.get(name);if(v!==null&&v.length<=200&&(f instanceof HTMLInputElement||f instanceof HTMLSelectElement)){if(f instanceof HTMLInputElement&&f.type==='checkbox')f.checked=v==='on';else if(f instanceof HTMLSelectElement){if(Array.from(f.options).some(o=>o.value===v))f.value=v;}else f.value=v;}}if(form.checkValidity()){try{const team=q.get('team');if(team&&/^\d+(,\d+){0,5}$/.test(team)){const ids=team.split(',').map(Number);const members=ids.map(i=>pool().find(c=>c.id===i));if(ids.length===num('count')&&new Set(ids).size===ids.length&&members.every((x):x is typeof creatures[number]=>!!x)&&(!check('unique')||distinctTypes(members))){drawn=members;drawSignature=settingsSignature();drawShiny=check('shiny');animatedSlot=-1;showDraw();msg('Shared preview team loaded');}else generate(false);}else generate(q.has('seed'));}catch(e){msg(String(e))}}}
+if(id==='G01'){const q=new URLSearchParams(location.search);for(const name of ['count','generation','type','stage','rarity','seed','unique','shiny']){const f=form.elements.namedItem(name);const v=q.get(name);if(v!==null&&v.length<=200&&(f instanceof HTMLInputElement||f instanceof HTMLSelectElement)){if(f instanceof HTMLInputElement&&f.type==='checkbox')f.checked=v==='on';else if(f instanceof HTMLSelectElement){if(Array.from(f.options).some(o=>o.value===v))f.value=v;}else f.value=v;}}if(form.checkValidity()){try{const team=q.get('team');if(team&&(q.get('catalog')===catalogKey||!realCatalog&&!q.has('catalog'))&&/^\d+(,\d+){0,5}$/.test(team)){const ids=team.split(',').map(Number);const members=ids.map(i=>pool().find(c=>c.id===i));if(ids.length===num('count')&&new Set(ids).size===ids.length&&members.every((x):x is typeof creatures[number]=>!!x)&&(!check('unique')||distinctTypes(members))){drawn=members;drawSignature=settingsSignature();drawShiny=check('shiny');animatedSlot=-1;showDraw();msg('Shared preview team loaded');}else generate(false);}else generate(q.has('seed'));}catch(e){msg(String(e))}}}
 if(id==='G02'&&read(key+':progress'))button('Resume saved ranking',()=>{restore(read(key+':progress')!);favoriteStep()});
 if(id==='G09'||id==='G06')run();
 if(id==='G01')syncLineup();

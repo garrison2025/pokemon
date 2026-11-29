@@ -1,5 +1,5 @@
 import {types,themes} from '../lib/engine';
-import {creatures} from '../data/fixtures';
+import {creatures,realCatalog} from '../data/catalog';
 export type Field={name:string,label:string,kind?:'number'|'select'|'textarea'|'text'|'multi'|'check',options?:string[],value?:string,min?:number,max?:number};
 const select=(name:string,label:string,options:string[],value?:string):Field=>({name,label,kind:'select',options,value});
 const num=(name:string,label:string,value:string,min:number,max:number):Field=>({name,label,kind:'number',value,min,max});
@@ -9,9 +9,9 @@ const multi=(name:string,label:string,options:string[],value?:string):Field=>({n
 const seed=txt('seed','Seed (optional)');
 const eggs=['Monster','Water 1','Bug','Flying','Field','Fairy','Grass','Human-Like','Water 3','Mineral','Amorphous','Water 2','Ditto','Dragon','Undiscovered'];
 const sexes=['Female','Male','Genderless','Unknown'];
-const filter=[select('generation','Generation',['Any','1','2','3','4']),select('type','Type',['Any',...types])];
+const filter=[select('generation','Generation',['Any',...Array.from({length:realCatalog?9:4},(_,i)=>String(i+1))]),select('type','Type',['Any',...types])];
 export const fields:Record<string,Field[]>={
-G01:[num('count','Team size','3',1,6),...filter,select('stage','Stage',['Any','Starter','Basic','Final']),select('rarity','Rarity',['Any','Common','Rare','Legendary']),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
+G01:[num('count','Team size','3',1,6),...filter,select('stage','Stage',realCatalog?['Any','Basic','Middle','Final','Single stage']:['Any','Starter','Basic','Final']),select('rarity','Rarity',realCatalog?['Any','Standard','Legendary','Mythical']:['Any','Common','Rare','Legendary']),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
 G02:[...filter,num('top','Export top N','5',1,12)],
 G03:[select('theme','Theme',Object.keys(themes)),num('count','Ideas','12',1,60),num('min','Min length','3',2,20),num('max','Max length','12',2,20),seed],
 G04:[area('pool','One candidate per line',creatures.slice(0,6).map(c=>c.name).join('\n')),{name:'remove',label:'Remove after spin',kind:'check'},select('mode','Mode',['Wheel','Adventure']),seed],
