@@ -21,7 +21,7 @@ try{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+' horizontal overflow '+path);
     }
     await page.goto(host+'/');
-    await page.locator('#result .result-card').first().waitFor();
+    await page.locator('#first-data-choice').waitFor();assert.equal(await page.locator('#result .result-card').count(),0);await page.locator('#choose-demo').click();await page.locator('#result .result-card').first().waitFor();
     assert.equal(await page.locator('#eligible-count').textContent(),'12');
     assert.equal(await page.locator('#lineup-count').textContent(),'3 / 3');
     assert.equal(await page.locator('#result .fixture-portrait').count(),3);await page.locator('#team-coverage-summary').waitFor();assert.match(await page.locator('#team-coverage-summary').innerText(),/Shared weaknesses:/);await page.locator('#team-coverage-summary summary').click();assert.equal(await page.locator('#team-coverage-summary tbody tr').count(),18);await page.locator('#team-coverage-summary summary').click();
