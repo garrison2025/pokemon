@@ -1,0 +1,2 @@
+# V6 generator interaction
+Single-slot reroll, stable locked positions, deterministic seeded reroll sequence, exhaustive valid team selection within the 12-fixture pool, explicit changed-filter status, exact shareable fixture team URLs, original brand emblem, staggered animations with reduced-motion support, larger cards and redundant draw control near results. No official assets or data integrated; noindex and commercial gates unchanged. Browser tests extend lock/reroll and exact shared team behavior. Fixture IDs are not real game species IDs.

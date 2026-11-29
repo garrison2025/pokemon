@@ -1,0 +1,20 @@
+/* V6: generator becomes a compact, tactile team builder. */
+.player-v6 [data-tool=G01] .player-intro{padding-bottom:15px}
+.player-v6 [data-tool=G01] .output{background:var(--paper)}
+.player-v6 [data-tool=G01] .result-stage{background:radial-gradient(ellipse at 50% 0,#ddd0fc65,transparent 70%),var(--subtle);padding:12px}
+.player-v6 .draw-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px;font-size:11px;color:var(--muted)}
+.player-v6 .draw-toolbar button{min-height:36px;color:var(--accent);font-weight:800;background:var(--soft)}
+.player-v6 [data-tool=G01] .result-card{animation:none;gap:7px}
+.player-v6 [data-tool=G01] .result-card .creature-art{height:160px;isolation:isolate;border-radius:11px;background:radial-gradient(circle at 50% 42%,#fff9 0 31%,transparent 32%),linear-gradient(150deg,#fff8,transparent 60%),var(--element-bg)}
+.player-v6 [data-tool=G01] .fixture-portrait{width:137px;height:125px}
+.player-v6 .slot-label{position:absolute;top:8px;right:8px;font-size:9px!important;letter-spacing:.8px;color:inherit!important;font-weight:800}
+.player-v6 [data-tool=G01] .result-card .card-control{min-height:40px;margin-top:0}
+.player-v6 [data-tool=G01] .result-card .lock-action{margin-top:auto}
+.player-v6 [data-tool=G01] .slot-reroll{background:var(--soft);color:var(--accent);font-weight:800;border-color:var(--line)}
+.player-v6 [data-tool=G01] .slot-reroll:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.player-v6 [data-tool=G01] .is-locked .creature-art:after{content:'LOCKED';height:auto;width:auto;bottom:7px;left:7px;right:auto;background:var(--paper);filter:none;border-radius:5px;opacity:1;padding:3px 5px;font-size:8px;font-weight:850;z-index:1}
+.player-v6 [data-tool=G01] .result-grid[data-count="1"] .creature-art{height:210px}
+.player-v6 [data-tool=G01] .result-grid[data-count="1"] .fixture-portrait{width:170px;height:155px}
+.player-v6 .player-brand .player-mark{filter:drop-shadow(0 2px 2px #bb8b1930)}
+@media(prefers-reduced-motion:no-preference){.player-v6 [data-tool=G01] .result-card.reveal-card{animation:slot-reveal .42s cubic-bezier(.22,.7,.28,1) both;animation-delay:calc(var(--card-index,0)*45ms)}.player-v6 [data-tool=G01] .reveal-card .fixture-portrait{animation:specimen-pop .48s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--card-index,0)*45ms + 30ms)}@keyframes slot-reveal{0%{opacity:0;transform:translateY(10px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes specimen-pop{0%{opacity:0;transform:scale(.65) rotate(-6deg)}65%{opacity:1;transform:scale(1.05) rotate(0)}100%{opacity:1;transform:scale(1)}}}
+@media(max-width:660px){.player-v6 [data-tool=G01] .result-stage{padding:7px}.player-v6 [data-tool=G01] .result-card .creature-art{height:122px}.player-v6 [data-tool=G01] .fixture-portrait{width:105px;height:96px}.player-v6 [data-tool=G01] .result-card .card-control{min-height:44px}.player-v6 .draw-toolbar button{min-height:44px}.player-v6 [data-tool=G01] .result-grid[data-count="1"] .creature-art{height:180px}.player-v6 [data-tool=G01] .result-grid[data-count="1"] .fixture-portrait{width:145px;height:132px}.player-v6 .slot-label{font-size:8px!important}}
