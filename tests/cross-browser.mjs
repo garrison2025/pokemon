@@ -11,7 +11,7 @@ try{
  for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   const browser=await engine.launch({headless:true});
   try{
-   for(const width of [1440,390,320]){
+   for(const width of [1440,1024,768,390,375,320]){
     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
     const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==host&&['http:','https:'].includes(u.protocol)){external.push(u.origin);return route.abort();}return route.continue();});
@@ -25,4 +25,4 @@ try{
    }
   }finally{await browser.close();}
  }
-}finally{server.kill();await mkdir('qa-output',{recursive:true});await writeFile('qa-output/cross-browser.json',JSON.stringify({rows,complete:rows.length===9,scope:'Emulated viewports, engine-level smoke tests; not physical-device or full offline navigation evidence.'},null,2)+'\n');}
+}finally{server.kill();await mkdir('qa-output',{recursive:true});await writeFile('qa-output/cross-browser.json',JSON.stringify({rows,complete:rows.length===18,scope:'Emulated viewports, engine-level smoke tests; not physical-device or full offline navigation evidence.'},null,2)+'\n');}
