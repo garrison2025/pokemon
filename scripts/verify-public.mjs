@@ -1,0 +1,41 @@
+// Read-only production acceptance; usable against the isolated candidate in CI.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {readPublicReleaseCheck} from './public-release-check.mjs';
+import {adsenseVerificationConfig} from './adsense-verification.mjs';
+
+export async function verifyPublic({origin,decision,expectedCommit,adsense=null}){
+ assert.equal(decision.ready,true);
+ assert.match(expectedCommit,/^[a-f0-9]{40}$/i);
+ const base=new URL(origin);
+ assert.ok(base.protocol==='https:'||base.protocol==='http:'&&base.hostname==='127.0.0.1');
+ assert.equal(base.pathname,'/');assert.ok(!base.username&&!base.password&&!base.search&&!base.hash);
+ const rows=[];let info,provenance;
+ const get=path=>{assert.ok(path.startsWith('/')&&!path.startsWith('//'));return fetch(new URL(path,base),{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache'}})};
+ const check=async(path,validate)=>{try{const r=await get(path);await validate(r);rows.push({path,status:r.status,pass:true});}catch(e){rows.push({path,pass:false,error:String(e.message||e)});}};
+ const ok=r=>assert.equal(r.status,200);
+ await check('/build-info.json',async r=>{ok(r);info=await r.json();assert.equal(info.commit,expectedCommit.toLowerCase());assert.equal(info.profile,'public');assert.equal(info.origin,decision.origin);assert.equal(info.routeCount,13);assert.equal(info.ads,false);assert.equal(info.indexing,decision.plan.indexable.length>0);});
+ await check('/data/provenance.json',async r=>{ok(r);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.doesNotMatch(r.headers.get('cache-control')||'',/immutable/i);provenance=await r.json();assert.equal(provenance.pin,'de6760be38b60a3024f1d9054330ff265f0dc619');assert.equal(provenance.catalog.records,1351);assert.equal(provenance.evolution.rules,702);assert.equal(provenance.catalog.quality.abilities.missing,9);assert.equal(provenance.catalog.quality.abilities.defaultSpeciesMissing,0);});
+ for(const [kind,field] of [['catalog','catalogSha256'],['evolution','evolutionSha256']]){
+  const item=provenance?.[kind];
+  if(!item||!new RegExp('^/data/pokemon-'+kind+'-v[12]-de6760be38b6-[a-f0-9]{64}\\.json$').test(item.url)){rows.push({path:kind,pass:false,error:'Invalid or absent versioned dataset path'});continue;}
+  await check(item.url,async r=>{ok(r);assert.match(r.headers.get('cache-control')||'',/immutable/i);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);const bytes=Buffer.from(await r.arrayBuffer());const digest=createHash('sha256').update(bytes).digest('hex');assert.equal(digest,item.sha256);assert.equal(digest,info?.[field]);assert.ok(item.url.endsWith('-'+digest+'.json'));const json=JSON.parse(bytes.toString('utf8'));assert.equal(json.pin,provenance.pin);assert.equal(kind==='catalog'?json.records.length:json.rules.length,kind==='catalog'?1351:702);});
+ }
+ for(const route of decision.plan.routes)await check(route.url,async r=>{ok(r);assert.ok(r.headers.get('content-security-policy'));assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex/i);const html=await r.text();assert.ok(html.includes('rel="canonical" href="'+route.canonical+'"'));assert.ok(html.includes('property="og:url" content="'+route.canonical+'"'));assert.ok(html.includes('name="robots" content="'+(route.indexReady?'index,follow':'noindex,follow')+'"'));assert.equal([...html.matchAll(/<h1\b/gi)].length,1);assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics\.com|PokeAPI\/sprites/i);if(route.url==='/'&&adsense)assert.ok(html.includes(adsense.meta));});
+ await check('/sitemap.xml',async r=>{ok(r);assert.deepEqual([... (await r.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),decision.plan.indexable.slice().sort());});
+ await check('/robots.txt',async r=>{ok(r);const t=await r.text();assert.doesNotMatch(t,/Disallow:\s*\/\s*$/m);if(decision.plan.indexable.length)assert.ok(t.includes('Sitemap: '+decision.origin+'/sitemap.xml'));});
+ await check('/contact/',async r=>{ok(r);assert.ok((await r.text()).includes('mailto:'+decision.contactEmail));});
+ await check('/credits/',async r=>{ok(r);assert.ok((await r.text()).includes('href="/data/provenance.json"'));});
+ if(adsense)await check('/ads.txt',async r=>{ok(r);assert.equal(await r.text(),adsense.adsTxt);});
+ await check('/__deployment-check-missing-page__/',r=>assert.equal(r.status,404));
+ return {origin:base.origin,expectedCommit,checkedAt:new Date().toISOString(),rows,pass:rows.every(r=>r.pass)};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const decision=await readPublicReleaseCheck();
+ if(!decision.ready)throw Error('Actual release inputs are not ready: '+decision.blockers.join('; '));
+ const report=await verifyPublic({origin:decision.origin,decision,expectedCommit:process.argv[2]||'',adsense:adsenseVerificationConfig(process.env)});
+ await mkdir('qa-output',{recursive:true});await writeFile('qa-output/public-deployment-verification.json',JSON.stringify(report,null,2)+'\n');
+ console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;
+}
