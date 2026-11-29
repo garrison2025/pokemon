@@ -23,16 +23,16 @@ const dir=await mkdtemp(join(tmpdir(),'atlas-public-qa-')),stage=join(dir,'site'
 let server,browser;
 try{
  const data=await assemblePublicCandidate({decision,review:resolve('.private-static-review'),stage});
- const provenance=await read(join(stage,'data','provenance.json'));assert.equal(provenance.catalog.sha256,data.sha256);assert.equal(provenance.evolution.sha256,data.evolution.sha256);assert.equal(provenance.pin,data.pin);
+ const provenance=await read(join(stage,'data','provenance.json'));assert.equal(provenance.catalog.sha256,data.sha256);assert.equal(provenance.evolution.sha256,data.evolution.sha256);assert.equal(provenance.eggMoves.sha256,data.eggMoves.sha256);assert.equal(provenance.pin,data.pin);
  assert.match(await readFile(join(stage,'credits/index.html'),'utf8'),/href="\/data\/provenance.json"/);
  const verification=adsenseVerificationConfig({ADSENSE_PUBLISHER_ID:'pub-1234567890123456'});await addAdSenseVerification(stage,verification);
  const info=await read(join(stage,'build-info.json'));
  assert.equal(info.profile,'public');assert.equal(info.ads,false);assert.equal(info.indexing,true);
  assert.equal(info.origin,decision.origin);
- for(const item of [data,data.evolution]){
+ for(const item of [data,data.evolution,data.eggMoves]){
   assert.equal(createHash('sha256').update(await readFile(join(stage,item.url))).digest('hex'),item.sha256);
  }
- assert.equal(info.catalogSha256,data.sha256);assert.equal(info.evolutionSha256,data.evolution.sha256);
+ assert.equal(info.catalogSha256,data.sha256);assert.equal(info.evolutionSha256,data.evolution.sha256);assert.equal(info.eggMoveSha256,data.eggMoves.sha256);
  for(const route of decision.plan.routes){
   const html=await readFile(join(stage,route.url,'index.html'),'utf8');
   assert.ok(html.includes('rel="canonical" href="'+route.canonical+'"'));
