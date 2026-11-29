@@ -122,7 +122,7 @@ function drawCoverage(){
  const section=node('section','','team-coverage-summary');section.id='team-coverage-summary';
  section.append(node('h3','Team type coverage','match-title'),node('p','Modern type chart · based on the drawn members’ own types. Does not model movesets, abilities, Tera, game availability or competitive legality.','fine'));
  const metrics=node('div','','type-chips');
- for(const text of [new Set(drawn.flatMap(c=>c.types)).size+' distinct team types',rows.filter(r=>r.best>1).length+'/18 offensive types hit super effectively',rows.filter(r=>r.weak>=2).length+' shared weaknesses'])metrics.append(node('span',text,'type-chip'));
+ for(const text of [new Set(drawn.flatMap(c=>c.types)).size+' distinct team types',rows.filter(r=>r.best>1).length+'/18 defending types hit super effectively',rows.filter(r=>r.weak>=2).length+' shared weaknesses'])metrics.append(node('span',text,'type-chip'));
  section.append(metrics);
  const shared=rows.filter(r=>r.weak>=2).sort((a,b)=>b.weak-a.weak),uncovered=rows.filter(r=>r.weak>0&&r.resist+r.immune===0);
  section.append(node('p','Shared weaknesses: '+(shared.map(r=>r.type+' ('+r.weak+'/'+drawn.length+')').join(' · ')||'None')),node('p','Weaknesses with no resisting or immune teammate: '+(uncovered.map(r=>r.type).join(', ')||'None')));
