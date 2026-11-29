@@ -6,18 +6,18 @@ const ledger=JSON.parse(await readFile('docs/keyword-ledger-v15.json','utf8'));
 assert.equal(ledger.rows.length,264);
 assert.equal(new Set(ledger.rows.map(r=>r.keyword.trim().toLowerCase())).size,264);
 const evidence={
- G01:{anchors:['id="tool-form"','id="count"','id="generation"'],feature:'Draw one or a team of up to six; filters, lock/reroll, seeded results; real species require opt-in catalog.'},
+ G01:{anchors:['id="tool-form"','id="count"','id="generation"','id="shinyMode"','id="originRegion"'],feature:'Draw one or a team of up to six; filters, simulated sex/nature/ability/shiny, lock/reroll, seeded results; real species require opt-in catalog.'},
  G02:{anchors:['id="rankMode"','id="top"'],feature:'Personal shortlist and pairwise rank, ties, per-type summary and CSV; not a personality quiz.'},
- G03:{anchors:['id="theme"','id="min"','id="max"'],feature:'Original themed nickname ideas; not a species or character creator.'},
- G04:{anchors:['id="wheelSource"','id="mode"','id="pool"'],feature:'Custom/catalog species wheel, remove/undo and an original adventure; not a clone.'},
+ G03:{anchors:['id="theme"','id="min"','id="max"','id="nicknameType"'],feature:'Original theme/type-inspired nickname ideas and local favorites; not a species or character creator.'},
+ G04:{anchors:['id="wheelSource"','id="mode"','id="pool"'],feature:'Custom/catalog species wheel, remove/undo and an original six-stage adventure with recruit/explore/rest; not a clone.'},
  G05:{anchors:['id="difficulty"','id="mode"'],feature:'Text clue quiz; no silhouette, character image or audio identification.'},
  G06:{anchors:['id="rules"','id="view"','id="team"'],feature:'Type factors, historical charts and type-only team coverage; not full damage/moveset simulation.'},
  G07:{anchors:['id="typeMode"','id="pool"','id="count"'],feature:'One or two distinct random types, or an animated one-type spinner.'},
  G08:{anchors:['id="breed-iv-game"','id="historical-breed-form"','id="nature-rule-form"','id="breedingGen"'],feature:'Breeding compatibility, offspring and historic IV, nature, shiny, Hidden Ability and hatch references; not complete game-specific roster/guide.'},
  G09:{anchors:['id="search"','id="up"','id="down"'],feature:'All 25 natures with boosted/reduced stat filters.'},
- G10:{anchors:['id="ivRule"','id="ivEVMode"','id="observations"'],feature:'Main-series IV inversion, fixed/separate EV observations; not a GO IV appraisal.'},
+ G10:{anchors:['id="ivRule"','id="ivEVMode"','id="observations"','id="six-iv-form"'],feature:'Main-series IV inversion, fixed/separate EV observations and six-stat joint nature/EV/characteristic constraints; not a GO IV appraisal.'},
  G11:{anchors:['id="creatures"','id="tool-form"'],feature:'Compare two to six species/varieties using base stats and type factors; not battle prediction.'},
- G12:{anchors:['id="tool-form"','id="current"'],feature:'GO evolution CP range from opt-in community source or manual stats; freshness and availability limitations.'},
+ G12:{anchors:['id="tool-form"','id="current"'],feature:'GO evolution CP range and combination median from opt-in community source or manual stats; freshness and availability limitations.'},
  G13:{anchors:['id="mode"','id="tool-form"'],feature:'Daily UTC text-clue challenge and practice; not letter-grid Wordle.'}
 };
 const paths=new Map();
