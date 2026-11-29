@@ -48,17 +48,29 @@ function applyLocalArt(art:HTMLElement,c:typeof creatures[number],shiny=false){
 function refreshLocalArt(){for(const art of result.querySelectorAll<HTMLElement>('[data-local-media-id]')){const c=creatures.find(x=>x.id===Number(art.dataset.localMediaId));if(c)applyLocalArt(art,c,art.dataset.localShiny==='true');}}
 function setupLocalMedia(){
  if(!realCatalog||!['G01','G02','G05'].includes(id))return;
- const panel=node('details','','local-media-panel'),summary=node('summary','Optional local character media');panel.append(summary,node('p','Choose images or sounds you have permission to use. Files stay in this page, are never uploaded or shared, and are cleared on reload. Use exact form record IDs: 1.png, 1-shiny.png, 1.ogg. PNG, JPEG, WebP, GIF, MP3, OGG or WAV. No SVG or remote URLs.','fine'));
+ const panel=node('details','','local-media-panel'),summary=node('summary','Optional local character media');panel.append(summary,node('p','Choose files you have permission to use. Select a batch or a folder; use exact form IDs (1.png, 1-shiny.png, 1.ogg) or source identifiers (bulbasaur.png). A shiny folder marks its images as shiny. PNG, JPEG, WebP, GIF, MP3, OGG or WAV. No remote URLs or uploads.','fine'));
  const input=node('input');input.type='file';input.multiple=true;input.accept='.png,.jpg,.jpeg,.webp,.gif,.ogg,.mp3,.wav';input.setAttribute('aria-label','Choose local character media');
- const status=node('p','No local media selected.','fine');status.setAttribute('role','status');panel.append(input,status);
+ const folder=node('input');folder.type='file';folder.multiple=true;folder.setAttribute('webkitdirectory','');folder.setAttribute('aria-label','Choose local media folder');
+ const folderLabel=node('label','Import a media folder');folderLabel.append(folder);
+ const status=node('p','No local media selected.','fine');status.setAttribute('role','status');panel.append(input,folderLabel,status);
  const select=node('select');select.setAttribute('aria-label','Quiz clue style');select.append(...['Text clues','Picture','Silhouette','Sound'].map(v=>new Option(v,v)));if(id==='G05'){const label=node('label','Quiz clue style');label.append(select);panel.append(label,node('p','Media rounds use only default species with matching local files; daily challenges are unchanged. Choose transparent-background images for silhouettes.','fine'));}
- const reset=()=>{if(id==='G05'){if(timer!==undefined)window.clearInterval(timer);clear();select.value='Text clues';clueKind='Text clues';}localMedia.clear();input.value='';status.textContent='No local media selected.';refreshLocalArt();};
- const remove=button('Clear local media',reset,panel);
- input.addEventListener('change',async()=>{const files=Array.from(input.files||[]);if(!files.length)return;input.disabled=true;remove.disabled=true;status.textContent='Checking local files…';try{if(id==='G05'){if(timer!==undefined)window.clearInterval(timer);clear();}
- const skipped=await localMedia.replace(files,new Set(creatures.map(c=>c.id)));status.textContent=localMedia.count('image')+' images · '+localMedia.count('shiny')+' shiny images · '+localMedia.count('cry')+' sounds · '+skipped+' skipped';refreshLocalArt();
- }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{input.value='';input.disabled=false;remove.disabled=false;}});
+ const ids=new Set(creatures.map(c=>c.id)),identifiers=new Map(creatures.filter(c=>c.identifier).map(c=>[c.identifier!,c.id]));
+ let busy=false,saved=false;
+ const describe=(skipped=0)=>localMedia.count('image')+' images · '+localMedia.count('shiny')+' shiny images · '+localMedia.count('cry')+' sounds · '+skipped+' skipped'+(saved?' · saved on this device':' · this page only');
+ const stopQuiz=()=>{if(id==='G05'){if(timer!==undefined)window.clearInterval(timer);clear();}};
+ const lock=(value:boolean)=>{busy=value;input.disabled=value;folder.disabled=value;remove.disabled=value;save.disabled=value;};
+ const remove=button('Clear local media',async()=>{if(busy)return;lock(true);stopQuiz();select.value='Text clues';clueKind='Text clues';localMedia.clear();input.value='';folder.value='';refreshLocalArt();try{await localMedia.forget();saved=false;status.textContent='No local media selected.';}catch(e){status.textContent='Local files removed from this page, but saved storage could not be deleted. Clear browser site data.';}finally{lock(false);}},panel);
+ const save=button('Remember media on this device',async()=>{if(busy)return;lock(true);try{await localMedia.save();saved=true;status.textContent=describe();}catch(e){status.textContent='Could not save local media: '+(e instanceof Error?e.message:String(e));}finally{lock(false);}},panel);
+ panel.append(node('p','Remember is optional. Saved files are stored in browser IndexedDB and reused on supported tools; clear local media deletes the saved pack. This does not send files to the website.','fine'));
+ const importFiles=async(files:File[])=>{if(busy||!files.length)return;lock(true);status.textContent='Checking local files…';try{stopQuiz();
+ const skipped=await localMedia.replace(files,ids,identifiers);saved=false;await localMedia.forget().catch(()=>{status.textContent='Could not remove older saved pack. Clear browser site data if needed.';});status.textContent=describe(skipped);refreshLocalArt();
+ }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{input.value='';folder.value='';lock(false);}};
+ input.addEventListener('change',()=>void importFiles(Array.from(input.files||[])));
+ folder.addEventListener('change',()=>void importFiles(Array.from(folder.files||[])));
  form.append(panel);
- form.addEventListener('reset',()=>queueMicrotask(()=>{if(!input.disabled)reset();else status.textContent='File import in progress; clear local media when it completes.';}));
+ // Tool reset does not delete an explicitly saved pack; clearing media is a separate action.
+ form.addEventListener('reset',()=>{select.value='Text clues';clueKind='Text clues';});
+ lock(true);void localMedia.restore(ids).then(restored=>{saved=restored;if(restored){status.textContent=describe();refreshLocalArt();}}).catch(()=>{status.textContent='Saved media could not be restored. Choose files or clear local media.';}).finally(()=>lock(false));
 }
 function fixturePortrait(creature:typeof creatures[number]){
  const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 144 132');s.setAttribute('aria-hidden','true');s.classList.add('fixture-portrait');
@@ -91,10 +103,11 @@ function eggMovePanel(creature:typeof creatures[number]){
 function showCreatureDetails(creature:typeof creatures[number],trigger:HTMLButtonElement){
  const dialog=document.createElement('dialog');dialog.className='creature-dialog';dialog.setAttribute('aria-labelledby','creature-detail-title');
  const header=node('div','','detail-header'),heading=node('h2',creature.name);heading.id='creature-detail-title';header.append(heading);button('Close',()=>dialog.close(),header);dialog.append(header,node('p',realCatalog?'Local data · '+(creature.category||'Default')+' variety · no official artwork':'Fictional preview specimen · illustrative values','detail-caption'));
+ if(realCatalog){const local=localMedia.get(creature.id,'image');if(local){const image=node('img');image.src=local;image.alt=creature.name;image.className='detail-local-image';dialog.append(image);}}
  const tags=node('div','','type-chips');for(const type of creature.types){const chip=node('span',type,'type-chip');elementColor(chip,type);tags.append(chip)}dialog.append(tags);
  if(realCatalog){const national=creature.speciesId??creature.id;dialog.append(node('p','National Pokédex #'+String(national).padStart(4,'0')+' · Form record '+creature.id,'fine'));
  const variants=creatures.filter(c=>c.speciesId===national&&c.id!==creature.id);if(variants.length){const label=node('label','Compare another form');const select=node('select');select.setAttribute('aria-label','Other recorded forms');select.append(new Option('Choose a recorded form',''),...variants.map(c=>new Option(c.name,String(c.id))));label.append(select);dialog.append(label);button('View selected form',()=>{const next=variants.find(c=>String(c.id)===select.value);if(!next)throw Error('Select a form first.');dialog.close();showCreatureDetails(next,trigger);},dialog);}
- const official=node('a','Official Pokédex reference (opens external site)');official.href='https://www.pokemon.com/us/pokedex';official.target='_blank';official.rel='noopener noreferrer';dialog.append(official,node('p','Search the official Pokédex by species name for official artwork. This tool displays original type symbols, not character images.','fine'));}
+ const official=node('a','Official Pokédex reference (opens external site)');official.href='https://www.pokemon.com/us/pokedex/'+String(national).padStart(4,'0');official.target='_blank';official.rel='noopener noreferrer';dialog.append(official,node('p','Open the official species entry for official artwork. This tool displays original type symbols or your selected local images; the official entry may not list every form.','fine'));}
  const meta=node('p','Generation '+creature.generation+' · '+creature.stage+' · '+creature.rarity);dialog.append(meta);
  const statGrid=node('div','','detail-stats');for(const [i,label] of stats.entries()){const line=node('div','','detail-stat'),track=node('span','','detail-track'),bar=node('i');bar.style.width=Math.min(100,creature.stats[i]/255*100)+'%';track.append(bar);line.append(node('span',label),track,node('b',String(creature.stats[i])));statGrid.append(line)}dialog.append(statGrid,node('p','Base stat total: '+creature.stats.reduce((a,b)=>a+b,0)));
  const abilities=creature.abilities?.map(a=>a.name+(a.hidden?' (hidden)':'')).join(', ')||creature.ability;dialog.append(node('h3','Abilities'),node('p',abilities));const simulatorRef=simulatorAbilityReference(creature);if(simulatorRef)dialog.append(node('p','Showdown simulator reference: '+simulatorRef.name+' — '+simulatorRef.abilities+'. Not verified for the original game; not used in game calculations.','fine'));
