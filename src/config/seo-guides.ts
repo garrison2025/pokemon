@@ -231,7 +231,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this cover Emerald breeding or hatch steps?",
-        "Older games, exact hatch timing, species-specific exceptions, abilities and egg moves are not modeled. A reference hatch-step range uses the source egg cycle counter for a single unboosted egg (Sword/Shield also offers ability acceleration). The compatibility checker can show the typical earliest species in a compatible pair’s lineage; it does not guarantee the offspring species."
+        "Inheritance odds remain limited to Sword/Shield and Scarlet/Violet. The single-egg walking reference covers eight ordinary cycle rule groups from Gen II through IX and supports appropriate ability acceleration. Enter a counter verified for your selected game. Species exceptions, game availability, temporary powers, special dates, exact timing and egg moves remain outside this model. Rule source: Bulbapedia, Egg cycle."
       ]
     ],
     "related": [
