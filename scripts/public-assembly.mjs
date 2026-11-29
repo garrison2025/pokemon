@@ -9,7 +9,7 @@ export function publicToolHtml(html,route){
 }
 export function publicHeaders(headers){
  assert.match(headers,/X-Robots-Tag: noindex, nofollow/);
- return headers.replace(/^  X-Robots-Tag: noindex, nofollow\r?\n/m,'')+'\n/data/pokemon-*\n  Cache-Control: public, max-age=31536000, immutable\n\n/data/provenance.json\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex, nofollow\n';
+ return headers.replace(/^  X-Robots-Tag: noindex, nofollow\r?\n/m,'')+'\n/data/pokemon-*\n  Cache-Control: public, max-age=31536000, immutable\n  X-Robots-Tag: noindex, nofollow\n\n/data/provenance.json\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex, nofollow\n';
 }
 export function publicSupportHtml(html,page,origin,email){
  const head='<link rel="canonical" href="'+origin+'/'+page+'/">';
