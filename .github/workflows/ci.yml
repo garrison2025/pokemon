@@ -90,6 +90,14 @@ jobs:
           if-no-files-found: ignore
       - name: Validate opt-in game data on static preview
         run: node tests/browser-catalog.mjs
+      - name: Verify isolated static factual catalog and automatic loading
+        run: |
+          npm run data:static-review
+          node tests/static-catalog-browser.mjs
+          test ! -d dist/data
+      - name: Remove isolated static review (never upload)
+        if: always()
+        run: rm -rf .private-static-review
       - name: Validate GO source and evolution calculator
         run: node tests/go-browser.mjs
       - name: Import pinned catalog for private local validation
