@@ -50,7 +50,8 @@
       "assets": [
         "marks",
         "ui",
-        "original-content"
+        "original-content",
+        "species"
       ],
       "optionalBlockedAssets": [],
       "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
@@ -107,7 +108,8 @@
       "assets": [
         "marks",
         "ui",
-        "original-content"
+        "original-content",
+        "species"
       ],
       "optionalBlockedAssets": [],
       "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
@@ -123,7 +125,8 @@
       "assets": [
         "marks",
         "ui",
-        "original-content"
+        "original-content",
+        "species"
       ],
       "optionalBlockedAssets": [],
       "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
@@ -156,7 +159,8 @@
       "assets": [
         "marks",
         "ui",
-        "original-content"
+        "original-content",
+        "species"
       ],
       "optionalBlockedAssets": [],
       "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
@@ -211,7 +215,8 @@
         "cpm",
         "marks",
         "ui",
-        "original-content"
+        "original-content",
+        "species"
       ],
       "optionalBlockedAssets": [],
       "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
