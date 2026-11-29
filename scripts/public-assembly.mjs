@@ -9,7 +9,7 @@ export function publicToolHtml(html,route){
 }
 export function publicHeaders(headers){
  assert.match(headers,/X-Robots-Tag: noindex, nofollow/);
- return headers.replace(/^  X-Robots-Tag: noindex, nofollow\r?\n/m,'')+'\n/data/*\n  Cache-Control: public, max-age=31536000, immutable\n';
+ return headers.replace(/^  X-Robots-Tag: noindex, nofollow\r?\n/m,'')+'\n/data/pokemon-*\n  Cache-Control: public, max-age=31536000, immutable\n';
 }
 export function publicSupportHtml(html,page,origin,email){
  const head='<link rel="canonical" href="'+origin+'/'+page+'/">';
@@ -20,7 +20,7 @@ export function publicSupportHtml(html,page,origin,email){
   html=html.replace(old,'Send rights notices to <a href="mailto:'+email+'">'+email+'</a>. Include the affected URL, work, claimed rights, evidence and a return contact. Do not post private evidence publicly.');
  }
  if(page==='about')html=html.replace('Independent development preview of thirteen planned creature tools. The working brand is provisional. No endorsement or production release is claimed.','Independent reference website with thirteen creature tools. No affiliation or endorsement is claimed.');
- if(page==='credits')html=html.replace('independent preview','independent reference website').replace('Optional browser-local review uses','The versioned static catalog uses');
+ if(page==='credits')html=html.replace('independent preview','independent reference website').replace('Optional browser-local review uses','The versioned static catalog uses').replace('<h2>Pokémon GO data</h2>','<p><a href="/data/provenance.json">Versioned dataset provenance and SHA-256 checksums</a>. PokéAPI describes its source history, including Veekun and later community data, on its <a href="https://pokeapi.co/about">About page</a>. These notices identify sources; they do not grant third-party character or trademark rights.</p><h2>Pokémon GO data</h2>');
  if(page==='terms')html=html.replace('independent development preview','independent reference website').replace('Use of this preview','Use of this website').replace('The preview can change or be withdrawn. No commercial launch is represented.','The website can change or be withdrawn. This release runs no ads.');
  if(page==='privacy'){
   const start=html.indexOf('<h1>Privacy</h1>'),end=html.indexOf('<p><a href="https://github.com/garrison2025/pokemon">',start);
