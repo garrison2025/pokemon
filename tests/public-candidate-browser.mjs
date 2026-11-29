@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {csv} from '../src/data/catalog-source.mjs';
 import {publicReleaseCheck} from '../scripts/public-release-check.mjs';
+import {adsenseVerificationConfig,addAdSenseVerification} from '../scripts/adsense-verification.mjs';
 import {assemblePublicCandidate} from '../scripts/assemble-public-candidate.mjs';
 import {serveStaticReview} from '../scripts/serve-static-catalog-review.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
@@ -20,6 +21,9 @@ const dir=await mkdtemp(join(tmpdir(),'atlas-public-qa-')),stage=join(dir,'site'
 let server,browser;
 try{
  const data=await assemblePublicCandidate({decision,review:resolve('.private-static-review'),stage});
+ const provenance=await read(join(stage,'data','provenance.json'));assert.equal(provenance.catalog.sha256,data.sha256);assert.equal(provenance.evolution.sha256,data.evolution.sha256);assert.equal(provenance.pin,data.pin);
+ assert.match(await readFile(join(stage,'credits/index.html'),'utf8'),/href="\/data\/provenance.json"/);
+ const verification=adsenseVerificationConfig({ADSENSE_PUBLISHER_ID:'pub-1234567890123456'});await addAdSenseVerification(stage,verification);
  const info=await read(join(stage,'build-info.json'));
  assert.equal(info.profile,'public');assert.equal(info.ads,false);assert.equal(info.indexing,true);
  assert.equal(info.origin,decision.origin);
@@ -39,9 +43,11 @@ try{
  assert.match(await readFile(join(stage,'robots.txt'),'utf8'),/Sitemap: https:\/\/example.test\/sitemap.xml/);
  assert.match(await readFile(join(stage,'contact/index.html'),'utf8'),/mailto:contact@example.test/);
  assert.match(await readFile(join(stage,'privacy/index.html'),'utf8'),/no analytics, ads or accounts/);
- await assert.rejects(access('dist/data'));await assert.rejects(access('dist/sitemap.xml'));
+ await assert.rejects(access('dist/data'));await assert.rejects(access('dist/sitemap.xml'));await assert.rejects(access('dist/ads.txt'));
  const service=await serveStaticReview(0,stage);server=service.server;const origin=service.origin;
- const home=await fetch(origin+'/');assert.equal(home.status,200);assert.equal(home.headers.get('x-robots-tag'),null);assert.ok(home.headers.get('content-security-policy'));
+ const ads=await fetch(origin+'/ads.txt');assert.equal(ads.status,200);assert.equal(await ads.text(),verification.adsTxt);
+ const provenanceResponse=await fetch(origin+'/data/provenance.json');assert.match(provenanceResponse.headers.get('x-robots-tag'),/noindex/);assert.doesNotMatch(provenanceResponse.headers.get('cache-control'),/immutable/);
+ const home=await fetch(origin+'/');assert.equal(home.status,200);assert.equal(home.headers.get('x-robots-tag'),null);assert.ok(home.headers.get('content-security-policy'));assert.match(await home.text(),/google-adsense-account/);
  const asset=await fetch(origin+data.url);assert.equal(asset.status,200);assert.match(asset.headers.get('cache-control'),/immutable/);assert.match(asset.headers.get('x-robots-tag'),/noindex/);
  assert.equal((await fetch(origin+'/missing-page/')).status,404);
  browser=await chromium.launch({headless:true});const page=await browser.newPage();const errors=[],external=[];
