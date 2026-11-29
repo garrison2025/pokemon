@@ -14,3 +14,6 @@ Keep Cloudflare Pages build command `npm run build`, output `dist`, Node 22. No 
 6. Commercial/ad changes remain a separate approval and PR.
 
 The repository currently contains pending decisions and no confirmed domain/contact. No fake approval, default domain, advertiser ID or third-party art is supplied. Synthetic tests use example.test only. A successful preflight reflects the recorded decisions, not a legal opinion. The actual approved production build and deployment still need end-to-end testing once those inputs exist.
+
+## V40 engineering closeout
+V39 passed 73/73 unit tests and all four CI jobs (run 46237493057), then merged at b522c86b9e639cd7cadaefb9934ad07ebe4c1e37. V40 uses shared production assembly in isolated browser QA with synthetic approval records and example.test, testing 13 pages, selective sitemap, checksums, headers, contact/privacy and catalog/evolution. Actual release preflight rejects reserved domains and placeholder evidence. No real approvals or publication settings changed. Real production DNS/TLS, hosting rollback and physical device tests remain external. V31/V34 SERP samples are unverified research leads; geo-specific US verification remains outstanding. No scope expansion.
