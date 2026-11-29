@@ -45,6 +45,15 @@ try{
     await page.locator('#tool-form button[type="submit"]').click();
     await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3);
     await page.screenshot({path:'ui-screenshots/generator-'+width+'.png',fullPage:true});
+    await page.goto(host+'/guess-the-pokemon/');await page.locator('#tool-form button[type="submit"]').click();await page.locator('.quiz-answers button').first().waitFor();await page.locator('.quiz-tools button').filter({hasText:'Skip / reveal'}).click();assert.ok(await page.locator('.quiz-feedback').isVisible());await page.locator('.quiz-next').click();assert.match(await page.locator('.game-progress strong').textContent(),/Question 2/);
+    await page.screenshot({path:'ui-screenshots/quiz-'+width+'.png',fullPage:true});
+    await page.goto(host+'/pokemon-type-calculator/');await page.locator('.matchup-group').first().waitFor();assert.equal(await page.locator('.matchup-group').count(),4);
+    await page.screenshot({path:'ui-screenshots/types-'+width+'.png',fullPage:true});
+    await page.goto(host+'/pokemon-iv-calculator/');await page.locator('#tool-form button[type="submit"]').click();assert.equal(await page.locator('.iv-grid span').count(),32);
+    await page.goto(host+'/compare-pokemon/');await page.locator('#tool-form button[type="submit"]').click();assert.equal(await page.locator('.compare-stat').count(),6);
+    await page.goto(host+'/pokemon-go-evolution-calculator/');await page.locator('#tool-form button[type="submit"]').click();assert.ok(await page.locator('.cp-delta').isVisible());
+    await page.goto(host+'/pokemon-wheel/');await page.locator('#tool-form button[type="submit"]').click();await page.locator('.winner-revealed').waitFor();assert.equal(await page.locator('.wheel svg text').count(),6);
+    await page.screenshot({path:'ui-screenshots/wheel-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[],width+' browser errors');
     await page.close();
   }
