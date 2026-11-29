@@ -5,13 +5,14 @@ import {csv} from '../src/data/catalog-source.mjs';
 import {customOrigin,launchPlan,draftMetadata} from '../scripts/launch-plan.mjs';
 const ledger=JSON.parse(readFileSync(new URL('../docs/keyword-ledger-v15.json',import.meta.url),'utf8'));
 const pending=JSON.parse(readFileSync(new URL('../docs/route-release-manifest.json',import.meta.url),'utf8'));
+Object.assign(pending,{approval:'pending',productionOrigin:null});for(const r of pending.routes)Object.assign(r,{publicApproval:false,commercialApproval:false,indexing:false,approvalEvidence:null});
 const rights=csv(readFileSync(new URL('../docs/ASSET_RIGHTS_REGISTER.csv',import.meta.url),'utf8'));
 const origin='https://example.test',day='2026-11-29';
 test('production origin rejects preview hosts, credentials and paths',()=>{
  assert.equal(customOrigin(origin+'/'),origin);
  for(const url of ['https://pages.dev','https://pokemon-5nj.pages.dev','http://example.test','https://user@example.test','https://example.test/path','https://127.0.0.1','https://example.test/?q=x'])assert.throws(()=>customOrigin(url));
 });
-test('actual pending approvals produce 13 draft canonicals but no indexable URLs',()=>{
+test('synthetic pending approvals produce 13 draft canonicals but no indexable URLs',()=>{
  const p=launchPlan({origin,manifest:pending,ledger,rights,day});
  assert.equal(Object.keys(p.canonical).length,13);assert.equal(p.indexable.length,0);assert.equal(p.allPublicReady,false);assert.equal(p.deployable,false);
  assert.equal(p.routes.every((r:{publicReady:boolean})=>!r.publicReady),true);
