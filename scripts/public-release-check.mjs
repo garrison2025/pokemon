@@ -19,7 +19,13 @@ export async function readPublicReleaseCheck(env=process.env){
  const manifest=JSON.parse(await readFile('docs/route-release-manifest.json','utf8'));
  const ledger=JSON.parse(await readFile('docs/keyword-ledger-v15.json','utf8'));
  const rights=csv(await readFile('docs/ASSET_RIGHTS_REGISTER.csv','utf8'));
- return publicReleaseCheck({manifest,ledger,rights,day:new Date().toISOString().slice(0,10),env});
+ const result=publicReleaseCheck({manifest,ledger,rights,day:new Date().toISOString().slice(0,10),env});
+ // Synthetic fixtures may use reserved domains in pure tests, never in actual release inputs.
+ if(result.origin&&(/\.(test|invalid|example)$/.test(new URL(result.origin).hostname)||/^(.*\.)?example\.(com|net|org)$/.test(new URL(result.origin).hostname)))result.blockers.push('Reserved test domain cannot be published.');
+ const placeholder=v=>typeof v==='string'&&/^(test only|pending|unknown|none|not approved)$/i.test(v.trim());
+ if([manifest.releaseEvidence,manifest.rightsContactEvidence,...manifest.routes.map(r=>r.approvalEvidence),...rights.filter(r=>r.allowed_public==='true').flatMap(r=>[r.reviewer,r.evidence_ref,r.license_or_basis,r.territories])].some(placeholder))result.blockers.push('Placeholder approval evidence cannot be used for release.');
+ result.ready=result.blockers.length===0;
+ return result;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const result=await readPublicReleaseCheck();
