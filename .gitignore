@@ -6,3 +6,6 @@ dist/
 
 # Private local source review snapshot
 src/data/local-catalog.json
+
+# Isolated static factual-catalog review; never publish or upload
+.private-static-review/

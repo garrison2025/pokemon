@@ -1,0 +1,34 @@
+// Private, loopback-only review bundle. Never writes dist, public or a deployment artifact.
+import {cp,mkdir,readFile,writeFile,rm,access} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+import {loadCatalog,pin,files} from '../src/data/catalog-source.mjs';
+const root=resolve('.private-static-review'),site=join(root,'site'),dist=resolve('dist');
+const info=JSON.parse(await readFile(join(dist,'build-info.json'),'utf8'));
+assert.equal(info.profile,'private-preview');assert.equal(info.routeCount,13);assert.equal(info.ads,false);assert.equal(info.indexing,false);
+const ledger=JSON.parse(await readFile('docs/keyword-ledger-v15.json','utf8'));
+const paths=[...new Set(ledger.rows.map(r=>r.url))];assert.equal(paths.length,13);
+try{await access(join(dist,'data'));throw Error('Unexpected existing data directory in ordinary build');}catch(e){if(e.code!=='ENOENT')throw e;}
+const snapshot=await loadCatalog();
+assert.equal(snapshot.pin,pin);assert.equal(snapshot.schema,2);assert.equal(snapshot.records.length,1351);assert.equal(snapshot.records.filter(r=>r.isDefault).length,1025);
+assert.equal(snapshot.license,await readFile('public/notices/pokeapi-license.txt','utf8'));
+assert.deepEqual(Object.keys(snapshot.manifest),[...files,'license']);
+for(const v of Object.values(snapshot.manifest))assert.match(v.sha256,/^[a-f0-9]{64}$/);
+// Only normalized fields used by the existing tools. No artwork, flavor text, audio or raw CSV.
+const text=JSON.stringify({schema:2,source:snapshot.source,pin,records:snapshot.records})+'\n';
+const sha256=createHash('sha256').update(text).digest('hex');
+assert.ok(Buffer.byteLength(text)<=2500000,'Catalog exceeds browser storage budget');
+const filename='pokemon-catalog-v2-'+pin.slice(0,12)+'-'+sha256+'.json',url='/data/'+filename;
+await rm(root,{recursive:true,force:true});await mkdir(root,{recursive:true});await cp(dist,site,{recursive:true});
+await mkdir(join(site,'data'));await writeFile(join(site,'data',filename),text);
+for(const path of paths){
+ const file=join(site,path,'index.html');const html=await readFile(file,'utf8');
+ assert.ok(html.includes('</head>')&&!html.includes('atlas-static-catalog'),'Unexpected catalog marker');
+ await writeFile(file,html.replace('</head>','<meta name="atlas-static-catalog" content="'+url+'"></head>'));
+}
+const privacy=join(site,'privacy/index.html');const original=await readFile(privacy,'utf8');await writeFile(privacy,original.replace('<h1>Privacy</h1>','<h1>Privacy</h1><p><strong>Isolated static-catalog review:</strong> the primary catalog loads from this local origin automatically. No source CSV requests are made for the core catalog. A separate data-mode choice and versioned snapshot are stored locally. The optional evolution and GO requests described below remain on demand.</p>'));
+const report={schema:1,profile:'loopback-review-only',deployable:false,source:snapshot.source,pin,sha256,url,records:1351,defaultSpecies:1025,alternateVarieties:326,bytes:Buffer.byteLength(text),gzipBytes:gzipSync(text).length,sourceManifest:snapshot.manifest};
+await writeFile(join(root,'manifest.json'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({profile:report.profile,deployable:false,pin,sha256,records:report.records,defaultSpecies:report.defaultSpecies,alternateVarieties:report.alternateVarieties,bytes:report.bytes,gzipBytes:report.gzipBytes}));

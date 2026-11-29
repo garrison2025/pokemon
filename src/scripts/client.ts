@@ -6,7 +6,7 @@ import {favoritesByType,wheelPool,hatchEstimate,hatchGames,hatchBoostSupported,t
 import {regionalStarterIds,supportsSex,answerMatches,parseSharedIds} from '../lib/tool-gaps';
 import {startRanking,decide,rivalIndex,rankedRows,validRanking,type Ranking} from '../lib/favorite-ranking';
 import {allowedTypes,typeFactor,defenseFactor,teamCoverage,type RuleSet,type Ability} from '../lib/type-rules';
-import {creatures,stats,realCatalog,catalogKey} from '../data/catalog';
+import {creatures,stats,realCatalog,catalogKey,staticCatalogPath} from '../data/catalog';
 import {types,multiplier,seeded,random,sample,natures,names,compatibility,ivCandidates,cp} from '../lib/engine';
 const main=document.querySelector<HTMLElement>('main[data-tool]')!;
 const id=main.dataset.tool!;
@@ -234,13 +234,13 @@ if(id==='G01'){const q=new URLSearchParams(location.search);for(const name of ['
    drawn=members;traitSeeds=new Map(members.map((c,i)=>[c.id,q.has('traits')?shared[i]:newTraitSeed(c,'draw')]));drawSignature=settingsSignature();drawShiny=check('shiny');drawSex=val('sexFilter');drawNature=val('assignedNature');captureTraits();animatedSlot=-1;showDraw();msg('Shared team loaded');
   }
  }else if(form.checkValidity()){
-  if(realCatalog||read('atlas:demo-choice')==='true'||q.has('seed'))generate(q.has('seed'));
+  if(realCatalog||read('atlas:demo-choice')==='true'||q.has('seed')&&!staticCatalogPath())generate(q.has('seed'));
   else{
    clear();const intro=node('section','','first-data-choice');intro.id='first-data-choice';
-   intro.append(node('h3','Choose your Pokémon data','match-title'),node('p','Load 1,025 real species and 326 alternate varieties once to generate real Pokémon. The preview can also use 12 fictional example creatures, which are not Pokémon.'));
+   intro.append(node('h3',staticCatalogPath()?'Real game catalog':'Choose your Pokémon data','match-title'),node('p','Load 1,025 real species and 326 alternate varieties once to generate real Pokémon. The preview can also use 12 fictional example creatures, which are not Pokémon.'));
    const actions=node('div','','result-actions');const real=button('Load real Pokémon data',()=>{const control=document.querySelector<HTMLButtonElement>('#load-catalog');if(control){control.click();document.querySelector('#catalog-status')?.scrollIntoView({block:'nearest'});}},actions);real.id='choose-real';real.className='primary';
    const demo=button('Try fictional demo',()=>{write('atlas:demo-choice','true');generate();},actions);demo.id='choose-demo';
-   intro.append(actions,node('p','The real catalog is downloaded from the pinned community source only on request and cached on this device. No official artwork is included.','fine'));result.append(intro);
+   intro.append(actions,node('p',staticCatalogPath()?'This review loads a verified same-origin catalog automatically. Retry if loading fails, or choose the fictional demo.':'The real catalog is downloaded from the pinned community source only on request and cached on this device. No official artwork is included.','fine'));result.append(intro);
   }
  }
 }catch(e){msg(e instanceof Error?e.message:String(e));}}

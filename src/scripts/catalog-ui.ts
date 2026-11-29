@@ -1,4 +1,4 @@
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot} from '../data/catalog';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog} from '../data/catalog';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
 const id=main?.dataset.tool||'';
@@ -31,8 +31,36 @@ if(browserCatalog&&form){
 }
 if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent='1,025 default species + 326 alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load 1,025 real species and 326 alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
-load?.addEventListener('click',async()=>{load.disabled=true;msg('Loading source files…');try{const {loadCatalog}=await import('../data/catalog-source.mjs');const snapshot=await loadCatalog((n,total)=>msg('Downloaded '+n+' of '+total+' source files…'));if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');localStorage.setItem(browserCatalogStorage,JSON.stringify(snapshot));msg('Game data ready. Reloading…');location.reload();}catch(e){msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Demo tools remain available.');load.disabled=false;}});
-clear?.addEventListener('click',()=>{try{localStorage.removeItem(browserCatalogStorage);localStorage.setItem('atlas:demo-choice','true');location.reload();}catch{msg('Could not clear the catalog. Use your browser site data settings.');}});
+const staticPath=staticCatalogPath();
+const autoStatic=!!staticPath&&!realCatalog&&!demoChosen();
+let loadingCatalog=false;
+if(staticPath){
+ if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · no official artwork':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
+ if(load)load.textContent='Load real Pokémon data';
+ const note=document.querySelector('.catalog-source-note p');
+ if(note)note.textContent='This isolated review build serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Additional evolution and GO requests are still optional. No official artwork or sounds are included.';
+}
+async function activateCatalog(automatic=false){
+ if(!load||loadingCatalog)return;
+ loadingCatalog=true;load.disabled=true;
+ msg(staticPath?'Loading verified local snapshot…':'Loading source files…');
+ try{
+  let text:string;
+  if(staticPath){text=await downloadStaticCatalog(staticPath);}
+  else{const {loadCatalog}=await import('../data/catalog-source.mjs');const snapshot=await loadCatalog((n,total)=>msg('Downloaded '+n+' of '+total+' source files…'));if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');text=JSON.stringify(snapshot);}
+  if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
+  localStorage.setItem(activeCatalogStorage(),text);
+  localStorage.removeItem('atlas:demo-choice');
+  msg('Game data ready. Reloading…');location.reload();
+ }catch(e){msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Retry or choose demo.');}
+ finally{loadingCatalog=false;load.disabled=false;}
+}
+load?.addEventListener('click',()=>void activateCatalog());
+clear?.addEventListener('click',()=>{try{localStorage.removeItem(activeCatalogStorage());if(!staticPath)localStorage.removeItem(browserCatalogStorage);localStorage.setItem('atlas:demo-choice','true');location.reload();}catch{msg('Could not clear the catalog. Use your browser site data settings.');}});
+if(autoStatic){
+ form?.addEventListener('submit',e=>{if(loadingCatalog&&!demoChosen()){e.preventDefault();e.stopImmediatePropagation();msg('Real game data is loading. Please choose demo or retry if loading fails.');}},true);
+ void activateCatalog(true);
+}
 
 const ivSpecies=document.querySelector<HTMLSelectElement>('#ivSpecies'),ivStat=document.querySelector<HTMLSelectElement>('#ivStat'),baseStat=document.querySelector<HTMLInputElement>('#base'),kind=document.querySelector<HTMLSelectElement>('#kind');
 function syncIV(){if(!ivSpecies||!ivStat||!baseStat||!kind)return;const selected=creatures.find(c=>c.name===ivSpecies.value);const i=['HP','Attack','Defense','Sp. Attack','Sp. Defense','Speed'].indexOf(ivStat.value);baseStat.readOnly=!!selected;kind.disabled=!!selected;if(selected&&i>=0){baseStat.value=String(selected.stats[i]);kind.value=i===0?(selected.speciesId===292?'Fixed 1 HP':'HP'):'Other';}}
