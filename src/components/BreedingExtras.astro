@@ -1,0 +1,25 @@
+---
+import {natures} from '../lib/breeding';
+import {natureGames,naturePairings,regionalForms} from '../lib/nature-form-rules';
+---
+<details class="panel breed-tool">
+<summary><strong>Advanced: historical nature &amp; regional forms</strong></summary>
+<p class="breed-note">Rule reference for a compatible pair. Confirm game-specific species, forms and held item availability yourself.</p>
+<form id="nature-rule-form">
+<fieldset class="breed-target"><legend>Nature inheritance</legend>
+<div class="breed-pair"><div class="field"><label for="nr-game">Game</label><select id="nr-game">{natureGames.map(g=><option selected={g===natureGames[5]}>{g}</option>)}</select></div><div class="field"><label for="nr-pair">Parent pairing</label><select id="nr-pair">{naturePairings.map(p=><option>{p}</option>)}</select></div></div>
+<p>Parent A is the mother in a male/female pair, or the non-Ditto parent in a Ditto pair. Parent B is the other parent.</p>
+<div class="breed-pair">{[0,1].map(i=><div><div class="field"><label for={'nr-parent-'+i}>Parent {i===0?'A':'B'} actual nature</label><select id={'nr-parent-'+i}>{natures.map(n=><option selected={n===(i===0?'Jolly':'Adamant')}>{n}</option>)}</select></div><label class="check"><input id={'nr-stone-'+i} type="checkbox" checked={i===0}/> Holds Everstone</label></div>)}</div>
+<div class="field"><label for="nr-target">Target nature</label><select id="nr-target">{natures.map(n=><option selected={n==='Jolly'}>{n}</option>)}</select></div>
+<label class="check"><input id="nr-language" type="checkbox"/> Different original languages</label>
+</fieldset><button class="primary" type="submit">Calculate nature reference</button><div id="nr-result" aria-live="polite"></div></form>
+<form id="regional-rule-form">
+<fieldset class="breed-target"><legend>Regional form inheritance (Gen VII onward)</legend>
+<p>Only for offspring species with regional forms. Choose the native form for your game, then select a form only if that parent holds Everstone and belongs to the same evolutionary line and its form can be passed to the offspring. Otherwise select None.</p>
+<div class="field"><label for="rf-native">Native offspring form in this game</label><select id="rf-native">{regionalForms.map(f=><option>{f}</option>)}</select></div>
+<div class="breed-pair">{[['mother','Qualifying maternal holder'],['other','Qualifying other / non-Ditto holder']].map(([id,label])=><div class="field"><label for={'rf-'+id}>{label}</label><select id={'rf-'+id}><option>None</option>{regionalForms.map(f=><option>{f}</option>)}</select></div>)}</div>
+<label class="check"><input type="checkbox" id="rf-stunfisk"/> Sword/Shield: standard and Galarian Stunfisk, both holding Everstone</label>
+</fieldset><button class="primary" type="submit">Calculate form reference</button><div id="rf-result" aria-live="polite"></div></form>
+<p class="breed-note">Nature: random fallback uses 25 equally likely natures; dual-holder HGSS/BW cases are not verified. Form: no species roster checks or non-regional form rules. <a href="https://bulbapedia.bulbagarden.net/wiki/Everstone">Everstone rules</a> · <a href="https://bulbapedia.bulbagarden.net/wiki/Breeding">Breeding reference</a>.</p>
+</details>
+<script>import '../scripts/nature-form-ui';</script>
