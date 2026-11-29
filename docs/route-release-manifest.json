@@ -17,7 +17,7 @@
       "optionalBlockedAssets": [
         "sprites"
       ],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -37,7 +37,7 @@
       "optionalBlockedAssets": [
         "sprites"
       ],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -54,7 +54,7 @@
         "species"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -74,7 +74,7 @@
       "optionalBlockedAssets": [
         "sprites"
       ],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "wheel and independent six-stage adventure",
       "publicApproval": false,
       "commercialApproval": false,
@@ -95,8 +95,8 @@
         "sprites",
         "cries"
       ],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
-      "scope": "text clues only",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
+      "scope": "text clues and visitor-selected local media modes; default hosted media requires separate reviewed pack",
       "publicApproval": false,
       "commercialApproval": false,
       "indexing": false,
@@ -112,7 +112,7 @@
         "species"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -129,7 +129,7 @@
         "species"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -146,7 +146,7 @@
         "original-content"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -163,7 +163,7 @@
         "species"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -180,7 +180,7 @@
         "original-content"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "implemented core task",
       "publicApproval": false,
       "commercialApproval": false,
@@ -200,8 +200,8 @@
       "optionalBlockedAssets": [
         "sprites"
       ],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
-      "scope": "implemented core task",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
+      "scope": "stat, type, ability, versioned egg-move comparison",
       "publicApproval": false,
       "commercialApproval": false,
       "indexing": false,
@@ -219,7 +219,7 @@
         "species"
       ],
       "optionalBlockedAssets": [],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "GO estimate, community source and manual inputs",
       "publicApproval": false,
       "commercialApproval": false,
@@ -240,7 +240,7 @@
         "sprites",
         "cries"
       ],
-      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46226118040",
+      "coreEvidence": "https://github.com/garrison2025/pokemon/actions/runs/46323648239",
       "scope": "daily text clues only",
       "publicApproval": false,
       "commercialApproval": false,
