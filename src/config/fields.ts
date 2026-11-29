@@ -9,16 +9,16 @@ const multi=(name:string,label:string,options:string[],value?:string):Field=>({n
 const seed=txt('seed','Seed (optional)');
 const eggs=['Monster','Water 1','Bug','Flying','Field','Fairy','Grass','Human-Like','Water 3','Mineral','Amorphous','Water 2','Ditto','Dragon','Undiscovered'];
 const sexes=['Female','Male','Genderless','Unknown'];
-const filter=[select('generation','Generation',['Any',...Array.from({length:realCatalog?9:4},(_,i)=>String(i+1))]),select('type','Type',['Any',...types])];
+const filter=[select('generation','Species generation',['Any',...Array.from({length:realCatalog?9:4},(_,i)=>String(i+1))]),select('type','Type',['Any',...types]),...(realCatalog?[select('forms','Varieties',['Default','All','Regional','Mega','Battle-only','Other'])]:[])];
 export const fields:Record<string,Field[]>={
-G01:[num('count','Team size','3',1,6),...filter,select('stage','Stage',realCatalog?['Any','Basic','Middle','Final','Single stage']:['Any','Starter','Basic','Final']),select('rarity','Rarity',realCatalog?['Any','Standard','Legendary','Mythical']:['Any','Common','Rare','Legendary']),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
-G02:[...filter,num('top','Export top N','5',1,12)],
+G01:[num('count','Team size','3',1,6),...filter,txt('speciesSearch','Name contains'),select('secondType','Additional type',['Any',...types]),txt('abilitySearch','Ability contains'),select('stage','Stage',realCatalog?['Any','Basic','Middle','Final','Single stage']:['Any','Starter','Basic','Final']),select('rarity','Rarity',realCatalog?['Any','Standard','Legendary','Mythical']:['Any','Common','Rare','Legendary']),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
+G02:[...filter,num('top','Export top N','5',1,realCatalog?100:12)],
 G03:[select('theme','Theme',Object.keys(themes)),num('count','Ideas','12',1,60),num('min','Min length','3',2,20),num('max','Max length','12',2,20),seed],
 G04:[area('pool','One candidate per line',creatures.slice(0,6).map(c=>c.name).join('\n')),{name:'remove',label:'Remove after spin',kind:'check'},select('mode','Mode',['Wheel','Adventure']),seed],
 G05:[select('mode','Mode',['10 questions','60 seconds','Unlimited']),...filter,select('difficulty','Difficulty',['Easy','Hard'])],
 G06:[select('view','View',['Defense','Offense','Team coverage','Full chart']),select('first','Primary type',types,'Water'),select('second','Secondary type',['None',...types]),area('team','Team members (one or two types per line)','Water, Flying\nSteel, Fairy')],
 G07:[num('count','Types','2',1,2),multi('pool','Allowed types',types,'ALL'),seed],
-G08:[multi('a','Parent A egg groups',eggs,'Field'),select('sexA','Parent A sex',sexes,'Female'),multi('b','Parent B egg groups',eggs,'Field'),select('sexB','Parent B sex',sexes,'Male')],
+G08:[...(realCatalog?[select('parentA','Parent A species',['Manual',...creatures.filter(x=>x.isDefault).map(x=>x.name)]),select('parentB','Parent B species',['Manual',...creatures.filter(x=>x.isDefault).map(x=>x.name)])]:[]),multi('a','Parent A egg groups',eggs,'Field'),select('sexA','Parent A sex',sexes,'Female'),multi('b','Parent B egg groups',eggs,'Field'),select('sexB','Parent B sex',sexes,'Male')],
 G09:[txt('search','Search nature'),select('up','Increases',['Any','Neutral','Attack','Defense','Speed','Sp. Attack','Sp. Defense']),select('down','Decreases',['Any','Neutral','Attack','Defense','Speed','Sp. Attack','Sp. Defense'])],
 G10:[num('base','Base stat','100',1,255),select('kind','Stat kind',['Other','HP','Fixed 1 HP']),select('nature','Nature multiplier',['Unknown','0.9','1','1.1']),area('observations','Level, observed stat, EV or ?','100, 236, 0')],
 G11:[multi('creatures','Select 2–6 creatures',creatures.map(c=>c.name),creatures.slice(0,2).map(c=>c.name).join('|'))],
