@@ -5,7 +5,7 @@ export const guides:Record<string,Guide>={
     "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll slots, review team weaknesses and share a lineup. Opt-in game data.",
     "intro": "A random Pokémon picker draws a creature or a team from your chosen pool. Use it for casual challenges, inspiration or a random team, not for competitive team optimization.",
     "steps": [
-      "Load game data to use the 1,025 default species or include alternate varieties; demo mode uses 12 fictional creatures.",
+      "On the first visit, choose Load real Pokémon data for 1,025 default species and 326 alternate varieties, or explicitly try the 12 fictional demo creatures. Your cached game catalog is reused on subsequent visits.",
       "Choose 1–6 slots, generation and type. Expand advanced filters for name, second type, ability, stage, rarity, seed and distinct types.",
       "Generate, lock individual favorites, reroll a slot, review shared weaknesses and same-type offensive coverage, or share the resulting team link."
     ],
