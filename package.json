@@ -21,7 +21,8 @@
     "release:verify": "node scripts/deployment-evidence.mjs verify",
     "release:check": "node scripts/public-release-check.mjs",
     "build:public": "node scripts/build-public.mjs",
-    "release:verify-public": "node scripts/verify-public.mjs"
+    "release:verify-public": "node scripts/verify-public.mjs",
+    "release:commercial-readiness": "node scripts/commercial-readiness.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"
