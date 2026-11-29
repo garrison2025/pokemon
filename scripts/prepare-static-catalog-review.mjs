@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {loadCatalog,pin,files} from '../src/data/catalog-source.mjs';
+import {loadEvolutionSource,normalizeEvolutionRules,validEvolutionSnapshot} from '../src/lib/evolution-source.ts';
 const root=resolve('.private-static-review'),site=join(root,'site'),dist=resolve('dist');
 const info=JSON.parse(await readFile(join(dist,'build-info.json'),'utf8'));
 assert.equal(info.profile,'private-preview');assert.equal(info.routeCount,13);assert.equal(info.ads,false);assert.equal(info.indexing,false);
@@ -21,14 +22,21 @@ const text=JSON.stringify({schema:2,source:snapshot.source,pin,records:snapshot.
 const sha256=createHash('sha256').update(text).digest('hex');
 assert.ok(Buffer.byteLength(text)<=2500000,'Catalog exceeds browser storage budget');
 const filename='pokemon-catalog-v2-'+pin.slice(0,12)+'-'+sha256+'.json',url='/data/'+filename;
+const evolutionSource=await loadEvolutionSource();
+const evolution={schema:1,pin,rules:normalizeEvolutionRules(evolutionSource.tables,snapshot.records)};
+assert.ok(validEvolutionSnapshot(evolution),'Unexpected normalized evolution coverage');
+const evolutionText=JSON.stringify(evolution)+'\n';
+assert.ok(Buffer.byteLength(evolutionText)<=1000000,'Evolution snapshot exceeds budget');
+const evolutionHash=createHash('sha256').update(evolutionText).digest('hex');
+const evolutionFilename='pokemon-evolution-v1-'+pin.slice(0,12)+'-'+evolutionHash+'.json',evolutionUrl='/data/'+evolutionFilename;
 await rm(root,{recursive:true,force:true});await mkdir(root,{recursive:true});await cp(dist,site,{recursive:true});
-await mkdir(join(site,'data'));await writeFile(join(site,'data',filename),text);
+await mkdir(join(site,'data'));await writeFile(join(site,'data',filename),text);await writeFile(join(site,'data',evolutionFilename),evolutionText);
 for(const path of paths){
  const file=join(site,path,'index.html');const html=await readFile(file,'utf8');
  assert.ok(html.includes('</head>')&&!html.includes('atlas-static-catalog'),'Unexpected catalog marker');
- await writeFile(file,html.replace('</head>','<meta name="atlas-static-catalog" content="'+url+'"></head>'));
+ await writeFile(file,html.replace('</head>','<meta name="atlas-static-catalog" content="'+url+'"><meta name="atlas-static-evolution" content="'+evolutionUrl+'"></head>'));
 }
-const privacy=join(site,'privacy/index.html');const original=await readFile(privacy,'utf8');await writeFile(privacy,original.replace('<h1>Privacy</h1>','<h1>Privacy</h1><p><strong>Isolated static-catalog review:</strong> the primary catalog loads from this local origin automatically. No source CSV requests are made for the core catalog. A separate data-mode choice and versioned snapshot are stored locally. The optional evolution and GO requests described below remain on demand.</p>'));
-const report={schema:1,profile:'loopback-review-only',deployable:false,source:snapshot.source,pin,sha256,url,records:1351,defaultSpecies:1025,alternateVarieties:326,bytes:Buffer.byteLength(text),gzipBytes:gzipSync(text).length,sourceManifest:snapshot.manifest};
+const privacy=join(site,'privacy/index.html');const original=await readFile(privacy,'utf8');await writeFile(privacy,original.replace('<h1>Privacy</h1>','<h1>Privacy</h1><p><strong>Isolated static-catalog review:</strong> the primary catalog loads from this local origin automatically. No source CSV requests are made for the core catalog. A separate data-mode choice and versioned snapshot are stored locally. Evolution conditions also load from this origin on demand. The optional GO request described below remains external.</p>'));
+const report={schema:1,profile:'loopback-review-only',deployable:false,source:snapshot.source,pin,sha256,url,records:1351,defaultSpecies:1025,alternateVarieties:326,bytes:Buffer.byteLength(text),gzipBytes:gzipSync(text).length,sourceManifest:snapshot.manifest,evolution:{url:evolutionUrl,sha256:evolutionHash,rules:evolution.rules.length,bytes:Buffer.byteLength(evolutionText),gzipBytes:gzipSync(evolutionText).length,sourceManifest:evolutionSource.manifest}};
 await writeFile(join(root,'manifest.json'),JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({profile:report.profile,deployable:false,pin,sha256,records:report.records,defaultSpecies:report.defaultSpecies,alternateVarieties:report.alternateVarieties,bytes:report.bytes,gzipBytes:report.gzipBytes}));
+console.log(JSON.stringify({profile:report.profile,deployable:false,pin,sha256,records:report.records,defaultSpecies:report.defaultSpecies,alternateVarieties:report.alternateVarieties,bytes:report.bytes,gzipBytes:report.gzipBytes,evolutionRules:report.evolution.rules,evolutionBytes:report.evolution.bytes,evolutionGzipBytes:report.evolution.gzipBytes}));
