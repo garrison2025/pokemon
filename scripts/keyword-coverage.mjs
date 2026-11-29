@@ -7,7 +7,7 @@ assert.equal(ledger.rows.length,264);
 assert.equal(new Set(ledger.rows.map(r=>r.keyword.trim().toLowerCase())).size,264);
 const evidence={
  G01:{anchors:['id="tool-form"','id="count"','id="generation"','id="shinyMode"','id="originRegion"'],feature:'Draw one or a team of up to six; filters, simulated sex/nature/ability/shiny, lock/reroll, seeded results, shared weaknesses and same-type offensive coverage; real species require opt-in catalog.'},
- G02:{anchors:['id="rankMode"','id="top"'],feature:'Personal shortlist and pairwise rank, bounded quick preference test, ties, per-type summary and CSV; not a personality quiz.'},
+ G02:{anchors:['id="rankMode"','id="top"'],feature:'Personal shortlist and pairwise rank, bounded quick preference test, independent manual generation/type favorites grid, ties, per-type summary and CSV; not a personality quiz.'},
  G03:{anchors:['id="theme"','id="min"','id="max"','id="nicknameType"'],feature:'Original theme/type-inspired nickname ideas and local favorites; not a species or character creator.'},
  G04:{anchors:['id="wheelSource"','id="mode"','id="pool"'],feature:'Custom/catalog species wheel, remove/undo and an original six-stage adventure with recruit/explore/rest; not a clone.'},
  G05:{anchors:['id="difficulty"','id="mode"'],feature:'Text clue quiz; no silhouette, character image or audio identification.'},
@@ -36,7 +36,7 @@ function scope(row){
  if(row.id==='G01'&&['pokemon random team builder','random pokemon team builder'].includes(k))return ['candidate-feature-fit','Random roster plus shared weaknesses and same-type offensive coverage fits casual random team-builder tasks; not competitive moveset or legality analysis. US SERP pending.'];
  if(row.id==='G02'&&['favorite pokemon test','favourite pokemon test'].includes(k))return ['candidate-feature-fit','Preference-based comparison test with quick sample or full ranking; not a personality test. US SERP pending.'];
  if(row.id==='G01'&&/maker|team builder/.test(k))return ['partial-intent','Random team selection, not creature design or competitive team optimization.'];
- if(row.id==='G02'&&/quiz|test|ultimate/.test(k))return ['partial-intent','Personal preference ranking, not a personality quiz or named competitor clone.'];
+ if(row.id==='G02'&&/quiz|test|ultimate/.test(k))return ['partial-intent','Personal preference ranking plus a generation/type grid; not personality matching or guaranteed parity with a named competitor.'];
  if(row.id==='G06'&&['type calculator','type calc','calc type'].includes(k))return ['partial-intent','Generic query may not refer to Pokémon.'];
  if(row.id==='G04'&&k==='pokewheel')return ['partial-intent','Potential navigational/brand intent; do not imply affiliation.'];
  return ['candidate-feature-fit','Feature scope fits the mapped task; publication rights and search intent still require review.'];

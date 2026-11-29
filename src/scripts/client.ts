@@ -1,4 +1,5 @@
 import './catalog-ui';
+import {gridCandidates,cellKey,readGrid,gridCSV,type FavoriteGrid} from '../lib/favorite-grid';
 import {simulatedTraits,typeRoots,adventureStart,advanceAdventure} from '../lib/core-finish';
 import {breedingOutcomes,eggGroupsForGeneration} from '../lib/breeding-outcomes';
 import {favoritesByType,wheelPool,hatchEstimate,hatchGames,hatchBoostSupported,type HatchGame} from '../lib/finalization';
@@ -140,6 +141,35 @@ const favoriteMap=new Map(creatures.map(c=>[c.id,c]));
 function snapshot(){return JSON.stringify({ranking,shortlist,selectedIds,shortlistCursor,quickPreferenceTest});}
 function restore(s:string){const x=JSON.parse(s);quickPreferenceTest=x.quickPreferenceTest===true;const allowed=new Set(favoriteMap.keys());const validIds=(v:unknown):v is number[]=>Array.isArray(v)&&v.every(i=>allowed.has(i))&&new Set(v).size===v.length;if(x.ranking){if(!validRanking(x.ranking,allowed))throw Error('Saved ranking is invalid.');ranking=x.ranking;shortlist=undefined;selectedIds=[];shortlistCursor=0;}else{if(!validIds(x.shortlist)||!validIds(x.selectedIds)||!Number.isInteger(x.shortlistCursor)||x.shortlistCursor<0||x.shortlistCursor>x.shortlist.length||!x.selectedIds.every((i:number)=>x.shortlist.slice(0,x.shortlistCursor).includes(i)))throw Error('Saved shortlist is invalid.');ranking=undefined;shortlist=x.shortlist;selectedIds=x.selectedIds;shortlistCursor=x.shortlistCursor;}}
 function rememberFavorite(){favoriteSnapshots.push(snapshot());if(favoriteSnapshots.length>100)favoriteSnapshots.shift();favoriteRedo=[];}
+const favoriteGridKey=key+':generation-type-grid-v1';
+let gridGeneration=1;
+function favoriteGridMode(){
+ clear();
+ let choices:FavoriteGrid={};
+ try{choices=readGrid(JSON.parse(read(favoriteGridKey)||'{}'),creatures);}catch{}
+ const section=node('section','','generation-favorites');section.id='generation-favorites';
+ section.append(node('h3','Favorites by generation and type','match-title'),node('p','Choose your favorite default species in each generation/type cell. Dual-type species can appear in both cells. These are manual choices, independent of ranking and ranking filters.','fine'));
+ const generation=node('select');generation.setAttribute('aria-label','Favorite grid generation');const max=realCatalog?9:Math.max(...creatures.map(c=>c.generation));
+ for(let i=1;i<=max;i++)generation.append(new Option('Generation '+i,String(i)));
+ generation.value=String(Math.min(gridGeneration,max));
+ const label=node('label','Choose generation');label.append(generation);section.append(label);
+ const count=node('p');count.setAttribute('aria-live','polite');section.append(count);
+ const grid=node('div','','favorite-type-grid');section.append(grid);
+ const status=()=>{count.textContent=Object.keys(choices).length+' cells saved in this catalog · generation '+gridGeneration;};
+ const save=()=>{write(favoriteGridKey,JSON.stringify(choices));status();};
+ const render=()=>{grid.replaceChildren();gridGeneration=Number(generation.value);for(const type of types){
+  const candidates=gridCandidates(creatures,gridGeneration,type),k=cellKey(gridGeneration,type),card=node('div','','favorite-type-card');
+  const chip=node('span',type,'type-chip');elementColor(chip,type);card.append(chip);
+  const select=node('select');select.setAttribute('aria-label','Favorite '+type+' in generation '+gridGeneration);
+  select.append(new Option(candidates.length?'Choose a favorite':'No candidates',''),...candidates.map(c=>new Option(c.name,String(c.id))));
+  select.disabled=!candidates.length;select.value=choices[k]===undefined?'':String(choices[k]);
+  select.addEventListener('change',()=>{if(select.value)choices[k]=Number(select.value);else delete choices[k];save();});card.append(select);grid.append(card);
+ }status();};
+ generation.addEventListener('change',render);
+ const bar=node('div','','result-actions');button('Copy generation/type favorites',()=>copy(gridCSV(choices,creatures)),bar);
+ button('Export grid CSV',()=>{const u=URL.createObjectURL(new Blob([gridCSV(choices,creatures)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='generation-type-favorites.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);},bar);
+ section.append(bar);result.append(section);render();
+}
 function favoriteStep(){clear();write(favoriteKey,snapshot());if(quickPreferenceTest)result.append(node('p','Quick preference test · a random sample of up to 12 eligible creatures. Results rank only this sample, not the entire Pokédex.','fine'));
  if(shortlist){const batch=shortlist.slice(shortlistCursor,shortlistCursor+8);if(!batch.length){result.append(node('h3',selectedIds.length+' shortlisted','match-title'),node('p','Rank only the creatures you kept. Excluded creatures are not assigned ranks.'));button('Rank shortlist',()=>{if(!selectedIds.length){msg('No creatures selected. Undo or restart.');return;}rememberFavorite();ranking=startRanking(selectedIds);shortlist=undefined;favoriteStep();});}else{result.append(node('h3','Pick every favorite in this group','match-title'),node('p',shortlistCursor+' / '+shortlist.length+' reviewed · '+selectedIds.length+' kept'));const chosen=new Set<number>();cards(batch.map(i=>{const x=favoriteMap.get(i)!;return {name:x.name,detail:x.types.join('/'),label:'Keep '+x.name,action:()=>{if(chosen.has(i))chosen.delete(i);else chosen.add(i);const b=Array.from(result.querySelectorAll<HTMLButtonElement>('.result-card button')).find(b=>b.textContent==='Keep '+x.name);if(b){b.setAttribute('aria-pressed',String(chosen.has(i)));b.classList.toggle('favorite-selected',chosen.has(i));}}}}));result.querySelectorAll('.result-card button:not(.detail-action)').forEach(b=>b.setAttribute('aria-pressed','false'));const advance=(ids:number[])=>{rememberFavorite();selectedIds.push(...ids);shortlistCursor+=batch.length;favoriteStep();};const bar=node('div','','toolbar');result.append(bar);button('Keep selected',()=>{if(!chosen.size){msg('Select at least one, or choose None.');return;}advance(batch.filter(i=>chosen.has(i)));},bar);button('Keep all',()=>advance(batch),bar);button('None',()=>advance([]),bar);}}
  else if(ranking){const s=ranking,done=s.groups.flat().length,total=done+s.pending.length+s.skipped.length;const progress=node('div','','game-progress');progress.append(node('strong',done+' / '+total+' ranked'),node('span',s.pending.length+' remaining · '+s.skipped.length+' unranked · '+s.decisions+' decisions'));const track=node('div','','game-progress-track'),fill=node('i');fill.style.width=((done+s.skipped.length)/total*100)+'%';track.append(fill);progress.append(track);result.append(progress);
@@ -157,7 +187,7 @@ const answer=(guess:string)=>{if(answered)return;answered=true;attempted++;const
 if(val('difficulty')!=='Hard'&&id!=='G13'){const opts=[c,...sample(quizPool.filter(x=>x!==c),Math.min(3,quizPool.length-1))];for(const [i,x] of sample(opts,opts.length).entries()){const b=button(String.fromCharCode(65+i)+'  ·  '+x.name,()=>answer(x.name),answerArea);b.dataset.answer=x.name;}}result.append(answerArea);button('Submit answer',()=>answer(input.value),textEntry);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();answer(input.value)}});result.append(textEntry);button('Skip / reveal',()=>answer(''),tools);button('Hint',()=>msg('Starts with '+c.name[0]+' · '+c.name.length+' letters'),tools);result.append(tools,feedback);}
 function run(){epoch++;if(timer!==undefined)window.clearInterval(timer);clear();switch(id){
 case 'G01':generate();return;
-case 'G02':{const p=pool();if(!p.length)throw Error('Empty pool.');quickPreferenceTest=val('rankMode')==='Quick preference test';const ids=(quickPreferenceTest?sample(p,Math.min(12,p.length)):p).map(x=>x.id);ranking=val('rankMode')==='Rank all'||quickPreferenceTest?startRanking(ids):undefined;shortlist=ranking?undefined:ids;selectedIds=[];shortlistCursor=0;favoriteSnapshots=[];favoriteRedo=[];favoriteStep();return;}
+case 'G02':{if(val('rankMode')==='Generation / type grid'){favoriteGridMode();return;}const p=pool();if(!p.length)throw Error('Empty pool.');quickPreferenceTest=val('rankMode')==='Quick preference test';const ids=(quickPreferenceTest?sample(p,Math.min(12,p.length)):p).map(x=>x.id);ranking=val('rankMode')==='Rank all'||quickPreferenceTest?startRanking(ids):undefined;shortlist=ranking?undefined:ids;selectedIds=[];shortlistCursor=0;favoriteSnapshots=[];favoriteRedo=[];favoriteStep();return;}
 case 'G03':{const type=val('nicknameType');const roots=typeRoots[type];cards(names(val('theme'),num('count'),num('min'),num('max'),rng(),roots?roots.flatMap((root,i)=>[root,root+(['Cute','Cool','Nature','Funny','Space','Mystic','Classic'].includes(val('theme'))?({Cute:'i',Cool:'x',Nature:'leaf',Funny:'pop',Space:'nova',Mystic:'rune',Classic:'o'} as Record<string,string>)[val('theme')]:'')]):undefined).map(name=>({name,detail:(roots?type+' · ':'')+val('theme')+' nickname'})));renderSavedNames();break;}
 case 'G04':spin();return;
 case 'G05':case 'G13':quizStart();return;
@@ -205,7 +235,9 @@ if(id==='G01'){const q=new URLSearchParams(location.search);for(const name of ['
   }
  }else if(form.checkValidity())generate(q.has('seed'));
 }catch(e){msg(e instanceof Error?e.message:String(e));}}
-if(id==='G02'&&read(favoriteKey))button('Resume saved ranking',()=>{restore(read(favoriteKey)!);favoriteStep()});
+if(id==='G02'){if(read(favoriteKey))button('Resume saved ranking',()=>{restore(read(favoriteKey)!);favoriteStep()});if(read(favoriteGridKey))button('Open saved favorite grid',()=>{(form.elements.namedItem('rankMode') as HTMLSelectElement).value='Generation / type grid';syncFavoriteMode();favoriteGridMode();});}
+function syncFavoriteMode(){if(id!=='G02')return;const grid=val('rankMode')==='Generation / type grid';for(const name of ['generation','type','forms','speciesSearch','abilitySearch','top']){const el=form.elements.namedItem(name);if(el instanceof HTMLInputElement||el instanceof HTMLSelectElement){el.disabled=grid;const field=el.closest<HTMLElement>('.field');if(field)field.hidden=grid;}}}
+if(id==='G02'){form.querySelector('#rankMode')?.addEventListener('change',syncFavoriteMode);form.addEventListener('reset',()=>queueMicrotask(syncFavoriteMode));syncFavoriteMode();}
 if(id==='G11'){const q=new URLSearchParams(location.search);if(q.has('compare')){const ids=parseSharedIds(q.get('compare'),2,6);if(q.get('catalog')!==catalogKey){msg('Shared comparison needs the matching data mode. Load game data or switch to demo.');const required=q.get('catalog'),target=required==='fixture-v1'?'clear-catalog':required==='local-v2-de6760be38b6'?'load-catalog':null;if(target){const control=document.getElementById(target);if(control instanceof HTMLButtonElement&&!control.hidden)button(control.textContent?.trim()||'Switch data mode',()=>control.click());}}else if(!ids||ids.some(i=>!creatures.some(x=>x.id===i)))msg('Invalid comparison link. Choose 2–6 creatures.');else {const names=new Set(creatures.filter(x=>ids.includes(x.id)).map(x=>x.name));for(const el of form.querySelectorAll<HTMLInputElement>('input[name="creatures"]'))el.checked=names.has(el.value);run();}}}
 if(id==='G09'||id==='G06')run();
 if(id==='G01')syncLineup();

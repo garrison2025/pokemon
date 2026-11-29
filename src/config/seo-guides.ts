@@ -32,10 +32,10 @@ export const guides:Record<string,Guide>={
   },
   "G02": {
     "title": "Favorite Pokémon Picker – Shortlist and Rank Favorites",
-    "desc": "Choose your favorite Pokémon in groups, rank your shortlist with pairwise comparisons, keep ties and export a CSV. Resume locally with opt-in game data.",
-    "intro": "Find your favorite Pokémon by reviewing small groups and comparing the ones you like. This is a personal preference sorter, not a popularity poll or an official ranking. A quick preference test ranks a sample of up to 12 eligible creatures.",
+    "desc": "Choose and rank favorites, take a quick preference test or pick favorites by generation and type. Export CSV and resume locally with opt-in game data.",
+    "intro": "Find your favorite Pokémon by reviewing small groups and comparing the ones you like. This is a personal preference sorter, not a popularity poll or an official ranking. A quick preference test ranks a sample of up to 12 eligible creatures. The separate generation/type grid records one manually chosen default species per cell.",
     "steps": [
-      "Load game data, choose a generation or type, and select Shortlist then rank, Rank all, or Quick preference test for a small random sample.",
+      "Load game data, choose a generation or type, and select Shortlist then rank, Rank all, or Quick preference test. Alternatively, choose Generation / type grid for independent manual picks.",
       "Keep any number of candidates in each group of eight; rank the remaining shortlist by choosing a preferred candidate, tying or skipping.",
       "Review the provisional or final ranking (quick test results only describe its sample). Export CSV or resume the saved session on this device."
     ],
@@ -43,7 +43,7 @@ export const guides:Record<string,Guide>={
     "qa": [
       [
         "Can I find a favorite Pokémon of each type?",
-        "The Favorites by type summary shows the highest ranked candidates of each type in your ranked pool, including ties. Filter a type separately if you want to compare more candidates."
+        "Yes. The ranked summary shows the highest ranked candidates by type, including ties. The independent generation/type grid lets you choose a default species for each type in each generation, with local save and CSV export."
       ],
       [
         "What happens when I choose tie?",
