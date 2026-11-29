@@ -20,7 +20,8 @@
     "release:plan": "node scripts/prepare-release.mjs",
     "release:verify": "node scripts/deployment-evidence.mjs verify",
     "release:check": "node scripts/public-release-check.mjs",
-    "build:public": "node scripts/build-public.mjs"
+    "build:public": "node scripts/build-public.mjs",
+    "release:verify-public": "node scripts/verify-public.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"
