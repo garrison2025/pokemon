@@ -63,7 +63,7 @@ function setupLocalMedia(){
  const save=button('Remember media on this device',async()=>{if(busy)return;lock(true);try{await localMedia.save();saved=true;status.textContent=describe();}catch(e){status.textContent='Could not save local media: '+(e instanceof Error?e.message:String(e));}finally{lock(false);}},panel);
  panel.append(node('p','Remember is optional. Saved files are stored in browser IndexedDB and reused on supported tools; clear local media deletes the saved pack. This does not send files to the website.','fine'));
  const importFiles=async(files:File[])=>{if(busy||!files.length)return;lock(true);status.textContent='Checking local files…';try{stopQuiz();
- const skipped=await localMedia.replace(files,ids,identifiers);saved=false;await localMedia.forget().catch(()=>{status.textContent='Could not remove older saved pack. Clear browser site data if needed.';});status.textContent=describe(skipped);refreshLocalArt();
+ const skipped=await localMedia.replace(files,ids,identifiers);saved=false;let storageWarning='';try{await localMedia.forget();}catch{storageWarning=' · Could not remove older saved pack; clear browser site data if needed.';}status.textContent=describe(skipped)+storageWarning;refreshLocalArt();
  }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{input.value='';folder.value='';lock(false);}};
  input.addEventListener('change',()=>void importFiles(Array.from(input.files||[])));
  folder.addEventListener('change',()=>void importFiles(Array.from(folder.files||[])));

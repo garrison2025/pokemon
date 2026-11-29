@@ -17,6 +17,7 @@ export function canonicalMediaName(filename:string,relativePath:string,identifie
  const raw=m[1].toLowerCase(),id=/^[1-9]\d{0,5}$/.test(raw)?Number(raw):identifiers.get(raw);
  if(!id)return null;
  const ext=m[3].toLowerCase(),folder=relativePath.split('/').slice(0,-1).some(v=>v.toLowerCase()==='shiny');
+ if((m[2]||folder)&&!imageTypes[ext])return null;
  return id+((m[2]||folder)&&imageTypes[ext]?'-shiny':'')+'.'+ext;
 }
 const dbName='atlas-local-media-v1',storeName='packs',recordKey='selected';
