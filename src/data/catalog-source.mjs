@@ -51,7 +51,7 @@ assert.deepEqual(bulba.stats,[45,49,49,65,65,45]);assert.deepEqual(bulba.types,[
 // A regional dex is a species index, not a game transfer/encounter roster.
 const dexById=byId(tables.pokedexes),versionById=byId(tables.version_groups),dexBySpecies=group(tables.pokemon_dex_numbers,'species_id'),linksByDex=group(tables.pokedex_version_groups,'pokedex_id'),pastByPokemon=group(tables.pokemon_stats_past,'pokemon_id');
 assert.equal(tables.pokemon_dex_numbers.length,8010);assert.equal(tables.pokedexes.length,35);assert.equal(tables.pokedex_version_groups.length,45);assert.equal(tables.version_groups.length,32);assert.equal(tables.pokemon_stats_past.length,235);
-for(const row of tables.pokemon_dex_numbers){assert.ok(species.has(Number(row.species_id))&&dexById.has(Number(row.pokedex_id))&&Number(row.pokedex_number)>0,'Invalid dex link');}
+for(const row of tables.pokemon_dex_numbers){assert.ok(species.has(Number(row.species_id))&&dexById.has(Number(row.pokedex_id))&&Number.isInteger(Number(row.pokedex_number))&&Number(row.pokedex_number)>=0,'Invalid dex link');}
 for(const row of tables.pokedex_version_groups){assert.ok(dexById.has(Number(row.pokedex_id))&&versionById.has(Number(row.version_group_id)),'Invalid version link');}
 for(const r of records){
  r.dexVersions=r.isDefault?[...new Set((dexBySpecies.get(r.speciesId)||[]).flatMap(d=>dexById.get(Number(d.pokedex_id)).is_main_series==='1'?(linksByDex.get(Number(d.pokedex_id))||[]).map(l=>versionById.get(Number(l.version_group_id)).identifier):[]))].sort():[];
