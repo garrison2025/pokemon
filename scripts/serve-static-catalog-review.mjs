@@ -14,7 +14,7 @@ export async function serveStaticReview(port=0){
   let file=resolve(root,'.'+p);if(file!==root&&!file.startsWith(root+'/'))throw Error('Invalid path');
   if(p.endsWith('/'))file=join(file,'index.html');
   const body=await readFile(file);
-  res.writeHead(200,{...headers,'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':p.startsWith('/data/pokemon-catalog-')?'public, max-age=31536000, immutable':'no-store','Content-Length':body.length});
+  res.writeHead(200,{...headers,'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':/^\/data\/pokemon-(catalog|evolution)-/.test(p)?'public, max-age=31536000, immutable':'no-store','Content-Length':body.length});
   res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(404,headers);res.end('Not found');}});
  await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',ok);});
