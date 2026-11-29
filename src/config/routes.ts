@@ -13,7 +13,7 @@ export const routes = [
     "title": "Favorite Pokémon Picker",
     "description": "Rank favorites through comparisons and export your shortlist.",
     "group": "Explore",
-    "guide": "Choose between pairs; the insertion ranking records your preference, not a universal ranking."
+    "guide": "Shortlist groups of eight or rank all candidates; pairwise preferences allow ties and unranked skips. Results reflect your preferences."
   },
   {
     "id": "G03",

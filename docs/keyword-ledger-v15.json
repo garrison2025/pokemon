@@ -1,0 +1,2395 @@
+{
+  "source": "Pokemon_keyword_mapping_V2.0.csv (2026-11-29)",
+  "note": "Derived navigation/decision ledger; paid export metrics and competitor raw records remain in original user file, not copied to the public repository. Mapping is not proof of actual keyword coverage, search ranking or index eligibility.",
+  "total": 264,
+  "counts": {
+    "候选目标（发布权利及任务复核）": 155,
+    "观察（KD超限或缺失）": 28,
+    "条件观察（冒险模式）": 5,
+    "条件观察（素材/题型意图）": 35,
+    "条件目标（团队覆盖）": 3,
+    "条件观察（版本/攻略意图）": 4,
+    "条件观察（主系列/GO）": 6,
+    "条件目标（GO数据与公式）": 11,
+    "观察（KD超限或意图）": 8,
+    "条件观察（命名/游戏意图）": 9
+  },
+  "rows": [
+    {
+      "index": 0,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 1,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon maker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 2,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 3,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 4,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 5,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon gen",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 6,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 7,
+      "id": "G01",
+      "url": "/",
+      "keyword": "generate a random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 8,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random generator pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 9,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 10,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 11,
+      "id": "G01",
+      "url": "/",
+      "keyword": "give me a random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 12,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon team picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 13,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon team generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 14,
+      "id": "G01",
+      "url": "/",
+      "keyword": "generate random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 15,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokémon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 16,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon team randomizer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 17,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random starter pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 18,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon generator random",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 19,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon generator team",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 20,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random team builder",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 21,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon team randomiser",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 22,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon team builder",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 23,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pick a random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 24,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random starter generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 25,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon starter randomizer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 26,
+      "id": "G01",
+      "url": "/",
+      "keyword": "starter pokemon randomizer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 27,
+      "id": "G01",
+      "url": "/",
+      "keyword": "name a random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 28,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random team generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 29,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon randomizer generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 30,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon starter generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 31,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random legendary pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 32,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon selector",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 33,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random shiny pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 34,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon generator shiny",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 35,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon starter",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 36,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokémon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 37,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon legendary generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 38,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random gen 1 pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 39,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokemon team",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 40,
+      "id": "G01",
+      "url": "/",
+      "keyword": "tell me a random pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 41,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pick a random pokémon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 42,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon random picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 43,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon randomizer team",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 44,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon starter generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 45,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random team generator pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 46,
+      "id": "G01",
+      "url": "/",
+      "keyword": "starter pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 47,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon randomizer",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 48,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon generator",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 49,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon pokemon generator",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 50,
+      "id": "G01",
+      "url": "/",
+      "keyword": "generator pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 51,
+      "id": "G01",
+      "url": "/",
+      "keyword": "randomizer pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 52,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokemon randomiser",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 53,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokémon generator",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 54,
+      "id": "G01",
+      "url": "/",
+      "keyword": "pokémon randomizer",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 55,
+      "id": "G01",
+      "url": "/",
+      "keyword": "random pokémon team generator",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 56,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favorite pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 57,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "ultimate favorite pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 58,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "pokemon favorite picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 59,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favorite pokemon of each type",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 60,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "pokemon favourite picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 61,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favorite pokemon chart",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 62,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favourite pokemon chooser",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 63,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favourite pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 64,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "pokemon ranker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 65,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "fav pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 66,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "fav pokemon of each type",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 67,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "pokemon favorites",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 68,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "pick your favorite pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 69,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "pokemon sorter",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 70,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "choose your favorite pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 71,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favorite pokemon test",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 72,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favourite pokemon test",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 73,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "what is my favorite pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 74,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "fav pokemon quiz",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 75,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "my fav pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 76,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "my favorite pokemon picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 77,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "find your favourite pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 78,
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "keyword": "favorite pokemon ranker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 79,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon name generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 80,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon name gen",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 81,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nicknames",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 82,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nickname",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 83,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nickname generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 84,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "nickname pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 85,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "nicknames for pokemon generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 86,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "cool names pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 87,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "nickname for pokemon go game",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 88,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "nickname generator pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 89,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon generator name",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 90,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "name generator for pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 91,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "nice pokemon names",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 92,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon name ideas",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 93,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nickname ideas",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 94,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nicknames generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 95,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "random pokemon name generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 96,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "best pokemon nicknames",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 97,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon cool nicknames",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 98,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon good nicknames",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 99,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nicknames ideas",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 100,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "good pokemon nicknames",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 101,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "name generator pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 102,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon random name generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 103,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon name randomizer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 104,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokemon nickname randomizer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 105,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokémon name generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 106,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "names for pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 107,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokémon names generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 108,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokémon nicknames generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 109,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "random name generator for pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 110,
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "keyword": "pokémon nicknames",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 111,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon roulette",
+      "sourceDecision": "条件观察（冒险模式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 112,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "poke roulette",
+      "sourceDecision": "条件观察（冒险模式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 113,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（基础轮盘）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 114,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon spin the wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 115,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon wheel game",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 116,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon wheel spin",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 117,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "poke wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 118,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon spin wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 119,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon spinning wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 120,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon spin",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 121,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "every pokemon wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 122,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "random pokémon generator wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 123,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon wheel of names",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 124,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon wheels",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 125,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon random wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 126,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon spinner game",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 127,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokémon spin the wheel gen 1",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 128,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokewheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 129,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon wheel spinner",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 130,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "spin the wheel pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 131,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemon spinner wheel",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 132,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokeroulette",
+      "sourceDecision": "条件观察（冒险模式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 133,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "random pokemon generator wheel",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 134,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "random pokemon wheel",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 135,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "wheel of pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 136,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "wheel with every pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 137,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokémon roulette",
+      "sourceDecision": "条件观察（冒险模式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 138,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokémon wheel",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 139,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "wheel of every pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 140,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokemonroulette",
+      "sourceDecision": "条件观察（冒险模式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 141,
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "keyword": "pokémon spinner wheel",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 142,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who's pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 143,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon who's that",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 144,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "name that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 145,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon whos that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 146,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon outline",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 147,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon quiz whos that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 148,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 149,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who's this pokemon quiz",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 150,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon silhouettes",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 151,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who is that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 152,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "guess that pokemon game",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 153,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whos that pokemon game",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 154,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "guess that pokemon quiz",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 155,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon silhouette quiz",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 156,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who's that pokemon game",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 157,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon name that pokemon game",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 158,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whats that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 159,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who's that pokemon generator",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 160,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "silhouette pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 161,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon shadow quiz",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 162,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "what's that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 163,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon silhouette generator",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 164,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who's that pokemon silhouette",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 165,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whos that pokemon generator",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 166,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "guess the pokemon silhouette",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 167,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whos that pokemon shadow",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 168,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who's that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 169,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whos that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 170,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whos is that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 171,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "guess the pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 172,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon guesser",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 173,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "whose that pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 174,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "pokemon guess that",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 175,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "what is this pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 176,
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "keyword": "who is this pokemon",
+      "sourceDecision": "条件观察（素材/题型意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 177,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "pokemon type calculator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 178,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "pokemon type calc",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 179,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "type calculator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 180,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "type calc",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 181,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "pokemon weakness calculator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 182,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "pokemon type coverage calculator",
+      "sourceDecision": "条件目标（团队覆盖）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 183,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "type coverage calculator",
+      "sourceDecision": "条件目标（团队覆盖）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 184,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "calc type",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 185,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "pokemon team type calculator",
+      "sourceDecision": "条件目标（团队覆盖）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 186,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "pokemon weakness chart",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 187,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "type chart pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 188,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "effective type chart pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 189,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "type calculator pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 190,
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "keyword": "type effectiveness chart",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 191,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "random pokemon type generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 192,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon random type generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 193,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 194,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type randomizer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 195,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "type generator pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 196,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon types wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 197,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type random generator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 198,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type spinner",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 199,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "type wheel pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 200,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "give me a random pokemon type",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 201,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type spin wheel",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 202,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon randomizer types",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 203,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type picker",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 204,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "pokemon type random",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 205,
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "keyword": "random type generator pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 206,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokemon breeding calculator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 207,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokemon breeding",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 208,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokemon breeding guide",
+      "sourceDecision": "条件观察（版本/攻略意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 209,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "breeding guide for pokemon",
+      "sourceDecision": "条件观察（版本/攻略意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 210,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokemon breeding help",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 211,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "breed pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 212,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokemon emerald breeding",
+      "sourceDecision": "条件观察（版本/攻略意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 213,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "breeding calculator pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 214,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokemon breeding chart",
+      "sourceDecision": "条件观察（版本/攻略意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 215,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "pokémon breeding calculator",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 216,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "breeding calculator",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 217,
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "keyword": "breeding pokemon",
+      "sourceDecision": "观察（KD超限或缺失）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 218,
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "keyword": "pokemon nature chart",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 219,
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "keyword": "bold nature pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 220,
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "keyword": "nature chart pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 221,
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "keyword": "nature chart",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 222,
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "keyword": "pokemon iv calculator",
+      "sourceDecision": "条件观察（主系列/GO）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 223,
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "keyword": "iv calculator for pokemon",
+      "sourceDecision": "条件观察（主系列/GO）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 224,
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "keyword": "pokemon calculator stats",
+      "sourceDecision": "条件观察（主系列/GO）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 225,
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "keyword": "iv calc",
+      "sourceDecision": "条件观察（主系列/GO）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 226,
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "keyword": "pokemon iv calc",
+      "sourceDecision": "条件观察（主系列/GO）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 227,
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "keyword": "iv calculator",
+      "sourceDecision": "条件观察（主系列/GO）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 228,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "compare pokemon",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 229,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "pokemon comparison",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 230,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "pokemon compare",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 231,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "pokemon comparer",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 232,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "pokemon stat comparison",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 233,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "compare pokemon stats",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 234,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "pokemon comparison stats",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 235,
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "keyword": "pokemon comparison tool",
+      "sourceDecision": "候选目标（发布权利及任务复核）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 236,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go evolution calculator",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "是（条件通过后）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 237,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "evolution calculator for pokemon go",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 238,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "calculator pokemon go evolution",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 239,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "evolve calculator for pokemon go",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 240,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "evolution pokemon calculator",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 241,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go evolve calc",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 242,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go evolve calculator",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 243,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon evolve calculator",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 244,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go evolution calc",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 245,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pogo evolution calculator",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 246,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go cp evolution calculator",
+      "sourceDecision": "条件目标（GO数据与公式）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 247,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon evolution calculator",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 248,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon evolution calculator pokemon go",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 249,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go evo calculator",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 250,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "evolution calculator pokemon go",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 251,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokemon go pokemon evolution calculator",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 252,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "evo calculator pokemon go",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 253,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "evolve calculator pokemon go",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 254,
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "keyword": "pokémon go evolve calculator",
+      "sourceDecision": "观察（KD超限或意图）",
+      "primary": "否",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 255,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "pokemon wordle",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 256,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "poke wordle",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 257,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "wordle pokemon",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 258,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "pokemon worldle",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 259,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "pokemon wordles",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 260,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "daily pokemon",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 261,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "pokemon guessing game",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 262,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "pokewordle",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    },
+    {
+      "index": 263,
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "keyword": "pokemon wordle game",
+      "sourceDecision": "条件观察（命名/游戏意图）",
+      "primary": "无已验证主词；编辑标题 Daily Pokémon Guess（非搜索量证据）",
+      "implementation": "page mapped; verify exact intent and feature before promotion"
+    }
+  ]
+}
