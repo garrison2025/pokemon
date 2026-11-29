@@ -8,14 +8,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs && node scripts/static-budget.mjs",
+    "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs && node scripts/static-budget.mjs && node scripts/deployment-evidence.mjs stamp",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "astro preview",
     "check": "astro check",
     "data:local": "node scripts/import-local-catalog.mjs",
     "dev:local": "astro dev --host 127.0.0.1",
     "qa:release": "node tests/browser-release.mjs",
-    "release:plan": "node scripts/prepare-release.mjs"
+    "release:plan": "node scripts/prepare-release.mjs",
+    "release:verify": "node scripts/deployment-evidence.mjs verify"
   },
   "dependencies": {
     "astro": "^5.0.0"
