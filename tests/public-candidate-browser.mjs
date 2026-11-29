@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {readFile,mkdtemp,rm,access} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+import {csv} from '../src/data/catalog-source.mjs';
+import {publicReleaseCheck} from '../scripts/public-release-check.mjs';
+import {adsenseVerificationConfig,addAdSenseVerification} from '../scripts/adsense-verification.mjs';
+import {assemblePublicCandidate} from '../scripts/assemble-public-candidate.mjs';
+import {serveStaticReview} from '../scripts/serve-static-catalog-review.mjs';
+const read=async p=>JSON.parse(await readFile(p,'utf8'));
+const manifest=await read('docs/route-release-manifest.json'),ledger=await read('docs/keyword-ledger-v15.json');
+const required=new Set(manifest.routes.flatMap(r=>r.assets));
+const rights=csv(await readFile('docs/ASSET_RIGHTS_REGISTER.csv','utf8')).map(r=>required.has(r.asset_id)?{...r,status:'approved',allowed_public:'true',reviewer:'TEST ONLY',territories:'TEST ONLY',evidence_ref:'TEST ONLY',expires_at:''}:r);
+Object.assign(manifest,{productionOrigin:'https://example.test',approval:'approved',rightsContactEmail:'contact@example.test',rightsContactEvidence:'TEST ONLY',releaseEvidence:'TEST ONLY'});
+for(const r of manifest.routes)Object.assign(r,{publicApproval:true,commercialApproval:false,approvalEvidence:'TEST ONLY',indexing:['G01','G06'].includes(r.id)});
+const decision=publicReleaseCheck({manifest,ledger,rights,day:'2026-11-29',env:{}});
+assert.equal(decision.ready,true,decision.blockers.join('; '));
+const dir=await mkdtemp(join(tmpdir(),'atlas-public-qa-')),stage=join(dir,'site');
+let server,browser;
+try{
+ const data=await assemblePublicCandidate({decision,review:resolve('.private-static-review'),stage});
+ const provenance=await read(join(stage,'data','provenance.json'));assert.equal(provenance.catalog.sha256,data.sha256);assert.equal(provenance.evolution.sha256,data.evolution.sha256);assert.equal(provenance.pin,data.pin);
+ assert.match(await readFile(join(stage,'credits/index.html'),'utf8'),/href="\/data\/provenance.json"/);
+ const verification=adsenseVerificationConfig({ADSENSE_PUBLISHER_ID:'pub-1234567890123456'});await addAdSenseVerification(stage,verification);
+ const info=await read(join(stage,'build-info.json'));
+ assert.equal(info.profile,'public');assert.equal(info.ads,false);assert.equal(info.indexing,true);
+ assert.equal(info.origin,decision.origin);
+ for(const item of [data,data.evolution]){
+  assert.equal(createHash('sha256').update(await readFile(join(stage,item.url))).digest('hex'),item.sha256);
+ }
+ assert.equal(info.catalogSha256,data.sha256);assert.equal(info.evolutionSha256,data.evolution.sha256);
+ for(const route of decision.plan.routes){
+  const html=await readFile(join(stage,route.url,'index.html'),'utf8');
+  assert.ok(html.includes('rel="canonical" href="'+route.canonical+'"'));
+  assert.ok(html.includes('property="og:url" content="'+route.canonical+'"'));
+  assert.ok(html.includes('name="robots" content="'+(route.indexReady?'index,follow':'noindex,follow')+'"'));
+  assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics\.com/);
+ }
+ const sitemap=await readFile(join(stage,'sitemap.xml'),'utf8');
+ assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),decision.plan.indexable.slice().sort());
+ assert.match(await readFile(join(stage,'robots.txt'),'utf8'),/Sitemap: https:\/\/example.test\/sitemap.xml/);
+ assert.match(await readFile(join(stage,'contact/index.html'),'utf8'),/mailto:contact@example.test/);
+ assert.match(await readFile(join(stage,'privacy/index.html'),'utf8'),/no analytics, ads or accounts/);
+ await assert.rejects(access('dist/data'));await assert.rejects(access('dist/sitemap.xml'));await assert.rejects(access('dist/ads.txt'));
+ const service=await serveStaticReview(0,stage);server=service.server;const origin=service.origin;
+ const ads=await fetch(origin+'/ads.txt');assert.equal(ads.status,200);assert.equal(await ads.text(),verification.adsTxt);
+ const provenanceResponse=await fetch(origin+'/data/provenance.json');assert.match(provenanceResponse.headers.get('x-robots-tag'),/noindex/);assert.doesNotMatch(provenanceResponse.headers.get('cache-control'),/immutable/);
+ const home=await fetch(origin+'/');assert.equal(home.status,200);assert.equal(home.headers.get('x-robots-tag'),null);assert.ok(home.headers.get('content-security-policy'));assert.match(await home.text(),/google-adsense-account/);
+ const asset=await fetch(origin+data.url);assert.equal(asset.status,200);assert.match(asset.headers.get('cache-control'),/immutable/);assert.match(asset.headers.get('x-robots-tag'),/noindex/);
+ assert.equal((await fetch(origin+'/missing-page/')).status,404);
+ browser=await chromium.launch({headless:true});const page=await browser.newPage();const errors=[],external=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin+'/'))external.push(r.url());});
+ await page.goto(origin+'/');await page.locator('#clear-catalog').waitFor({timeout:60000});await page.locator('#result .result-card').first().waitFor();
+ assert.equal(await page.locator('#eligible-count').textContent(),'1025');
+ await page.goto(origin+'/?count=3&team=1,25,150&catalog=local-v2-de6760be38b6');
+ await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3);
+ assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
+ await page.locator('#result .detail-action').first().click();await page.getByRole('button',{name:'Load evolution conditions'}).click();await page.locator('.evolution-rule').first().waitFor();assert.match(await page.locator('.evolution-rule-list').innerText(),/Minimum level: 16/);
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ console.log('Public candidate QA passed: 13 pages, exact selective sitemap, headers, data hashes, contact and privacy, first-visit catalog, exact shared team, evolution and zero external main-series requests. TEST ONLY approvals; no deployment.');
+}finally{await browser?.close();server?.close();await rm(dir,{recursive:true,force:true});}

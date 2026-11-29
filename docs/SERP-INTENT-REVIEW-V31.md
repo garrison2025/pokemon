@@ -1,8 +1,10 @@
 # V31 final search-intent sample review — 2026-11-29
 
+**Evidence correction:** The earlier report described these URL/task samples as checked, but retrievable source evidence supporting that assertion is not available for this review. Treat the URLs and task descriptions below as unverified research leads, not independently verified observations. The feature-scope judgments are provisional; the original keyword ledger and implemented-feature counts are unchanged. Geo-specific US SERP verification remains outstanding.
+
 Scope: public search result samples, not a geo-located US Google top-10/20 report. Do not infer current rank, search volume, KD, traffic or URL overlap from search engine retrieval order. The original V2.0 US research metrics and all 264 source rows stay frozen.
 
-| Cluster | Public result URLs and actual task | Current release decision |
+| Cluster | Research leads and proposed task | Current release decision |
 |---|---|---|
 | G01 generator / random team / shiny | https://www.poketools.com/random-pokemon (species draw, game/type, simulated shiny); https://pokemonteambuilder.org/random-pokemon-generator (1–6 draw, handoff to team builder); https://randompokemons.com/ (generation, type, rarity, stage, shiny simulation); https://www.pokepicker.app/random-pokemon-team-generator (team draw) | Core random draw supported; shiny simulation supported without artwork. Keep maker/competitive team-builder ambiguity partial. Do not claim ROM or title-roster parity. |
 | G03 nickname / original names | https://pokemonlist.com/tools/nickname-generator/ (type, species remix, universal ideas); https://randomgenerate.io/pokemon-nickname-generator (nickname ideas); https://pokemonlab.co/pokemon-name-generator/ (original species-name ideas, separate nickname tool) | Nickname tool and type inspiration fit nickname intent. No invented species design claim. |
