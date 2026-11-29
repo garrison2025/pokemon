@@ -1,0 +1,31 @@
+name: Preview verification
+on:
+  pull_request:
+  push:
+    branches: [main, build/v2-preview]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+      - name: Verify production release is blocked
+        run: |
+          if RELEASE_PROFILE=commercial node scripts/gate.mjs; then exit 1; fi
+          if ENABLE_ADS=true node scripts/gate.mjs; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-dist
+          path: dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lock
+          path: package-lock.json
