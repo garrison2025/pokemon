@@ -23,7 +23,7 @@ export async function assemblePublicCandidate({decision,review,stage}){
   await writeFile(file,publicSupportHtml(await readFile(file,'utf8'),page,decision.origin,decision.contactEmail));
  }
  const headers=publicHeaders(await readFile(join(stage,'_headers'),'utf8'));
- await writeFile(join(stage,'_headers'),headers+'  X-Robots-Tag: noindex, nofollow\n');
+ await writeFile(join(stage,'_headers'),headers);
  const {xml}=draftMetadata(decision.plan);
  await writeFile(join(stage,'sitemap.xml'),xml);
  // Keep non-indexable HTML crawlable so crawlers can observe its noindex directive.
