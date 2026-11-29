@@ -1,4 +1,5 @@
 import {types,themes} from '../lib/engine';
+import {ruleSets,abilities} from '../lib/type-rules';
 import {creatures,realCatalog} from '../data/catalog';
 export type Field={name:string,label:string,kind?:'number'|'select'|'textarea'|'text'|'multi'|'check',options?:string[],value?:string,min?:number,max?:number};
 const select=(name:string,label:string,options:string[],value?:string):Field=>({name,label,kind:'select',options,value});
@@ -16,7 +17,7 @@ G02:[...filter,num('top','Export top N','5',1,realCatalog?100:12)],
 G03:[select('theme','Theme',Object.keys(themes)),num('count','Ideas','12',1,60),num('min','Min length','3',2,20),num('max','Max length','12',2,20),seed],
 G04:[area('pool','One candidate per line',creatures.slice(0,6).map(c=>c.name).join('\n')),{name:'remove',label:'Remove after spin',kind:'check'},select('mode','Mode',['Wheel','Adventure']),seed],
 G05:[select('mode','Mode',['10 questions','60 seconds','Unlimited']),...filter,select('difficulty','Difficulty',['Easy','Hard'])],
-G06:[select('view','View',['Defense','Offense','Team coverage','Full chart']),select('first','Primary type',types,'Water'),select('second','Secondary type',['None',...types]),area('team','Team members (one or two types per line)','Water, Flying\nSteel, Fairy')],
+G06:[select('view','View',['Defense','Offense','Team coverage','Full chart']),select('rules','Battle rules',[...ruleSets],'Gen IX'),select('first','Primary type',types,'Water'),select('second','Secondary type',['None',...types]),select('tera','Defensive Tera type',['None',...types,'Stellar']),select('ability','Defensive ability',[...abilities]),{name:'ignoreAbility',label:'Bypass selected ability (except Prism Armor)',kind:'check'},area('team','Team members (one or two types per line)','Water, Flying\nSteel, Fairy')],
 G07:[num('count','Types','2',1,2),multi('pool','Allowed types',types,'ALL'),seed],
 G08:[...(realCatalog?[select('parentA','Parent A species',['Manual',...creatures.filter(x=>x.isDefault).map(x=>x.name)]),select('parentB','Parent B species',['Manual',...creatures.filter(x=>x.isDefault).map(x=>x.name)])]:[]),multi('a','Parent A egg groups',eggs,'Field'),select('sexA','Parent A sex',sexes,'Female'),multi('b','Parent B egg groups',eggs,'Field'),select('sexB','Parent B sex',sexes,'Male')],
 G09:[txt('search','Search nature'),select('up','Increases',['Any','Neutral','Attack','Defense','Speed','Sp. Attack','Sp. Defense']),select('down','Decreases',['Any','Neutral','Attack','Defense','Speed','Sp. Attack','Sp. Defense'])],
