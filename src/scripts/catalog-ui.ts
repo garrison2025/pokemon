@@ -38,7 +38,7 @@ if(staticPath){
  if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · no official artwork':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
  if(load)load.textContent='Load real Pokémon data';
  const note=document.querySelector('.catalog-source-note p');
- if(note)note.textContent='This isolated review build serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Additional evolution and GO requests are still optional. No official artwork or sounds are included.';
+ if(note)note.textContent='This isolated review build serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Evolution conditions are also served from this origin when requested. The optional GO source still uses an external request. No official artwork or sounds are included.';
 }
 async function activateCatalog(automatic=false){
  if(!load||loadingCatalog)return;
