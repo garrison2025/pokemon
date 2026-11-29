@@ -1,4 +1,4 @@
-import {natures,types,ivCandidates,type IVRule,type IVObservation} from './engine.ts';
+import {natures,ivCandidates,statValue,type IVRule,type IVObservation} from './engine.ts';
 export const typeRoots:Record<string,string[]>={Normal:['Mellow','Puff','Dandy'],Fire:['Ember','Cinder','Blaze'],Water:['Ripple','Tide','Foam'],Electric:['Volt','Spark','Zippy'],Grass:['Clover','Sprout','Fern'],Ice:['Frost','Flurry','Crystal'],Fighting:['Valor','Dash','Brawler'],Poison:['Venom','Briar','Murk'],Ground:['Dune','Clay','Terra'],Flying:['Breeze','Glide','Gust'],Psychic:['Muse','Aura','Dream'],Bug:['Midge','Silk','Buzz'],Rock:['Pebble','Flint','Crag'],Ghost:['Wisp','Shade','Echo'],Dragon:['Drake','Ridge','Rune'],Dark:['Dusk','Onyx','Noir'],Steel:['Alloy','Rivet','Chrome'],Fairy:['Twinkle','Charm','Fable']};
 export const nicknameWordlistVersion='original-v2';
 // Small explicit denylist, not a guarantee against all inappropriate combinations.
@@ -23,10 +23,30 @@ export function solveSixIV(x:TeamIVInput){
  if(!choices.length)throw Error('Unknown nature.');
  const out=Array.from({length:6},()=>new Set<number>());let matchedNatures=0;
  for(const n of choices){
-  const sets=x.bases.map((b,i)=>ivCandidates(b,x.observations[i],i===0?1:n.up===ivStatNames[i]?1.1:n.down===ivStatNames[i]?.9:1,i===0,{rule:x.rule,fixedHp:i===0&&x.fixedHp}));
+  const multiplier=(i:number)=>i===0?1:n.up===ivStatNames[i]?1.1:n.down===ivStatNames[i]?.9:1;
+  const sets=x.bases.map((b,i)=>ivCandidates(b,x.observations[i],multiplier(i),i===0,{rule:x.rule,fixedHp:i===0&&x.fixedHp}));
   if(sets.some(s=>!s.length))continue;
-  // Characteristic denotes a highest IV; ties remain possible when the personality/encryption constant is unknown.
-  if(c){const maxCandidates=sets[c.stat].filter(v=>v%5===c.remainder&&sets.every(s=>s.some(u=>u<=v)));if(!maxCandidates.length)continue;const max=Math.max(...maxCandidates);sets[c.stat]=maxCandidates;for(let i=0;i<6;i++)if(i!==c.stat)sets[i]=sets[i].filter(v=>v<=max);}
+  // Minimum feasible fixed EV for each stat/IV. A total <=510 exists iff these minimum costs sum to <=510.
+  const costs=sets.map((values,i)=>new Map(values.map(iv=>{
+   const known=x.observations[i].find(o=>o.ev!==null)?.ev;
+   const evs=known===undefined||known===null?Array.from({length:64},(_,j)=>j*4):[known];
+   const cost=evs.find(ev=>x.observations[i].every(o=>(o.ev===null||o.ev===ev)&&(i===0&&x.fixedHp?o.stat===1:statValue(x.bases[i],iv,ev,o.level,multiplier(i),i===0)===o.stat)));
+   return [iv,cost??Infinity] as const;
+  })));
+  const minCost=(i:number,max:number)=>Math.min(...sets[i].filter(v=>v<=max).map(v=>costs[i].get(v)??Infinity));
+  const valid=Array.from({length:6},()=>new Set<number>());
+  if(c){
+   for(const high of sets[c.stat].filter(v=>v%5===c.remainder)){
+    const mins=sets.map((_,i)=>i===c.stat?costs[i].get(high)!:minCost(i,high));
+    const total=mins.reduce((sum,v)=>sum+v,0);if(total>510)continue;valid[c.stat].add(high);
+    for(let i=0;i<6;i++)if(i!==c.stat)for(const v of sets[i])if(v<=high&&total-mins[i]+costs[i].get(v)!<=510)valid[i].add(v);
+   }
+  }else{
+   const mins=sets.map((_,i)=>minCost(i,31)),total=mins.reduce((sum,v)=>sum+v,0);if(total>510)continue;
+   for(let i=0;i<6;i++)for(const v of sets[i])if(total-mins[i]+costs[i].get(v)!<=510)valid[i].add(v);
+  }
+  if(valid.some(s=>!s.size))continue;
+  valid.forEach((v,i)=>sets[i]=[...v]);
   matchedNatures++;sets.forEach((s,i)=>s.forEach(v=>out[i].add(v)));
  }
  return {candidates:out.map(s=>[...s].sort((a,b)=>a-b)),matchedNatures};
