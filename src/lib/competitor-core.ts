@@ -46,3 +46,18 @@ export function historicalBaseStat(c:Creature,stat:number,generation:number){
  const applicable=c.pastStats.filter(p=>p.stat===stat&&p.through>=generation).sort((a,b)=>a.through-b.through);
  return applicable[0]?.value??c.stats[stat];
 }
+
+// Cross-reference only: Showdown data/pokedex.ts Git blob 3a20a7b24bc3ccd6af51a063fd90041db2bfcb0d.
+// Keep simulator-specific abilities out of original game data, simulations and legal export.
+const simulatorReferences:Record<string,{name:string;abilities:string}>={
+ 'zygarde-mega':{name:'Zygarde-Mega',abilities:'Aura Break'},
+ 'heatran-mega':{name:'Heatran-Mega',abilities:'Flash Fire; Flame Body (hidden)'},
+ 'darkrai-mega':{name:'Darkrai-Mega',abilities:'Bad Dreams'},
+ 'magearna-mega':{name:'Magearna-Mega',abilities:'Soul-Heart'},
+ 'magearna-original-mega':{name:'Magearna-Original-Mega',abilities:'Soul-Heart'},
+ 'zeraora-mega':{name:'Zeraora-Mega',abilities:'Volt Absorb'},
+ 'tatsugiri-curly-mega':{name:'Tatsugiri-Curly-Mega',abilities:'Commander; Storm Drain (hidden)'},
+ 'tatsugiri-droopy-mega':{name:'Tatsugiri-Droopy-Mega',abilities:'Commander; Storm Drain (hidden)'},
+ 'tatsugiri-stretchy-mega':{name:'Tatsugiri-Stretchy-Mega',abilities:'Commander; Storm Drain (hidden)'}
+};
+export function simulatorAbilityReference(c:Creature){return !c.abilities?.length&&c.identifier?simulatorReferences[c.identifier]:undefined;}
