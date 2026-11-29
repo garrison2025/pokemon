@@ -16,7 +16,7 @@ const evidence={
  G08:{anchors:['id="breed-iv-game"','id="historical-breed-form"','id="nature-rule-form"','id="breedingGen"'],feature:'Breeding compatibility, offspring and historic IV, nature, shiny, Hidden Ability and hatch references; not complete game-specific roster/guide.'},
  G09:{anchors:['id="search"','id="up"','id="down"'],feature:'All 25 natures with boosted/reduced stat filters.'},
  G10:{anchors:['id="ivRule"','id="ivEVMode"','id="observations"','id="six-iv-form"'],feature:'Main-series IV inversion, fixed/separate EV observations and six-stat joint nature/EV/characteristic constraints; not a GO IV appraisal.'},
- G11:{anchors:['id="creatures"','id="tool-form"'],feature:'Compare two to six species/varieties using base stats and type factors; not battle prediction.'},
+ G11:{anchors:['id="creatures"','id="tool-form"'],feature:'Compare two to six species/varieties using base stats, type factors, exact-form versioned learnsets and egg moves; not battle prediction.'},
  G12:{anchors:['id="tool-form"','id="current"'],feature:'GO evolution CP range and combination median from opt-in community source or manual stats; freshness and availability limitations.'},
  G13:{anchors:['id="mode"','id="tool-form"'],feature:'Daily UTC text-clue challenge and continuous unlimited practice; not letter-grid Wordle.'}
 };
