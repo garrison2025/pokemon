@@ -21,7 +21,7 @@ try{
  await page.goto(origin+'/favorite-pokemon-picker/');await page.locator('#rankMode').selectOption('Generation / type grid');await page.locator('#tool-form button[type=submit]').click();assert.equal(await page.getByLabel('Favorite grid generation').locator('option').count(),9);
  await page.goto(origin+'/pokemon-breeding-calculator/');await page.locator('#parentA').selectOption('Bulbasaur');await page.locator('#parentB').selectOption('Bulbasaur');await page.locator('#tool-form button[type=submit]').click();assert.match(await page.locator('#result').innerText(),/Potentially compatible/);
  assert.equal(downloads,1);assert.equal(evolutionDownloads,1);assert.deepEqual(external,[]);
- await page.locator('#clear-catalog').click();await page.locator('#load-catalog').waitFor();assert.match(await page.locator('#catalog-mode').innerText(),/12 fictional/);assert.equal(downloads,1);
+ await page.locator('#clear-catalog').click();await page.waitForFunction(()=>document.querySelector('#catalog-mode')?.textContent?.includes('12 fictional'));await page.locator('#load-catalog').waitFor();assert.match(await page.locator('#catalog-mode').innerText(),/12 fictional/);assert.equal(downloads,1);
  await page.goto(origin+'/');await page.locator('#result .result-card').first().waitFor();assert.equal(await page.locator('#eligible-count').textContent(),'12');assert.equal(downloads,1);assert.deepEqual(errors,[]);
  await context.close();
  const bad=await browser.newContext();const fail=await bad.newPage();let badRequests=0;
