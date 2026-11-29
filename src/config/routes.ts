@@ -91,9 +91,9 @@ export const routes = [
     "id": "G12",
     "slug": "pokemon-go-evolution-calculator",
     "title": "Pokémon GO Evolution Calculator",
-    "description": "Calculate CP for manually supplied GO base stats, IVs and CPM.",
+    "description": "Estimate evolution CP using GO-specific stats, branching evolutions, level and IV ranges.",
     "group": "Calculate",
-    "guide": "Manual formula preview, not a verified evolution database. Enter current and evolved GO base stats, IVs and CPM."
+    "guide": "Load the independent GO community dataset to choose an evolution, or use the manual base-stat and multiplier calculator below. Results depend on source coverage."
   },
   {
     "id": "G13",
