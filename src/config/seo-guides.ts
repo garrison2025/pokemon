@@ -231,7 +231,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this cover Emerald breeding or hatch steps?",
-        "Older games, exact hatch steps, species-specific exceptions, abilities and egg moves are not modeled. The compatibility checker can show the typical earliest species in a compatible pair’s lineage; it does not guarantee the offspring species."
+        "Older games, exact hatch timing, species-specific exceptions, abilities and egg moves are not modeled. A reference hatch-step range uses the source egg cycle counter for a single unboosted egg (Sword/Shield also offers ability acceleration). The compatibility checker can show the typical earliest species in a compatible pair’s lineage; it does not guarantee the offspring species."
       ]
     ],
     "related": [

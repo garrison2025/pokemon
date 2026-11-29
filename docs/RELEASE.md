@@ -15,3 +15,5 @@ G01: filter, lock, single reroll, deterministic link; no real sprite, nature sim
 
 ## V18 release preparation
 Run `npm run release:plan -- https://<confirmed-domain>` after domain confirmation to generate review-only canonical mapping, sitemap and robots.txt under qa-output. These are not deployed or approved automatically. The current route set and noindex/commercial gates are unchanged. Official press assets have limited editorial/informational rights, not blanket tool-site rights: https://press.pokemon.com/en/Assets-Use-Terms . Use independent branding and existing type symbols; no art or commercial permission inferred. Remaining gaps: image quiz, complete version-specific hatch/offspring rules, verified US SERP ranking URLs and actual production domain; scope stays at 13.
+
+V18 adds the upstream hatch_counter field without changing catalog identity; existing cached snapshots may need a clear/reload. Reference hatch range assumes one egg, 128 steps per cycle, unknown cycle offset; SwSh ability boost only, SV extra zero-count cycle, no exact version roster/counter or Egg Power guarantees. Reference: https://bulbapedia.bulbagarden.net/wiki/Egg_Cycle .

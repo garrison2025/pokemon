@@ -17,6 +17,11 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run build
+      - name: Verify draft release metadata without changing preview
+        run: |
+          npm run release:plan -- https://example.test
+          node -e "const fs=require('node:fs');const c=JSON.parse(fs.readFileSync('qa-output/release-plan/canonical.json'));if(Object.keys(c).length!==13||c['/']!=='https://example.test/'||fs.existsSync('dist/sitemap.xml'))process.exit(1)"
+          if npm run release:plan -- https://pokemon-5nj.pages.dev; then exit 1; fi
       - name: Verify production release is blocked
         run: |
           if RELEASE_PROFILE=commercial node scripts/gate.mjs; then exit 1; fi
