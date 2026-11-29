@@ -59,9 +59,9 @@ export const routes = [
     "id": "G08",
     "slug": "pokemon-breeding-calculator",
     "title": "Pokémon Breeding Calculator",
-    "description": "Inspect basic egg-group compatibility using manual inputs.",
+    "description": "Check breeding compatibility and calculate IV, nature and shiny egg probabilities.",
     "group": "Calculate",
-    "guide": "Enter egg groups and sexes. This preview does not infer offspring or species exceptions."
+    "guide": "Use the probability planner for Sword/Shield or Scarlet/Violet, assuming compatible parents; check egg groups and sexes separately below. Species exceptions are not inferred."
   },
   {
     "id": "G09",
