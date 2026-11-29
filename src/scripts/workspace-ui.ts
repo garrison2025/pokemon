@@ -9,4 +9,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.cont
 mobile.addEventListener('change',closeMenu);
 filter?.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();let total=0;document.querySelectorAll<HTMLElement>('.nav-group').forEach(group=>{let count=0;group.querySelectorAll<HTMLElement>('.nav-link').forEach(link=>{const yes=(link.dataset.search||'').includes(q);link.hidden=!yes;if(yes)count++;});group.hidden=!count;total+=count;});if(empty)empty.hidden=total>0;});
 const form=document.querySelector<HTMLFormElement>('#tool-form');const result=document.querySelector<HTMLElement>('#result');const initial=result?.cloneNode(true);
-form?.addEventListener('reset',()=>{if(initial&&result)result.replaceChildren(...Array.from(initial.childNodes).map(n=>n.cloneNode(true)));});
+const isGenerator=document.querySelector('main[data-tool="G01"]')!==null;
+form?.addEventListener('reset',()=>{if(!result)return;if(isGenerator){const panel=document.createElement('div');panel.className='empty';const h=document.createElement('h3');h.textContent='Ready for a new draw';const p=document.createElement('p');p.textContent='Choose your settings and select Generate.';panel.append(h,p);result.replaceChildren(panel);}else if(initial)result.replaceChildren(...Array.from(initial.childNodes).map(n=>n.cloneNode(true)));});
