@@ -1,0 +1,3 @@
+# V47 final interaction checks
+
+G05 captures session difficulty and feedback mode at start; manual or background-tab pause conceals clues and stops the practice timer, with explicit resume. The monotonic deadline is checked before answering or advancing; no competitive timing claim. End quiz settles completed questions only, including Unlimited. G13 daily mode unchanged. G11 synchronizes selected checkboxes after share import and adds exact-form versioned egg move comparisons using the existing pinned source, with simulator ability references separate from original game data. No official media or new route. Default official art, nine absent ability records, actual commercial approvals and domain remain outside this patch.
