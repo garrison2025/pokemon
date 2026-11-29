@@ -37,3 +37,12 @@ export function dailyProgress(raw:unknown,date:string,won:boolean){
  let streak=0;let cursor=new Date(date+'T00:00:00Z');while(days[cursor.toISOString().slice(0,10)]===true){streak++;cursor.setUTCDate(cursor.getUTCDate()-1);}
  return {days,played:dates.length,wins:dates.filter(k=>days[k]).length,streak};
 }
+
+export function historicalBaseStat(c:Creature,stat:number,generation:number){
+ if(!Number.isInteger(stat)||stat<0||stat>5||!Number.isInteger(generation)||generation<3||generation>9)throw Error('Invalid historical stat selection.');
+ if(c.isDefault!==true)throw Error('Historical alternate-form availability is not verified; use Current or Manual.');
+ if(generation<c.generation)throw Error('Species did not exist in that generation.');
+ if(!Array.isArray(c.pastStats))throw Error('Reload the game catalog for historical stats.');
+ const applicable=c.pastStats.filter(p=>p.stat===stat&&p.through>=generation).sort((a,b)=>a.through-b.through);
+ return applicable[0]?.value??c.stats[stat];
+}
