@@ -14,7 +14,7 @@ export async function serveStaticReview(port=0,directory='.private-static-review
   const target=scope==='/*'?headers:scope==='/data/pokemon-*'?dataHeaders:scope==='/data/provenance.json'?provenanceHeaders:null;
   if(target)target[p.slice(0,i).trim()]=p.slice(i+1).trim();
  }
- const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ogg':'audio/ogg','.wav':'audio/wav','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
  const server=createServer(async(req,res)=>{try{
   if(!['GET','HEAD'].includes(req.method))throw Error('Unsupported method');
   const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

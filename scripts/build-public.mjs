@@ -5,6 +5,7 @@ import {readPublicReleaseCheck} from './public-release-check.mjs';
 import {adsenseVerificationConfig,addAdSenseVerification} from './adsense-verification.mjs';
 import {staticSponsorConfig,addStaticSponsor} from './static-sponsorship.mjs';
 import {assemblePublicCandidate} from './assemble-public-candidate.mjs';
+import {configuredApprovedMedia} from './approved-media.mjs';
 const output='dist-public',stage='.public-build-stage',review='.private-static-review';
 await rm(output,{recursive:true,force:true});await rm(stage,{recursive:true,force:true});
 const decision=await readPublicReleaseCheck();
@@ -16,6 +17,7 @@ const run=(script)=>execFileSync(process.platform==='win32'?'npm.cmd':'npm',['ru
 try{
  run('build');run('data:static-review');
  const data=await assemblePublicCandidate({decision,review,stage});
+ await configuredApprovedMedia(stage,decision);
  await addAdSenseVerification(stage,adsense);
  await addStaticSponsor(stage,sponsor,decision);
  await rename(stage,output);

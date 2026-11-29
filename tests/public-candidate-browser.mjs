@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile,mkdtemp,rm,access} from 'node:fs/promises';
+import {readFile,mkdtemp,rm,access,mkdir,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -10,6 +10,7 @@ import {adsenseVerificationConfig,addAdSenseVerification} from '../scripts/adsen
 import {assemblePublicCandidate} from '../scripts/assemble-public-candidate.mjs';
 import {staticSponsorConfig,addStaticSponsor} from '../scripts/static-sponsorship.mjs';
 import {verifyPublic} from '../scripts/verify-public.mjs';
+import {addApprovedMedia} from '../scripts/approved-media.mjs';
 import {serveStaticReview} from '../scripts/serve-static-catalog-review.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const manifest=await read('docs/route-release-manifest.json'),ledger=await read('docs/keyword-ledger-v15.json');
@@ -84,6 +85,12 @@ try{
  await page.goto(origin+'/guess-the-pokemon/');assert.equal(await page.locator('[data-static-sponsor]').count(),0);
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  assert.match(await readFile(join(stage,'privacy/index.html'),'utf8'),/No sponsor scripts, tracking pixels/);
+ const pack=join(dir,'synthetic-media');await mkdir(pack);const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATUlEQVR4nGNgGGjAiEtCsWrff2T+/TYnrGoxBNE1ogN0g5hI0YxNDRMuhcQCuAHE2I5NLfVcMPAG4IpnbABZLXW9QIwr0NVQnJQHHgAAtBEcFuW2hQYAAAAASUVORK5CYII=','base64');const hash=createHash('sha256').update(png).digest('hex');for(const id of [1,25])await writeFile(join(pack,id+'.png'),png);await writeFile(join(pack,'manifest.json'),JSON.stringify({schema:1,evidence:'Synthetic QA pixels only',files:[1,25].map(id=>({id,kind:'image',file:id+'.png',sha256:hash}))}));
+ await assert.rejects(addApprovedMedia({stage,packDir:pack,rights,decision}),/rights/);
+ const mediaRights=rights.map(r=>r.asset_id==='sprites'?{...r,status:'approved',allowed_public:'true',allowed_commercial:'true',allowed_transform:'true',evidence_ref:'Synthetic test only',reviewer:'Synthetic test only',territories:'Synthetic test only',license_or_basis:'Original synthetic pixels'}:r);
+ const media=await addApprovedMedia({stage,packDir:pack,rights:mediaRights,decision});assert.equal(media.counts.image,2);
+ await page.goto(origin+'/?count=3&team=1,25,150&catalog=local-v2-de6760be38b6');await page.waitForFunction(()=>document.querySelectorAll('.local-character-image').length===2);assert.equal(await page.locator('.local-character-image').first().getAttribute('src'),'/media/'+hash+'.png');
+ await page.goto(origin+'/guess-the-pokemon/');await page.locator('.local-media-panel summary').click();await page.waitForFunction(()=>document.querySelector('.local-media-panel summary')?.textContent?.includes('site images available'));await page.getByLabel('Quiz clue style').selectOption('Picture');await page.locator('#tool-form button[type=submit]').click();await page.locator('.quiz-local-image').waitFor();assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  console.log('Static sponsorship QA passed: one approved calculator, no game placements, four viewport widths, no third-party requests.');
  console.log('Public candidate QA passed: 13 pages, exact selective sitemap, headers, data hashes, contact and privacy, first-visit catalog, exact shared team, evolution and zero external main-series requests. TEST ONLY approvals; no deployment.');
 }finally{await browser?.close();server?.close();await rm(dir,{recursive:true,force:true});}
