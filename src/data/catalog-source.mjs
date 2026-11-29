@@ -4,7 +4,7 @@ const base='https://raw.githubusercontent.com/PokeAPI/pokeapi/'+pin+'/';
 const assert={ok(v,m='Invalid source data'){if(!v)throw Error(m)},equal(a,b,m='Unexpected source value'){if(a!==b)throw Error(m)},deepEqual(a,b,m='Unexpected source values'){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m)}};
 async function hash(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
 export const files=['pokemon','pokemon_species','pokemon_species_names','pokemon_stats','pokemon_types','pokemon_abilities','abilities','types','pokemon_forms','pokemon_form_names','pokemon_egg_groups','egg_groups'];
-function csv(text){
+export function csv(text){
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=ch;}
  else if(ch==='"'&&field==='')quoted=true;else if(ch===','){row.push(field);field='';}else if(ch==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field='';}else field+=ch;}
