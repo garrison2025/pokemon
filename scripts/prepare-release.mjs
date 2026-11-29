@@ -1,9 +1,18 @@
-// Prepare explicit-domain metadata for review only; never edits dist or opens indexing.
+// Generate approval-aware metadata drafts only. Never writes to dist or changes gates.
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {csv} from '../src/data/catalog-source.mjs';
+import {customOrigin,launchPlan,draftMetadata} from './launch-plan.mjs';
 const input=process.argv[2];if(!input)throw Error('Usage: npm run release:plan -- https://your-confirmed-domain');
-const url=new URL(input);if(url.protocol!=='https:'||url.username||url.password||url.port||url.pathname!=='/'||url.search||url.hash||!url.hostname.includes('.')||url.hostname.endsWith('.pages.dev')||url.hostname==='localhost')throw Error('Provide the confirmed custom HTTPS origin only (not pages.dev or a path).');
+const origin=customOrigin(input);
 const ledger=JSON.parse(await readFile('docs/keyword-ledger-v15.json','utf8'));
-const paths=[...new Set(ledger.rows.map(r=>r.url))];if(paths.length!==13||paths.some(p=>!/^\/(?:[a-z0-9-]+\/)?$/.test(p)))throw Error('Unexpected route list');
-const canonical=Object.fromEntries(paths.map(p=>[p,new URL(p,url.origin).href]));
-const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.values(canonical).map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n';
-const dir='qa-output/release-plan';await mkdir(dir,{recursive:true});await writeFile(dir+'/canonical.json',JSON.stringify(canonical,null,2));await writeFile(dir+'/sitemap.xml',xml);await writeFile(dir+'/robots.txt','User-agent: *\nDisallow:\nSitemap: '+url.origin+'/sitemap.xml\n');await writeFile(dir+'/README.txt','DRAFT ONLY — do not deploy automatically. Review the 13 routes against final eligibility and rights; exclude unsupported search intents and routes as needed. Existing preview build remains noindex. Final canonical and sitemap generation must be wired into the approved release build; no ads or indexing enabled.\n');console.log('Draft metadata for 13 routes prepared in '+dir+'; current build not modified.');
+const manifest=JSON.parse(await readFile('docs/route-release-manifest.json','utf8'));
+const rights=csv(await readFile('docs/ASSET_RIGHTS_REGISTER.csv','utf8'));
+const plan=launchPlan({origin,manifest,ledger,rights,day:new Date().toISOString().slice(0,10)});
+const {xml,robots}=draftMetadata(plan);
+const dir='qa-output/release-plan';await mkdir(dir,{recursive:true});
+await writeFile(dir+'/canonical.json',JSON.stringify(plan.canonical,null,2)+'\n');
+await writeFile(dir+'/sitemap.xml',xml);
+await writeFile(dir+'/robots.txt',robots);
+await writeFile(dir+'/approval-report.json',JSON.stringify(plan,null,2)+'\n');
+await writeFile(dir+'/README.txt','DRAFT ONLY — not deployable. Canonicals are proposals for all 13 tools, not approval. Sitemap includes only approved indexable routes when every publicly linked route is approved; otherwise empty. Current preview remains noindex. Review real domain, contact, actual source basis and release decisions; wire approved metadata into the production build only after a separate approval. No indexing or ads enabled.\n');
+console.log('Draft metadata: '+Object.keys(plan.canonical).length+' proposed canonicals, '+plan.indexable.length+' approved indexable routes; '+dir+'; current build unchanged.');
