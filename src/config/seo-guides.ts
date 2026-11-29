@@ -231,7 +231,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this cover Emerald breeding or hatch steps?",
-        "Older games, exact hatch timing, species-specific exceptions, abilities and egg moves are not modeled. A reference hatch-step range uses the source egg cycle counter for a single unboosted egg (Sword/Shield also offers ability acceleration). The compatibility checker can show the typical earliest species in a compatible pair’s lineage; it does not guarantee the offspring species."
+        "Inheritance odds remain limited to Sword/Shield and Scarlet/Violet. The single-egg walking reference covers eight ordinary cycle rule groups from Gen II through IX and supports appropriate ability acceleration. Enter a counter verified for your selected game. Species exceptions, game availability, temporary powers, special dates, exact timing and egg moves remain outside this model. Rule source: Bulbapedia, Egg cycle."
       ]
     ],
     "related": [
@@ -276,8 +276,8 @@ export const guides:Record<string,Guide>={
     "intro": "An IV calculator reverses the standard main-series stat formula to find all individual values from 0 to 31 compatible with observations. This is not the Pokémon GO IV model.",
     "steps": [
       "Enter base stat manually or load game data and choose a variety and stat.",
-      "Select HP or non-HP formula and nature multiplier. Enter each observation as level, stat, EV or ?.",
-      "Calculate and inspect the highlighted possible IVs; multiple observations assume fixed EV and nature."
+      "Select the standard Gen III–V (0–255 EV) or Gen VI–IX (0–252 EV) formula, HP or non-HP, and nature multiplier. Enter each observation as level, stat, EV or ?.",
+      "Calculate and inspect the highlighted possible IVs. Use fixed EV for unchanged training, or separate EV per observation when training differs. Nature multiplier stays shared. Use the base stat from your game; the loaded catalog is not a historical stat archive."
     ],
     "example": "At level 100, a neutral non-HP stat with base 49, EV 0 and observed value 134 gives IV 31: 2×49 + 31 + 5 = 134.",
     "qa": [
@@ -287,7 +287,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Does this handle unknown EVs?",
-        "Yes, within the supported 0–252 range, assuming a shared EV and nature across observations."
+        "Yes. Unknown EVs are enumerated under the selected generation limit; choose fixed EV or separate EV per observation. Hyper Training, Let’s Go and Legends stat systems are excluded. Rule source: Bulbapedia, Effort values and Individual values."
       ],
       [
         "Is this a GO IV calculator?",

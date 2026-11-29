@@ -9,8 +9,24 @@ export function sample<T>(pool:readonly T[],n:number,rng:()=>number=random):T[]{
 const statNames=['Attack','Defense','Speed','Sp. Attack','Sp. Defense'];
 const natureNames=[['Hardy','Lonely','Brave','Adamant','Naughty'],['Bold','Docile','Relaxed','Impish','Lax'],['Timid','Hasty','Serious','Jolly','Naive'],['Modest','Mild','Quiet','Bashful','Rash'],['Calm','Gentle','Sassy','Careful','Quirky']];
 export const natures=natureNames.flatMap((row,i)=>row.map((name,j)=>({name,up:i===j?'Neutral':statNames[i],down:i===j?'Neutral':statNames[j]})));
-export function statValue(base:number,iv:number,ev:number,level:number,nature:number,hp=false){const term=Math.floor((2*base+iv+Math.floor(ev/4))*level/100);return hp?term+level+10:Math.floor((term+5)*nature);}
-export function ivCandidates(base:number,observations:{level:number,stat:number,ev:number|null}[],nature:number|null,hp=false){if(!Number.isInteger(base)||base<1||base>255||!observations.length||observations.some(o=>!Number.isInteger(o.level)||o.level<1||o.level>100||!Number.isInteger(o.stat)||o.stat<1||(o.ev!==null&&(!Number.isInteger(o.ev)||o.ev<0||o.ev>252))))throw Error('Invalid observation.');if(nature!==null&&![.9,1,1.1].includes(nature))throw Error('Invalid nature.');return Array.from({length:32},(_,i)=>i).filter(iv=>(hp?[1]:nature===null?[.9,1,1.1]:[nature]).some(n=>Array.from({length:253},(_,ev)=>ev).some(ev=>observations.every(o=>(o.ev===null||o.ev===ev)&&statValue(base,iv,ev,o.level,n,hp)===o.stat))));}
+export function statValue(base:number,iv:number,ev:number,level:number,nature:number,hp=false){const term=Math.floor((2*base+iv+Math.floor(ev/4))*level/100);return hp?term+level+10:Math.floor((term+5)*Math.round(nature*10)/10);}
+export type IVRule='Gen III–V'|'Gen VI–IX';
+export type IVObservation={level:number;stat:number;ev:number|null};
+export type IVOptions={rule?:IVRule;evMode?:'fixed'|'per-observation';fixedHp?:boolean};
+export function ivCandidates(base:number,observations:IVObservation[],nature:number|null,hp=false,options:IVOptions={}){
+ const rule=options.rule??'Gen VI–IX',mode=options.evMode??'fixed';
+ if(!['Gen III–V','Gen VI–IX'].includes(rule)||!['fixed','per-observation'].includes(mode))throw Error('Unsupported IV rule or EV model.');
+ const evMax=rule==='Gen III–V'?255:252;
+ if(!Number.isInteger(base)||base<1||base>255||!observations.length||observations.length>20||observations.some(o=>!Number.isInteger(o.level)||o.level<1||o.level>100||!Number.isInteger(o.stat)||o.stat<1||(o.ev!==null&&(!Number.isInteger(o.ev)||o.ev<0||o.ev>evMax))))throw Error('Invalid observation: check level, stat and EV limits for the selected rule.');
+ if(nature!==null&&![.9,1,1.1].includes(nature))throw Error('Invalid nature.');
+ const known=[...new Set(observations.flatMap(o=>o.ev===null?[]:[o.ev]))];
+ if(mode==='fixed'&&known.length>1)return [];
+ // Unknown EVs need only one representative per floor(EV/4) value; exact known EVs retain their original constraints.
+ const unknown=Array.from({length:Math.floor(evMax/4)+1},(_,i)=>i*4);
+ const fixed=known.length?known:unknown;
+ const matches=(iv:number,n:number,ev:number,o:IVObservation)=>options.fixedHp?o.stat===1:statValue(base,iv,ev,o.level,n,hp)===o.stat;
+ return Array.from({length:32},(_,iv)=>iv).filter(iv=>(hp||options.fixedHp?[1]:nature===null?[.9,1,1.1]:[nature]).some(n=>mode==='fixed'?fixed.some(ev=>observations.every(o=>matches(iv,n,ev,o))):observations.every(o=>(o.ev===null?unknown:[o.ev]).some(ev=>matches(iv,n,ev,o)))));
+}
 export function compatibility(a:string[],b:string[],sexA:string,sexB:string){if(!a.length||!b.length)return 'Unknown egg group';if(a.includes('Undiscovered')||b.includes('Undiscovered'))return 'Incompatible: undiscovered group';if(a.includes('Ditto')&&b.includes('Ditto'))return 'Incompatible: two Ditto';if(a.includes('Ditto')||b.includes('Ditto'))return 'Potentially compatible with Ditto; species exceptions not evaluated';if(sexA===sexB||[sexA,sexB].includes('Unknown'))return 'Incompatible or unknown sex';if(sexA==='Genderless'||sexB==='Genderless')return 'Incompatible without Ditto';return a.some(x=>b.includes(x))?'Potentially compatible: shared egg group':'Incompatible: different egg groups';}
 export function cp(stats:number[],ivs:number[],cpm:number){if(stats.length!==3||ivs.length!==3||stats.some(x=>!Number.isInteger(x)||x<1||x>999)||ivs.some(x=>!Number.isInteger(x)||x<0||x>15)||!Number.isFinite(cpm)||cpm<=0||cpm>1)throw Error('Invalid GO inputs.');return Math.max(10,Math.floor((stats[0]+ivs[0])*Math.sqrt(stats[1]+ivs[1])*Math.sqrt(stats[2]+ivs[2])*cpm*cpm/10));}
 export const themes:Record<string,string[]>={Cute:['Pip','Mimi','Bun','Peach','Puff','Bibi','Dew','Nib'],Cool:['Nyx','Vex','Axel','Rift','Onyx','Blade','Jet','Neo'],Nature:['Fern','Moss','Brook','Dune','Leaf','Reed','Grove','Ivy'],Funny:['Wob','Boop','Munch','Wig','Noodle','Bop','Plop','Bean'],Space:['Nova','Orbit','Sol','Luna','Astra','Comet','Cosmo','Io'],Mystic:['Rune','Veil','Echo','Sage','Wisp','Glyph','Aura','Hex'],Classic:['Rin','Kai','Lio','Taro','Milo','Nia','Ari','Rem']};
