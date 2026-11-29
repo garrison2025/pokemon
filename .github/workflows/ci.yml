@@ -23,6 +23,12 @@ jobs:
         with:
           name: keyword-coverage-report
           path: qa-output/keyword-coverage.json
+      - name: Validate final release manifest and support pages
+        run: node scripts/final-release-acceptance.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-release-acceptance
+          path: qa-output/final-release-acceptance.json
       - name: Verify draft release metadata without changing preview
         run: |
           npm run release:plan -- https://example.test
@@ -82,3 +88,23 @@ jobs:
       - name: Remove local catalog
         if: always()
         run: rm -f src/data/local-catalog.json
+
+  cross-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.55.0
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: node tests/cross-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-browser-report
+          path: qa-output/cross-browser.json
+          if-no-files-found: warn
