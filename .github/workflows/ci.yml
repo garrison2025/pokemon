@@ -79,8 +79,13 @@ jobs:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.55.0
-      - run: npx playwright install --with-deps chromium
+      - name: Install isolated pinned browser test runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright"
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+          git diff --exit-code -- package.json package-lock.json
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
       - run: node tests/ui-browser.mjs
       - name: Verify deployed-style headers and transfer budget
         run: npm run qa:release
@@ -128,8 +133,13 @@ jobs:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.55.0
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install isolated pinned browser test runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright"
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+          git diff --exit-code -- package.json package-lock.json
+      - run: node node_modules/playwright/cli.js install --with-deps chromium firefox webkit
       - run: node tests/cross-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
