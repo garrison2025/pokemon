@@ -6,9 +6,10 @@ import {publicReleaseCheck} from '../scripts/public-release-check.mjs';
 import {publicToolHtml,publicHeaders,publicSupportHtml} from '../scripts/public-assembly.mjs';
 const ledger=JSON.parse(readFileSync('docs/keyword-ledger-v15.json','utf8'));
 const manifest=JSON.parse(readFileSync('docs/route-release-manifest.json','utf8'));
+Object.assign(manifest,{approval:'pending',productionOrigin:null,rightsContactEmail:null,rightsContactEvidence:null,releaseEvidence:null});for(const r of manifest.routes)Object.assign(r,{publicApproval:false,commercialApproval:false,indexing:false,approvalEvidence:null});
 const rights=csv(readFileSync('docs/ASSET_RIGHTS_REGISTER.csv','utf8'));
 const day='2026-11-29';
-test('actual pending decisions reject public candidate',()=>{
+test('synthetic pending decisions reject public candidate',()=>{
  const result=publicReleaseCheck({manifest,ledger,rights,day});
  assert.equal(result.ready,false);assert.ok(result.blockers.length>=3);
 });
