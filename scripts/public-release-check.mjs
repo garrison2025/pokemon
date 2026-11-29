@@ -12,6 +12,7 @@ export function publicReleaseCheck({manifest,ledger,rights,day,env={}}){
  const email=manifest.rightsContactEmail;
  if(typeof email!=='string'||!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)||!manifest.rightsContactEvidence)blockers.push('Verified rights-notice email and its confirmation record required.');
  if(!manifest.releaseEvidence)blockers.push('Documented public release decision required.');
+ if(!plan){const pending=rights.filter(r=>manifest.routes.some(t=>t.assets.includes(r.asset_id))&&(r.status!=='approved'||r.allowed_public!=='true'));if(pending.length)blockers.push('Required data/mark decisions pending: '+pending.map(r=>r.asset_id).join(', '));}
  if(plan&&!plan.allPublicReady)blockers.push(...plan.routes.filter(r=>!r.publicReady).map(r=>r.id+': '+r.blockers.join('; ')));
  return {ready:blockers.length===0,origin:origin??null,contactEmail:typeof email==='string'?email:null,blockers,plan:plan??null};
 }
