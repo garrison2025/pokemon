@@ -8,12 +8,13 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs",
+    "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs && node scripts/static-budget.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "astro preview",
     "check": "astro check",
     "data:local": "node scripts/import-local-catalog.mjs",
-    "dev:local": "astro dev --host 127.0.0.1"
+    "dev:local": "astro dev --host 127.0.0.1",
+    "qa:release": "node tests/browser-release.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"
