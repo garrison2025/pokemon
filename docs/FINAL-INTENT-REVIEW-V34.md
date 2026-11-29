@@ -1,8 +1,10 @@
 # V34 final practical task review — 2026-11-29
 
+**Evidence correction:** The earlier report described these URL/task samples as checked, but retrievable source evidence supporting that assertion is not available for this review. Treat the URLs and task descriptions below as unverified research leads, not independently verified observations. The feature-scope judgments are provisional; the original keyword ledger and implemented-feature counts are unchanged. Geo-specific US SERP verification remains outstanding.
+
 This is a public web result sample, not a geo-located US Google rank report. No volume, KD, traffic or result order is inferred. The source ledger's 264 rows and original decisions remain unchanged.
 
-| Prior partial keyword(s) | Verified sample results | Feature-scope decision |
+| Prior partial keyword(s) | Unverified sample leads | Feature-scope decision |
 |---|---|---|
 | pokemon random team builder; random pokemon team builder | https://randompokemon.app/team-builder/ — random six-member team and type coverage; https://pokemonlab.co/guides/team-builder/ — saved/copied rosters, no legality check; https://pokemonrandom.com/random-team/ — random six-member roster; https://pokemonroulette.com/team — random fill/manual builder and Showdown workflow | Candidate feature fit for casual random roster + type coverage + copy/share after V34; no competitive moveset/legality equivalence. |
 | favorite pokemon test; favourite pokemon test | https://favoritepokemon.org/ — preference comparisons; https://www.animetiontalk.com/ultimate-favorite-pokemon-picker/ — choose by type; https://www.dragonflycave.com/favorite.html — preference elimination; https://www.poketools.com/favorite-pokemon-picker — rank favorites | Candidate feature fit for preference test/rank after V34; not a personality assessment. |
