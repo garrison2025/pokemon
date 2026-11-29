@@ -2,12 +2,12 @@ export type Guide={title:string;desc:string;intro:string;steps:string[];example:
 export const guides:Record<string,Guide>={
   "G01": {
     "title": "Random Pokémon Generator – Pick a Pokémon or Team",
-    "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll individual slots and share a lineup. Opt-in game data.",
+    "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll slots, review team weaknesses and share a lineup. Opt-in game data.",
     "intro": "A random Pokémon picker draws a creature or a team from your chosen pool. Use it for casual challenges, inspiration or a random team, not for competitive team optimization.",
     "steps": [
       "Load game data to use the 1,025 default species or include alternate varieties; demo mode uses 12 fictional creatures.",
       "Choose 1–6 slots, generation and type. Expand advanced filters for name, second type, ability, stage, rarity, seed and distinct types.",
-      "Generate, lock individual favorites, reroll a slot or share the resulting team link."
+      "Generate, lock individual favorites, reroll a slot, review shared weaknesses and same-type offensive coverage, or share the resulting team link."
     ],
     "example": "For a three-member Water-type team, select Water and a team size of three. If distinct types is enabled, that combination is impossible because all members would share Water; turn it off or change the pool.",
     "qa": [
@@ -33,11 +33,11 @@ export const guides:Record<string,Guide>={
   "G02": {
     "title": "Favorite Pokémon Picker – Shortlist and Rank Favorites",
     "desc": "Choose your favorite Pokémon in groups, rank your shortlist with pairwise comparisons, keep ties and export a CSV. Resume locally with opt-in game data.",
-    "intro": "Find your favorite Pokémon by reviewing small groups and comparing the ones you like. This is a personal preference sorter, not a popularity poll or an official ranking.",
+    "intro": "Find your favorite Pokémon by reviewing small groups and comparing the ones you like. This is a personal preference sorter, not a popularity poll or an official ranking. A quick preference test ranks a sample of up to 12 eligible creatures.",
     "steps": [
-      "Load game data, choose a generation or type, and select Shortlist then rank or Rank all.",
+      "Load game data, choose a generation or type, and select Shortlist then rank, Rank all, or Quick preference test for a small random sample.",
       "Keep any number of candidates in each group of eight; rank the remaining shortlist by choosing a preferred candidate, tying or skipping.",
-      "Review the provisional or final ranking. Export CSV or resume the saved session on this device."
+      "Review the provisional or final ranking (quick test results only describe its sample). Export CSV or resume the saved session on this device."
     ],
     "example": "To find a favorite Fire Pokémon, filter Type to Fire and keep only the candidates you like. Equal preference creates a shared rank; skipped candidates stay unranked.",
     "qa": [
