@@ -1,0 +1,27 @@
+import {types,themes} from '../lib/engine';
+import {creatures} from '../data/fixtures';
+export type Field={name:string,label:string,kind?:'number'|'select'|'textarea'|'text'|'multi'|'check',options?:string[],value?:string,min?:number,max?:number};
+const select=(name:string,label:string,options:string[],value?:string):Field=>({name,label,kind:'select',options,value});
+const num=(name:string,label:string,value:string,min:number,max:number):Field=>({name,label,kind:'number',value,min,max});
+const area=(name:string,label:string,value:string):Field=>({name,label,kind:'textarea',value});
+const txt=(name:string,label:string,value=''):Field=>({name,label,value});
+const multi=(name:string,label:string,options:string[],value?:string):Field=>({name,label,kind:'multi',options,value});
+const seed=txt('seed','Seed (optional)');
+const eggs=['Monster','Water 1','Bug','Flying','Field','Fairy','Grass','Human-Like','Water 3','Mineral','Amorphous','Water 2','Ditto','Dragon','Undiscovered'];
+const sexes=['Female','Male','Genderless','Unknown'];
+const filter=[select('generation','Generation',['Any','1','2','3','4']),select('type','Type',['Any',...types])];
+export const fields:Record<string,Field[]>={
+G01:[num('count','Team size','3',1,6),...filter,select('stage','Stage',['Any','Starter','Basic','Final']),select('rarity','Rarity',['Any','Common','Rare','Legendary']),seed,{name:'unique',label:'Avoid shared types',kind:'check'},{name:'shiny',label:'Force shiny flag (simulation)',kind:'check'}],
+G02:[...filter,num('top','Export top N','5',1,12)],
+G03:[select('theme','Theme',Object.keys(themes)),num('count','Ideas','12',1,60),num('min','Min length','3',2,20),num('max','Max length','12',2,20),seed],
+G04:[area('pool','One candidate per line',creatures.slice(0,6).map(c=>c.name).join('\n')),{name:'remove',label:'Remove after spin',kind:'check'},select('mode','Mode',['Wheel','Adventure']),seed],
+G05:[select('mode','Mode',['10 questions','60 seconds','Unlimited']),...filter,select('difficulty','Difficulty',['Easy','Hard'])],
+G06:[select('view','View',['Defense','Offense','Team coverage','Full chart']),select('first','Primary type',types,'Water'),select('second','Secondary type',['None',...types]),area('team','Team members (one or two types per line)','Water, Flying\nSteel, Fairy')],
+G07:[num('count','Types','2',1,2),multi('pool','Allowed types',types,'ALL'),seed],
+G08:[multi('a','Parent A egg groups',eggs,'Field'),select('sexA','Parent A sex',sexes,'Female'),multi('b','Parent B egg groups',eggs,'Field'),select('sexB','Parent B sex',sexes,'Male')],
+G09:[txt('search','Search nature'),select('up','Increases',['Any','Neutral','Attack','Defense','Speed','Sp. Attack','Sp. Defense']),select('down','Decreases',['Any','Neutral','Attack','Defense','Speed','Sp. Attack','Sp. Defense'])],
+G10:[num('base','Base stat','100',1,255),select('kind','Stat kind',['Other','HP','Fixed 1 HP']),select('nature','Nature multiplier',['Unknown','0.9','1','1.1']),area('observations','Level, observed stat, EV or ?','100, 236, 0')],
+G11:[multi('creatures','Select 2–6 creatures',creatures.map(c=>c.name),creatures.slice(0,2).map(c=>c.name).join('|'))],
+G12:[txt('before','Current base attack, defense, stamina','100,100,100'),txt('after','Evolved base attack, defense, stamina','150,150,150'),txt('ivs','Attack, defense, stamina IVs','10,10,10'),txt('cpm','CP multiplier (known level)','0.5'),num('current','Current CP (0 = not checked)','0',0,100000)],
+G13:[select('mode','Mode',['Daily UTC','Unlimited'])]
+};

@@ -1,0 +1,108 @@
+export const routes = [
+  {
+    "id": "G01",
+    "slug": "",
+    "title": "Random Pokémon Generator",
+    "description": "Generate one creature or a team using filters, unique picks and a reproducible seed.",
+    "group": "Explore",
+    "guide": "Choose a pool, set quantity and generate. Preview uses fictional creatures."
+  },
+  {
+    "id": "G02",
+    "slug": "favorite-pokemon-picker",
+    "title": "Favorite Pokémon Picker",
+    "description": "Rank favorites through comparisons and export your shortlist.",
+    "group": "Explore",
+    "guide": "Choose between pairs; the insertion ranking records your preference, not a universal ranking."
+  },
+  {
+    "id": "G03",
+    "slug": "pokemon-name-generator",
+    "title": "Pokémon Name Generator",
+    "description": "Generate original nickname ideas from seven themes.",
+    "group": "Create",
+    "guide": "Choose a theme, length and quantity. Names are original combinations, not official species."
+  },
+  {
+    "id": "G04",
+    "slug": "pokemon-wheel",
+    "title": "Pokémon Wheel",
+    "description": "Spin a custom pool or play an original three-stage adventure.",
+    "group": "Explore",
+    "guide": "Enter distinct names, spin and review results. Adventure has no wagering or prizes."
+  },
+  {
+    "id": "G05",
+    "slug": "guess-the-pokemon",
+    "title": "Guess the Pokémon",
+    "description": "Practice a text clue quiz with fictional preview creatures.",
+    "group": "Play",
+    "guide": "Answer clues, skip or reveal. Image and audio modes are not enabled."
+  },
+  {
+    "id": "G06",
+    "slug": "pokemon-type-calculator",
+    "title": "Pokémon Type Calculator",
+    "description": "Inspect modern type strengths, weaknesses, resistances and immunities.",
+    "group": "Calculate",
+    "guide": "Select defending types or an attacking type. Basic Gen 6+ matrix; no abilities or special battle rules."
+  },
+  {
+    "id": "G07",
+    "slug": "random-pokemon-type-generator",
+    "title": "Random Pokémon Type Generator",
+    "description": "Generate one or two distinct types from an editable pool.",
+    "group": "Create",
+    "guide": "Select the allowed types and draw without replacement."
+  },
+  {
+    "id": "G08",
+    "slug": "pokemon-breeding-calculator",
+    "title": "Pokémon Breeding Calculator",
+    "description": "Inspect basic egg-group compatibility using manual inputs.",
+    "group": "Calculate",
+    "guide": "Enter egg groups and sexes. This preview does not infer offspring or species exceptions."
+  },
+  {
+    "id": "G09",
+    "slug": "pokemon-nature-chart",
+    "title": "Pokémon Nature Chart",
+    "description": "Search and filter all 25 main-series natures.",
+    "group": "Calculate",
+    "guide": "Filter by boosted and reduced stat. Neutral natures change neither stat."
+  },
+  {
+    "id": "G10",
+    "slug": "pokemon-iv-calculator",
+    "title": "Pokémon IV Calculator",
+    "description": "Find possible IVs from one or multiple stat observations.",
+    "group": "Calculate",
+    "guide": "Enter base stat and observations; each line is level, observed stat, EV or ?. Unknown nature considers all three multipliers."
+  },
+  {
+    "id": "G11",
+    "slug": "compare-pokemon",
+    "title": "Compare Pokémon",
+    "description": "Compare two to six fictional preview creatures by stats and weaknesses.",
+    "group": "Calculate",
+    "guide": "Select at least two creatures. Values are illustrative, not game data."
+  },
+  {
+    "id": "G12",
+    "slug": "pokemon-go-evolution-calculator",
+    "title": "Pokémon GO Evolution Calculator",
+    "description": "Calculate CP for manually supplied GO base stats, IVs and CPM.",
+    "group": "Calculate",
+    "guide": "Manual formula preview, not a verified evolution database. Enter current and evolved GO base stats, IVs and CPM."
+  },
+  {
+    "id": "G13",
+    "slug": "daily-pokemon-guess",
+    "title": "Daily Pokémon Guess",
+    "description": "Solve a reproducible UTC daily clue challenge.",
+    "group": "Play",
+    "guide": "Guess a fictional creature from its attributes. Daily seed uses UTC, unlimited mode uses a fresh seed."
+  }
+] as const;
+export type Tool = typeof routes[number];
+export const url=(slug:string)=>slug?'/'+slug+'/':'/';
