@@ -48,12 +48,15 @@ jobs:
         with:
           name: launch-plan-draft
           path: qa-output/release-plan/
-      - name: Verify production release is blocked
+      - name: Verify production release gate and preview isolation
         run: |
           if RELEASE_PROFILE=commercial node scripts/gate.mjs; then exit 1; fi
           if ENABLE_ADS=true node scripts/gate.mjs; then exit 1; fi
-          if npm run release:check; then exit 1; fi
-          if npm run build:public; then exit 1; fi
+          if npm run release:check; then
+            echo 'Recorded public decisions ready; isolated assembly QA runs separately.'
+          else
+            if npm run build:public; then exit 1; fi
+          fi
           test ! -d dist-public
       - uses: actions/upload-artifact@v4
         with:
@@ -97,6 +100,7 @@ jobs:
         run: |
           npm run data:static-review
           node tests/static-catalog-browser.mjs
+          node tests/public-candidate-browser.mjs
           test ! -d dist/data
       - name: Remove isolated static review (never upload)
         if: always()
