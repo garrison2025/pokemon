@@ -3,22 +3,24 @@ import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {serveStaticReview} from '../scripts/serve-static-catalog-review.mjs';
 const report=JSON.parse(await readFile('.private-static-review/manifest.json','utf8'));
-assert.equal(report.deployable,false);assert.equal(report.records,1351);assert.equal(report.defaultSpecies,1025);
+assert.equal(report.deployable,false);assert.equal(report.records,1351);assert.equal(report.defaultSpecies,1025);assert.equal(report.evolution.rules,702);
 const {server,origin}=await serveStaticReview();
 let browser;
 try{
  browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
- const page=await context.newPage();let downloads=0;const external=[],errors=[];
- page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url()===origin+report.url)downloads++;else if(!r.url().startsWith(origin+'/'))external.push(r.url());});
+ const page=await context.newPage();let downloads=0,evolutionDownloads=0;const external=[],errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url()===origin+report.url)downloads++;else if(r.url()===origin+report.evolution.url)evolutionDownloads++;else if(!r.url().startsWith(origin+'/'))external.push(r.url());});
  await page.goto(origin+'/');await page.locator('#clear-catalog').waitFor({timeout:60000});await page.locator('#result .result-card').first().waitFor();
  assert.equal(downloads,1);assert.equal(await page.locator('#eligible-count').textContent(),'1025');assert.match(await page.locator('#catalog-mode').textContent(),/1,351/);
  await page.goto(origin+'/?count=3&team=1,25,150&catalog=local-v2-de6760be38b6');
  await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3);
  assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
+ await page.locator('#result .detail-action').first().click();await page.getByRole('button',{name:'Load evolution conditions'}).click();await page.locator('.evolution-rule').first().waitFor();assert.match(await page.locator('.evolution-rule-list').innerText(),/Ivysaur/);assert.match(await page.locator('.evolution-rule-list').innerText(),/Minimum level: 16/);assert.equal(evolutionDownloads,1);await page.keyboard.press('Escape');
+ await page.locator('#result .detail-action').first().click();await page.getByRole('button',{name:'Load evolution conditions'}).click();await page.locator('.evolution-rule').first().waitFor();assert.equal(evolutionDownloads,1);await page.keyboard.press('Escape');
  await page.goto(origin+'/favorite-pokemon-picker/');await page.locator('#rankMode').selectOption('Generation / type grid');await page.locator('#tool-form button[type=submit]').click();assert.equal(await page.getByLabel('Favorite grid generation').locator('option').count(),9);
  await page.goto(origin+'/pokemon-breeding-calculator/');await page.locator('#parentA').selectOption('Bulbasaur');await page.locator('#parentB').selectOption('Bulbasaur');await page.locator('#tool-form button[type=submit]').click();assert.match(await page.locator('#result').innerText(),/Potentially compatible/);
- assert.equal(downloads,1);assert.deepEqual(external,[]);
+ assert.equal(downloads,1);assert.equal(evolutionDownloads,1);assert.deepEqual(external,[]);
  await page.locator('#clear-catalog').click();await page.locator('#load-catalog').waitFor();assert.match(await page.locator('#catalog-mode').innerText(),/12 fictional/);assert.equal(downloads,1);
  await page.goto(origin+'/');await page.locator('#result .result-card').first().waitFor();assert.equal(await page.locator('#eligible-count').textContent(),'12');assert.equal(downloads,1);assert.deepEqual(errors,[]);
  await context.close();
@@ -27,5 +29,5 @@ try{
  await fail.goto(origin+'/');await fail.waitForFunction(()=>document.querySelector('#catalog-status')?.textContent?.includes('checksum mismatch'));
  assert.equal(badRequests,1);assert.equal(await fail.locator('#result .result-card').count(),0);await fail.locator('#choose-demo').click();await fail.locator('#result .result-card').first().waitFor();assert.equal(await fail.locator('#eligible-count').textContent(),'12');
  await bad.close();
- console.log('Private static catalog: first-visit automatic load, 1,351 records, exact shared team, cross-page cache, demo switch, checksum rejection and zero external core catalog requests passed.');
+ console.log('Private static catalog: first-visit automatic load, 1,351 records, exact shared team, cross-page cache, demo switch, checksum rejection and 702 evolution rules, one on-demand same-origin evolution request and zero external main-series data requests passed.');
 }finally{await browser?.close();server.close();}
