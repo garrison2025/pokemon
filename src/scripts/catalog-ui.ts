@@ -1,0 +1,35 @@
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot} from '../data/catalog';
+import {fields} from '../config/fields';
+const main=document.querySelector<HTMLElement>('main[data-tool]');
+const id=main?.dataset.tool||'';
+const form=document.querySelector<HTMLFormElement>('#tool-form');
+const load=document.querySelector<HTMLButtonElement>('#load-catalog');
+const clear=document.querySelector<HTMLButtonElement>('#clear-catalog');
+const status=document.querySelector<HTMLElement>('#catalog-status');
+const mode=document.querySelector<HTMLElement>('#catalog-mode');
+const help=document.querySelector<HTMLElement>('#catalog-help');
+const msg=(s:string)=>{if(status)status.textContent=s;};
+function options(select:HTMLSelectElement,values:string[],value?:string){select.replaceChildren(...values.map((v,i)=>{const o=new Option(v,v,value?v===value:i===0,value?v===value:i===0);return o}));}
+if(browserCatalog&&form){
+ for(const f of fields[id]||[]){
+  let el=document.getElementById(f.name);
+  if(!el&&f.kind==='select'){
+   const wrapper=document.createElement('div');wrapper.className='field wide';
+   if(id==='G01')wrapper.dataset.advanced='true';
+   const label=document.createElement('label');label.htmlFor=f.name;label.textContent=f.label;
+   const s=document.createElement('select');s.name=f.name;s.id=f.name;wrapper.append(label,s);form.querySelector('.fields')?.prepend(wrapper);el=s;
+  }
+  if(el instanceof HTMLSelectElement&&f.options)options(el,f.options,f.value);
+  else if(el instanceof HTMLInputElement&&f.kind==='number'&&f.max!==undefined)el.max=String(f.max);
+  else if(el instanceof HTMLTextAreaElement&&f.value!==undefined){el.defaultValue=f.value;el.value=f.value;}
+  else if(f.name==='creatures'&&el&&f.options){const legend=el.querySelector('legend');el.replaceChildren();if(legend)el.append(legend);for(const value of f.options){const label=document.createElement('label');label.className='option-chip';const input=document.createElement('input');input.type='checkbox';input.name=f.name;input.value=value;input.defaultChecked=f.value?.split('|').includes(value)||false;const span=document.createElement('span');span.textContent=value;label.append(input,span);el.append(label);}}
+ }
+ const disclosure=document.querySelector('#catalog-disclosure');
+ if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent='Local game data · No official artwork · Review mode';disclosure.append(span);}
+ const fine=document.querySelector('.settings-panel .fine');if(fine)fine.textContent='Game records are loaded locally. Species data and rules are not version-specific unless explicitly noted.';
+ const limit=document.querySelector('.guide-panel');if(limit){const para=Array.from(limit.querySelectorAll('p')).find(x=>x.textContent?.includes('Development fixture v0.1.0'));if(para){para.textContent='Local PokéAPI catalog; default and alternate varieties, no official artwork or audio. Calculation rules still require game-version validation. ';const a=document.createElement('a');a.href='/credits/';a.textContent='Data and credits';para.append(a);}}
+}
+if(realCatalog){if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent='1,025 default species + 326 alternate varieties · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
+else{if(mode)mode.textContent='Demo data · 12 fictional creatures';if(help)help.textContent='Try the real game records in your browser. One-time source download, then cached locally.';if(clear)clear.hidden=true;}
+load?.addEventListener('click',async()=>{load.disabled=true;msg('Loading source files…');try{const {loadCatalog}=await import('../data/catalog-source.mjs');const snapshot=await loadCatalog((n,total)=>msg('Downloaded '+n+' of '+total+' source files…'));if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');localStorage.setItem(browserCatalogStorage,JSON.stringify(snapshot));msg('Game data ready. Reloading…');location.reload();}catch(e){msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Demo tools remain available.');load.disabled=false;}});
+clear?.addEventListener('click',()=>{try{localStorage.removeItem(browserCatalogStorage);location.reload();}catch{msg('Could not clear the catalog. Use your browser site data settings.');}});
