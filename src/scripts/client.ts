@@ -1,3 +1,4 @@
+import './catalog-ui';
 import {creatures,stats,realCatalog,catalogKey} from '../data/catalog';
 import {types,multiplier,seeded,random,sample,natures,names,compatibility,ivCandidates,cp} from '../lib/engine';
 const main=document.querySelector<HTMLElement>('main[data-tool]')!;

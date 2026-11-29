@@ -47,6 +47,8 @@ jobs:
           name: ui-browser-screenshots
           path: ui-screenshots
           if-no-files-found: ignore
+      - name: Validate opt-in game data on static preview
+        run: node tests/browser-catalog.mjs
       - name: Import pinned catalog for private local validation
         run: npm run data:local
       - name: Assert real-data deployment is blocked
