@@ -14,7 +14,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
-      - run: npm test
+      - name: Unit tests and actual coverage report
+        run: |
+          mkdir -p qa-output
+          set -o pipefail
+          node --experimental-strip-types --experimental-test-coverage --test tests/*.test.ts | tee qa-output/unit-coverage.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-coverage-report
+          path: qa-output/unit-coverage.txt
       - run: npm run check
       - run: npm run build
       - name: Review keyword feature scope against built pages
