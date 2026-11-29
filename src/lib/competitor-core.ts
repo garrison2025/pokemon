@@ -2,6 +2,7 @@ import type {Creature} from '../data/catalog';
 import {types} from './engine.ts';
 // Explicit form aliases checked against Showdown v0.11.11's Pokédex.
 const showdownAliases:Record<string,string>={
+ 'rockruff-own-tempo':'Rockruff-Dusk','zygarde-10-power-construct':'Zygarde-10%','zygarde-50-power-construct':'Zygarde',
  'frillish-male':'Frillish','jellicent-male':'Jellicent','pyroar-male':'Pyroar',
  'minior-red-meteor':'Minior-Meteor','indeedee-male':'Indeedee','basculegion-male':'Basculegion','oinkologne-male':'Oinkologne',
  'maushold-family-of-four':'Maushold-Four','squawkabilly-green-plumage':'Squawkabilly',
@@ -17,7 +18,7 @@ export function showdownSpecies(c:Creature){
  const identifier=c.identifier;
  if(!identifier)throw Error('Load real game data before exporting a roster.');
  if(Object.hasOwn(showdownAliases,identifier))return showdownAliases[identifier];
- if(/^(?:koraidon-|miraidon-|zygarde-(?:10|50)-power-construct$|rockruff-own-tempo$|minior-(?!red-)[a-z]+-meteor$)/.test(identifier))throw Error('Exact Showdown form mapping unavailable for '+c.name+'. Choose a different form.');
+ if(/^(?:koraidon-|miraidon-|minior-(?!red-)[a-z]+-meteor$)/.test(identifier))throw Error('Exact Showdown form mapping unavailable for '+c.name+'. Choose a different form.');
  // Showdown normalizes identifiers and resolves known aliases itself.
  return c.identifier===c.name.toLowerCase()?c.name:identifier;
 }
@@ -26,7 +27,10 @@ export function showdownRoster(team:Creature[],traits:(c:Creature)=>{shiny:boole
  return team.map(c=>{
   const name=showdownSpecies(c);
   const t=traits(c);
-  return [name+(['Male','Female'].includes(t.sex)?' ('+t.sex[0]+')':''),...(t.ability&&t.ability!=='Unknown'&&t.ability!=='Not recorded'?['Ability: '+t.ability]:[]),...(t.shiny?['Shiny: Yes']:[]),...(t.nature?[t.nature+' Nature']:[])].join('\n');
+  // Showdown encodes the event-only Zygarde forms by ability, not a separate name.
+  const required:Record<string,string>={'zygarde-10-power-construct':'Power Construct','zygarde-50-power-construct':'Power Construct','rockruff-own-tempo':'Own Tempo'};
+  const ability=required[c.identifier!]||t.ability;
+  return [name+(['Male','Female'].includes(t.sex)?' ('+t.sex[0]+')':''),...(ability&&ability!=='Unknown'&&ability!=='Not recorded'?['Ability: '+ability]:[]),...(t.shiny?['Shiny: Yes']:[]),...(t.nature?[t.nature+' Nature']:[])].join('\n');
  }).join('\n\n');
 }
 // Compact bounded share payloads; never include history, storage or personal data.

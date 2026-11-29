@@ -23,8 +23,15 @@ for(const c of records){
  assert.equal(Dex.species.get(parsed[0].species).id,resolved.id,c.identifier);
  matched++;
 }
-assert.equal(matched,1334);
-assert.equal(skipped.length,17);
+assert.equal(matched,1337);
+assert.equal(skipped.length,14);
+for(const [identifier,name,ability] of [['zygarde-10-power-construct','Zygarde-10%','Power Construct'],['zygarde-50-power-construct','Zygarde','Power Construct'],['rockruff-own-tempo','Rockruff-Dusk','Own Tempo']]){
+ const c=records.find(r=>r.identifier===identifier);assert.ok(c,identifier);
+ const dex=Dex.species.get(name);assert.equal(dex.exists,true);assert.ok(Object.values(dex.abilities).includes(ability),identifier);
+ assert.deepEqual(Object.values(dex.baseStats),c.stats,identifier);
+ const parsed=Teams.import(showdownRoster([c],()=>({shiny:false,sex:'',nature:'',ability:'Unknown'})));
+ assert.equal(Dex.species.get(parsed[0].species).id,dex.id,identifier);assert.equal(parsed[0].ability,ability,identifier);
+}
 const b=records.find(c=>c.identifier==='bulbasaur');
 assert.ok(b);
 const p=Teams.import(showdownRoster([b],()=>({shiny:true,sex:'Male',nature:'Timid',ability:'Overgrow'})));
