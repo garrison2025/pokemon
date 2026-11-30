@@ -35,7 +35,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
       - name: Validate maintenance policy tests and real read-only source scan
@@ -66,7 +66,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
       - name: Audit locked dependencies
@@ -124,7 +124,7 @@ jobs:
         with:
           ref: ${{ needs.inspect.outputs.candidate }}
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
       - name: Prepare pinned browser runner before publishing
