@@ -35,7 +35,7 @@ export const routes = [
     "id": "G05",
     "slug": "guess-the-pokemon",
     "title": "Guess the Pokémon",
-    "description": "Practice a text clue quiz with demo creatures or locally loaded game data.",
+    "description": "Guess Pokémon from pictures or silhouettes when available, or play with text and visual stat clues.",
     "group": "Play",
     "guide": "Answer clues, skip or reveal. Image and audio modes are not enabled."
   },

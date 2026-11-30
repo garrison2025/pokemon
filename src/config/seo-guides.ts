@@ -2,10 +2,10 @@ export type Guide={title:string;desc:string;intro:string;steps:string[];example:
 export const guides:Record<string,Guide>={
   "G01": {
     "title": "Random Pokémon Generator – Pick a Pokémon or Team",
-    "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll slots, review team weaknesses and share a lineup. Opt-in game data.",
+    "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll slots, review team weaknesses and share a lineup. Real game data with demo mode.",
     "intro": "A random Pokémon picker draws a creature or a team from your chosen pool. Use it for casual challenges, inspiration or a random team, not for competitive team optimization.",
     "steps": [
-      "On the first visit, choose Load real Pokémon data for 1,025 default species and 326 alternate varieties, or explicitly try the 12 fictional demo creatures. Your cached game catalog is reused on subsequent visits.",
+      "Wait for the real catalog (1,025 default species and 326 alternate varieties) to load, or choose demo mode. If automatic loading is unavailable, use Load game data. The cached catalog is reused on subsequent visits.",
       "Choose 1–6 slots, generation and type. Expand advanced filters for name, second type, ability, stage, rarity, seed and distinct types.",
       "Generate, lock individual favorites, reroll a slot, review shared weaknesses and same-type offensive coverage, or share the resulting team link."
     ],
@@ -17,7 +17,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Can I get a shiny or a starter?",
-        "Choose Off, Force or Random shiny with your chosen simulated 1-in-N rate; shiny is a flag, not an in-game encounter or artwork. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data. Random sex uses the source gender ratio; random nature and assigned abilities are simulated from the source rules and slots. Species debut region is grouped by generation, not a game roster."
+        "Choose Off, Force or Random shiny with your chosen simulated 1-in-N rate; shiny is a simulated flag, not an in-game encounter. Matching shiny reference artwork is shown when available; otherwise a stat profile is used. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data. Random sex uses the source gender ratio; random nature and assigned abilities are simulated from the source rules and slots. Species debut region is grouped by generation, not a game roster."
       ],
       [
         "Does the seed reproduce a team?",
@@ -32,10 +32,10 @@ export const guides:Record<string,Guide>={
   },
   "G02": {
     "title": "Favorite Pokémon Picker – Shortlist and Rank Favorites",
-    "desc": "Choose and rank favorites, take a quick preference test or pick favorites by generation and type. Export CSV and resume locally with opt-in game data.",
+    "desc": "Choose and rank favorites, take a quick preference test or pick favorites by generation and type. Export CSV and resume locally with real game data or demo mode.",
     "intro": "Find your favorite Pokémon by reviewing small groups and comparing the ones you like. This is a personal preference sorter, not a popularity poll or an official ranking. A quick preference test ranks a sample of up to 12 eligible creatures. The separate generation/type grid records one manually chosen default species per cell.",
     "steps": [
-      "Load game data, choose a generation or type, and select Shortlist then rank, Rank all, or Quick preference test. Alternatively, choose Generation / type grid for independent manual picks.",
+      "Once the real catalog is ready, choose a generation or type, and select Shortlist then rank, Rank all, or Quick preference test. Alternatively, choose Generation / type grid for independent manual picks.",
       "Keep any number of candidates in each group of eight; rank the remaining shortlist by choosing a preferred candidate, tying or skipping.",
       "Review the provisional or final ranking (quick test results only describe its sample). Export CSV or resume the saved session on this device."
     ],
@@ -95,7 +95,7 @@ export const guides:Record<string,Guide>={
     "desc": "Spin a custom Pokémon wheel with up to 100 entries, remove winners, undo spins or try an original six-stage adventure. No prizes or wagers.",
     "intro": "The Pokémon wheel selects one item at random from a custom list. Use it as a spin-the-wheel picker for Pokémon names or your own challenge rules.",
     "steps": [
-      "Enter a name per line, up to 100 distinct custom entries, or choose Catalog pool and filter by generation and type. Load game data for real Pokémon.",
+      "Enter a name per line, up to 100 distinct custom entries, or choose Catalog pool and filter by generation and type. Use the real catalog for Pokémon entries.",
       "Choose wheel mode and optionally remove the selected item after each spin or use a seed. The pool resets when its source, filter results, mode or seed changes.",
       "Spin, reveal the winner, undo a spin or choose the original adventure mode."
     ],
@@ -121,19 +121,19 @@ export const guides:Record<string,Guide>={
     ]
   },
   "G05": {
-    "title": "Guess the Pokémon – Text Clue Quiz",
-    "desc": "Guess a Pokémon from generation, type and ability clues. Play ten questions, a timed challenge or unlimited text questions with opt-in game data.",
-    "intro": "Test your knowledge in a Pokémon guessing quiz based on text clues. This is not a silhouette generator, official image quiz or audio game.",
+    "title": "Guess the Pokémon – Picture, Silhouette & Text Quiz",
+    "desc": "Guess Pokémon from pictures or silhouettes when images are available, or use text and visual stat clues. Play ten questions, timed or unlimited rounds.",
+    "intro": "Test your Pokémon knowledge with picture, silhouette, text or visual stat clues. The hosted preview defaults to pictures when the real catalog is loaded. In builds without reference images, use text clues or select local media you have permission to use.",
     "steps": [
-      "Load game data for real species; choose question mode, generation, type and difficulty.",
-      "Identify the creature from type, generation, stage and ability clues.",
+      "Wait for the real catalog or choose demo mode. Select a quiz mode, generation, type and difficulty.",
+      "Choose the available clue style: Picture, Silhouette, Text clues or Visual stats. Sound requires matching permitted local or reviewed audio files. Demo mode uses text clues.",
       "Choose an answer or type a guess; punctuation and accent variants of the English name or source identifier are accepted. Reveal the answer and review your score."
     ],
-    "example": "A clue showing Electric type, generation one and Static can match several creatures. Six base stats help distinguish targets; if the displayed facts still match more than one candidate, the catalog record ID is shown.",
+    "example": "In a picture round, identify the displayed Pokémon; a silhouette round hides image colors and details. Text and visual stat clues show factual attributes, with a record ID when needed to distinguish identical clues.",
     "qa": [
       [
-        "Does this show Pokémon silhouettes?",
-        "No. Image, silhouette and cry modes are not available."
+        "Can I play a picture or silhouette quiz?",
+        "Yes, when matching images are available. The hosted preview uses pinned PokéAPI artwork references; other builds can use reviewed site media or files you select locally. Sound needs matching permitted audio files. Missing images fall back to stat clues."
       ],
       [
         "Can I play a timed quiz?",
@@ -275,7 +275,7 @@ export const guides:Record<string,Guide>={
     "desc": "Find possible main-series IVs from one or more level, observed stat and EV inputs. Choose real species base stats after loading game data.",
     "intro": "An IV calculator reverses the standard main-series stat formula to find all individual values from 0 to 31 compatible with observations. This is not the Pokémon GO IV model.",
     "steps": [
-      "Enter base stat manually or load game data and choose a variety and stat.",
+      "Enter base stat manually or choose a variety and stat from the loaded catalog.",
       "Select the standard Gen III–V (0–255 EV) or Gen VI–IX (0–252 EV) formula, HP or non-HP, and nature multiplier. Enter each observation as level, stat, EV or ?.",
       "Calculate and inspect the highlighted possible IVs, or open the all-six-stat panel for shared nature and optional highest-IV characteristic constraints (Gen IV onward). Use fixed EV for unchanged training, or separate EV per observation when training differs. Nature multiplier stays shared. Use the base stat from your game; the loaded catalog is not a historical stat archive."
     ],
@@ -302,10 +302,10 @@ export const guides:Record<string,Guide>={
   },
   "G11": {
     "title": "Compare Pokémon – Base Stats, Types and Weaknesses",
-    "desc": "Compare two to six Pokémon side by side with six base-stat bars, stat totals, types and weaknesses. Search varieties with opt-in game data.",
+    "desc": "Compare two to six Pokémon side by side with six base-stat bars, stat totals, types and weaknesses. Search varieties with real game data or demo mode.",
     "intro": "Compare Pokémon stats side by side to understand base-stat differences. This comparison tool shows species or variety base stats, not trained stats, win rates or battle outcomes.",
     "steps": [
-      "Load game data for real species and alternate varieties, or use demo mode.",
+      "Use the loaded catalog for real species and alternate varieties, or choose demo mode.",
       "Search by name and select two to six creatures; selected entries remain available while searching.",
       "Calculate to compare six stats, total base stats, typing and ordinary type weaknesses."
     ],
@@ -365,7 +365,7 @@ export const guides:Record<string,Guide>={
     "desc": "Play a daily Pokémon guessing challenge using text clues and a reproducible UTC seed, or try a fresh practice game. This is not a Wordle clone.",
     "intro": "Solve an original daily Pokémon clue challenge. Each daily target uses a UTC-date seed and the active catalog. Demo and loaded game data can have different targets.",
     "steps": [
-      "Load game data if you want real species, or continue in demo mode.",
+      "Use the real catalog if available, or continue in demo mode.",
       "Choose the daily UTC challenge and read the text clues.",
       "Type an answer, request a hint or reveal; use practice mode for another target. Copy a spoiler-free score after finishing."
     ],
