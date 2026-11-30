@@ -1,7 +1,7 @@
 // Exact, allowlisted count migration for a checksum/pin-validated append-only candidate.
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
-const countFiles=['src/data/catalog.ts','src/lib/evolution-source.ts','src/lib/egg-move-source.ts','scripts/prepare-static-catalog-review.mjs','src/scripts/catalog-ui.ts','src/config/seo-guides.ts','tests/browser-catalog.mjs','tests/static-catalog-browser.mjs','tests/public-candidate-browser.mjs','tests/final-mobile-lab.mjs','scripts/public-assembly.mjs'];
+const countFiles=['src/data/catalog.ts','src/lib/evolution-source.ts','src/lib/egg-move-source.ts','scripts/prepare-static-catalog-review.mjs','src/scripts/catalog-ui.ts','src/config/seo-guides.ts','tests/browser-catalog.mjs','tests/static-catalog-browser.mjs','tests/public-candidate-browser.mjs','tests/final-mobile-lab.mjs','scripts/public-assembly.mjs','src/scripts/client.ts','src/pages/credits.astro','scripts/assemble-public-candidate.mjs','scripts/verify-public.mjs'];
 export function migrateCounts(text,old,next){
  const pairs=new Map();
  for(const k of ['records','defaultSpecies','alternateVarieties','evolutionRules']){
