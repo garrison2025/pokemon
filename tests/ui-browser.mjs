@@ -1,3 +1,4 @@
+import {siteBrand} from '../src/config/site-brand.mjs';
 import assert from 'node:assert/strict';
 import {startAstroTestServer} from './astro-test-server.mjs';
 import {mkdir} from 'node:fs/promises';
@@ -18,7 +19,7 @@ try{
       await page.locator('h1').waitFor({state:'visible'});
       assert.equal(await page.locator('h1').count(),1,path);
       assert.deepEqual(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.filter((id,i)=>ids.indexOf(id)!==i)}),[],path+' duplicate IDs');
-      assert.match(await page.title(),/Creature Roll/);
+      assert.ok((await page.title()).endsWith(' | '+siteBrand.name));
       assert.ok(await page.locator('#tool-form').isVisible(),path);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+' horizontal overflow '+path);
     }

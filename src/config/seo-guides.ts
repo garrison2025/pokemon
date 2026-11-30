@@ -1,7 +1,7 @@
 export type Guide={title:string;desc:string;intro:string;steps:string[];example:string;qa:[string,string][];related:string[]};
 export const guides:Record<string,Guide>={
   "G01": {
-    "title": "Random Pokémon Generator – Pick a Pokémon or Team",
+    "title": "Random Pokémon Generator & Picker",
     "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll slots, review team weaknesses and share a lineup. Real game data with demo mode.",
     "intro": "A random Pokémon picker draws a creature or a team from your chosen pool. Use it for casual challenges, inspiration or a random team, not for competitive team optimization.",
     "steps": [

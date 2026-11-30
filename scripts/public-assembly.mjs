@@ -1,3 +1,4 @@
+import {siteBrand} from '../src/config/site-brand.mjs';
 import assert from 'node:assert/strict';
 export function publicToolHtml(html,route){
  assert.match(html,/<meta name="robots" content="noindex,nofollow"\s*\/?\s*>/);
@@ -19,7 +20,7 @@ export function publicSupportHtml(html,page,origin,email){
   assert.ok(html.includes(old));
   html=html.replace(old,'Send rights notices to <a href="mailto:'+email+'">'+email+'</a>. Include the affected URL, work, claimed rights, evidence and a return contact. Do not post private evidence publicly.');
  }
- if(page==='about')html=html.replace('Independent development preview of thirteen Pokémon reference and play tools. Creature Roll is an independent brand. No endorsement or production release is claimed.','Independent reference website with thirteen creature tools. No affiliation or endorsement is claimed.');
+ if(page==='about')html=html.replace('Independent development preview of thirteen Pokémon reference and play tools. '+siteBrand.name+' is an independent brand. No endorsement or production release is claimed.','Independent reference website with thirteen creature tools. No affiliation or endorsement is claimed.');
  if(page==='credits')html=html.replace(/<p>The existing hosted preview directly displays reference images[\s\S]*?<\/p>/,'').replace('independent preview','independent reference website').replace('The hosted preview defaults to picture clues from external references when real data is loaded; other builds use text clues unless suitable images are available.','Text clues are the default unless suitable site or local images are available.').replace('No official Pokémon artwork, silhouettes, cries, logos or Pokédex descriptions are bundled with the site.','No official Pokémon artwork, silhouettes, cries, logos or Pokédex descriptions are included.').replace('No official media pack is supplied or hosted by the preview.','No official media pack is supplied or hosted.').replace('Optional browser-local review uses','The versioned static catalog uses').replace('<h2>Pokémon GO data</h2>','<p><a href="/data/provenance.json">Versioned dataset provenance and SHA-256 checksums</a>. PokéAPI describes its source history, including Veekun and later community data, on its <a href="https://pokeapi.co/about">About page</a>. These notices identify sources; they do not grant third-party character or trademark rights.</p><h2>Pokémon GO data</h2>');
  if(page==='terms')html=html.replace('independent development preview','independent reference website').replace('Use of this preview','Use of this website').replace('The preview can change or be withdrawn. No commercial launch is represented.','The website can change or be withdrawn. This release runs no ads.');
  if(page==='privacy'){
@@ -35,7 +36,7 @@ export function publicSeoGraph(html,route){
  const canonical=new URL(route.canonical),home=canonical.origin+'/',script=/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i;
  const old=html.match(script);assert.ok(old,'WebApplication structured data missing');
  const app=JSON.parse(old[1]);assert.equal(app['@type'],'WebApplication');assert.ok(app.name&&app.description);
- const website={'@type':'WebSite','@id':home+'#website',url:home,name:'Creature Roll',inLanguage:'en'};
+ const website={'@type':'WebSite','@id':home+'#website',url:home,name:siteBrand.name,inLanguage:'en'};
  const application={...app,'@id':canonical.href+'#application',url:canonical.href};delete application['@context'];
  const page={'@type':'WebPage','@id':canonical.href+'#webpage',url:canonical.href,name:app.name,description:app.description,inLanguage:'en',isPartOf:{'@id':website['@id']},mainEntity:{'@id':application['@id']}};
  const graph=[website,page,application];
