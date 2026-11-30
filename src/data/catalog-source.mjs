@@ -1,3 +1,11 @@
+// Stable output order with bounded concurrency; stop scheduling after a failure.
+export async function mapBounded(items,limit,worker){
+ if(!Number.isInteger(limit)||limit<1)throw Error('Invalid concurrency limit');
+ const results=new Array(items.length);let cursor=0,failed=false;
+ async function run(){while(!failed&&cursor<items.length){const i=cursor++;try{results[i]=await worker(items[i]);}catch(e){failed=true;throw e;}}}
+ await Promise.all(Array.from({length:Math.min(limit,items.length)},run));
+ return results;
+}
 // Shared source normalization: runs only on an explicit load or the private CLI.
 export const pin='de6760be38b60a3024f1d9054330ff265f0dc619';
 const base='https://raw.githubusercontent.com/PokeAPI/pokeapi/'+pin+'/';
@@ -14,14 +22,11 @@ export function csv(text){
 export async function loadCatalog(onProgress=()=>{}){
 const tables={},manifest={};
 let completed=0;
-// Bounded concurrent batches; preserve source order in manifest and publish nothing until all files validate.
-for(let i=0;i<files.length;i+=4){
- const batch=files.slice(i,i+4);
- const downloaded=await Promise.all(batch.map(async file=>{
-  const url=base+'data/v2/csv/'+file+'.csv';const response=await fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));const entry={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);return {file,data,entry};
- }));
- for(const {file,data,entry} of downloaded){tables[file]=data;manifest[file]=entry;}
-}
+// A rolling four-worker queue avoids waiting for the slowest file in each batch.
+const downloaded=await mapBounded(files,4,async file=>{
+ const url=base+'data/v2/csv/'+file+'.csv';const response=await fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));const entry={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);return {file,data,entry};
+});
+for(const {file,data,entry} of downloaded){tables[file]=data;manifest[file]=entry;}
 const licenceResponse=await fetch(base+'LICENSE.md',{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(licenceResponse.ok);const license=await licenceResponse.text();assert.ok(license.includes('Pokémon character names are trademarks'));manifest.license={url:base+'LICENSE.md',sha256:await hash(new TextEncoder().encode(license))};
 onProgress(++completed,files.length+1);
 const byId=rows=>new Map(rows.map(r=>[Number(r.id),r]));
