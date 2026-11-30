@@ -1,0 +1,81 @@
+name: V73 one-time gated merge and live acceptance
+on:
+  push:
+    branches: [qa/v73-performance-final-r3]
+permissions:
+  contents: read
+concurrency:
+  group: v73-performance-final-r3
+  cancel-in-progress: false
+jobs:
+  gated-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_HEAD: f0b7f8b90bc8b077620bbe7516bb286bfd2f6310
+      EXPECTED_BASE: f830004ebc5eab59c6f19287e3c9eee590b45d79
+      EXPECTED_TREE: a50cd85f935de818fc46cae159cff05947c17f34
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Prepare isolated pinned browser runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright" node_modules
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Require exact PR head, main base and all applicable checks before merge
+        run: |
+          set -euo pipefail
+          mkdir -p qa-output
+          for i in $(seq 1 100); do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/79" > qa-output/v73-pr.json
+            gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_HEAD/check-runs?per_page=100" > qa-output/v73-checks.json
+            set +e
+            node scripts/qa-v73-release-gate.mjs
+            rc=$?
+            set -e
+            if [ "$rc" = 0 ]; then break; fi
+            if [ "$rc" != 75 ]; then exit "$rc"; fi
+            if [ "$i" = 100 ]; then exit 1; fi
+            sleep 15
+          done
+          merged=$(jq -r .merged qa-output/v73-pr.json)
+          if [ "$merged" != true ]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_BASE"
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/79/merge" -f sha="$EXPECTED_HEAD" -f merge_method=squash -f commit_title='V73: Final reliability and accessibility closeout (#79)' -f commit_message='Exact candidate passed all required CI and hosted preview checks.' > qa-output/v73-merge.json
+            jq -e '.merged == true' qa-output/v73-merge.json
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/79" > qa-output/v73-pr.json
+          merged_sha=$(jq -er 'select(.merged == true) | .merge_commit_sha' qa-output/v73-pr.json)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$merged_sha"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merged_sha" --jq .tree.sha)" = "$EXPECTED_TREE"
+          echo "EXPECTED_LIVE_SHA=$merged_sha" >> "$GITHUB_ENV"
+      - name: Verify actual Cloudflare deployment and exact source
+        run: |
+          GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+          node scripts/deployment-evidence.mjs verify https://pokemon-5nj.pages.dev "$EXPECTED_LIVE_SHA" --expect-index
+          EXPECTED_LIVE_SHA="$EXPECTED_LIVE_SHA" node tests/live-artwork.mjs
+          LIVE_ORIGIN=https://critterslate.com GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+          node scripts/deployment-evidence.mjs verify https://critterslate.com "$EXPECTED_LIVE_SHA" --expect-index
+          EXPECTED_LIVE_SHA="$EXPECTED_LIVE_SHA" node tests/live-main-domain.mjs
+      - name: Actual main-domain Lighthouse and cold/warm browser measurements
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-audit" --no-save --package-lock=false --no-audit --no-fund lighthouse@12.8.2
+          ATLAS_AUDIT_ROOT="$RUNNER_TEMP/atlas-audit" node tests/qa-v73-hosted-lab.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v73-final-acceptance
+          path: qa-output/
+          if-no-files-found: warn
