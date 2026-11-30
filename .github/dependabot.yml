@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: cron
+      cronjob: "43 9 1,15 * *"
+      timezone: "Asia/Taipei"
+    open-pull-requests-limit: 3
+    groups:
+      compatible-npm:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: cron
+      cronjob: "53 9 1,15 * *"
+      timezone: "Asia/Taipei"
+    open-pull-requests-limit: 2

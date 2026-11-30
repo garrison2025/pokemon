@@ -1,13 +1,14 @@
 // Read-only production acceptance; usable against the isolated candidate in CI.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {readPublicReleaseCheck} from './public-release-check.mjs';
 import {staticSponsorConfig,sponsorHtml} from './static-sponsorship.mjs';
 import {adsenseVerificationConfig} from './adsense-verification.mjs';
 
 export async function verifyPublic({origin,decision,expectedCommit,adsense=null,sponsor=null}){
+ const coverage=JSON.parse(await readFile(new URL('../src/data/maintenance-coverage.json',import.meta.url),'utf8'));
  assert.equal(decision.ready,true);
  assert.match(expectedCommit,/^[a-f0-9]{40}$/i);
  const base=new URL(origin);
@@ -18,7 +19,7 @@ export async function verifyPublic({origin,decision,expectedCommit,adsense=null,
  const check=async(path,validate)=>{try{const r=await get(path);await validate(r);rows.push({path,status:r.status,pass:true});}catch(e){rows.push({path,pass:false,error:String(e.message||e)});}};
  const ok=r=>assert.equal(r.status,200);
  await check('/build-info.json',async r=>{ok(r);info=await r.json();assert.equal(info.commit,expectedCommit.toLowerCase());assert.equal(info.profile,'public');assert.equal(info.origin,decision.origin);assert.equal(info.routeCount,13);assert.equal(info.ads,!!sponsor);if(sponsor){assert.equal(info.adMode,'static-sponsor');assert.deepEqual(info.adRoutes,sponsor.routes);}assert.equal(info.indexing,decision.plan.indexable.length>0);});
- await check('/data/provenance.json',async r=>{ok(r);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.doesNotMatch(r.headers.get('cache-control')||'',/immutable/i);provenance=await r.json();assert.equal(provenance.pin,'de6760be38b60a3024f1d9054330ff265f0dc619');assert.equal(provenance.catalog.records,1351);assert.equal(provenance.evolution.rules,702);assert.equal(provenance.catalog.quality.abilities.missing,9);assert.equal(provenance.catalog.quality.abilities.defaultSpeciesMissing,0);});
+ await check('/data/provenance.json',async r=>{ok(r);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.doesNotMatch(r.headers.get('cache-control')||'',/immutable/i);provenance=await r.json();assert.equal(provenance.pin,'de6760be38b60a3024f1d9054330ff265f0dc619');assert.equal(provenance.catalog.records,1351);assert.equal(provenance.evolution.rules,702);assert.equal(provenance.catalog.quality.abilities.missing,coverage.missingAbilityIds.length);assert.deepEqual(provenance.catalog.quality.abilities.missingIds,coverage.missingAbilityIds);assert.equal(provenance.catalog.quality.abilities.defaultSpeciesMissing,0);});
  for(const [kind,field] of [['catalog','catalogSha256'],['evolution','evolutionSha256'],['egg-moves','eggMoveSha256']]){
   const item=provenance?.[kind==='egg-moves'?'eggMoves':kind];
   if(!item||!new RegExp('^/data/pokemon-'+kind+'-v[12]-de6760be38b6-[a-f0-9]{64}\\.json$').test(item.url)){rows.push({path:kind,pass:false,error:'Invalid or absent versioned dataset path'});continue;}

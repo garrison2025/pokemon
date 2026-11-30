@@ -6,6 +6,10 @@ on:
       - '.github/workflows/maintenance.yml'
       - 'scripts/semimonthly-maintenance.mjs'
       - 'tests/maintenance-policy.test.ts'
+      - 'scripts/maintenance-coverage.mjs'
+      - 'src/data/maintenance-coverage.json'
+      - 'tests/maintenance-coverage.test.ts'
+      - 'scripts/maintenance-alert.sh'
   schedule:
     - cron: '23 1 1,15 * *'
   workflow_dispatch:
@@ -39,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MAINTENANCE_LIVE_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          node --experimental-strip-types --test tests/maintenance-policy.test.ts
+          node --experimental-strip-types --test tests/maintenance-policy.test.ts tests/maintenance-coverage.test.ts
           node scripts/semimonthly-maintenance.mjs scan
           git diff --exit-code
       - uses: actions/upload-artifact@v4
@@ -165,17 +169,37 @@ jobs:
           if-no-files-found: warn
   alert:
     needs: [inspect, validate, promote]
-    if: always() && github.event_name != 'pull_request' && (needs.inspect.result == 'failure' || needs.validate.result == 'failure' || needs.promote.result == 'failure')
+    if: always() && github.event_name != 'pull_request' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-24.04
     permissions:
+      contents: read
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Record actionable failure without exposing credentials
         run: |
-          title='[Maintenance] Semi-monthly review required'
-          body="Automatic maintenance did not complete safely. Review https://github.com/$REPO/actions/runs/$GITHUB_RUN_ID and its artifacts. No untested candidate may be promoted; if deployment failed, inspect rollback status."
-          existing=$(gh issue list --repo "$REPO" --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "[Maintenance] Semi-monthly review required") | .number' | head -n1)
-          if [ -n "$existing" ]; then gh issue comment "$existing" --repo "$REPO" --body "$body"; else gh issue create --repo "$REPO" --title "$title" --body "$body"; fi
+          bash scripts/maintenance-alert.sh fail
+
+
+  recover-alert:
+    needs: [inspect, validate, promote]
+    if: always() && github.event_name != 'pull_request' && (github.event_name == 'schedule' || inputs.apply) && needs.inspect.result == 'success' && ((needs.inspect.outputs.candidate == '' && needs.validate.result == 'skipped' && needs.promote.result == 'skipped') || (needs.validate.result == 'success' && needs.promote.result == 'success'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Close exact outstanding maintenance incident after verified recovery
+        run: |
+          bash scripts/maintenance-alert.sh recover

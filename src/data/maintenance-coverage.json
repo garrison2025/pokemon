@@ -1,0 +1,43 @@
+{
+  "records": 1351,
+  "defaultSpecies": 1025,
+  "alternateVarieties": 326,
+  "evolutionRules": 702,
+  "normalMissing": [
+    10264,
+    10266,
+    10268,
+    10270
+  ],
+  "shinyMissing": [
+    10158,
+    10159,
+    10264,
+    10266,
+    10268,
+    10270,
+    10277,
+    10309,
+    10318,
+    10322,
+    10323
+  ],
+  "missingAbilityIds": [
+    10301,
+    10311,
+    10312,
+    10317,
+    10318,
+    10319,
+    10322,
+    10323,
+    10324
+  ],
+  "csvRows": {
+    "pokemon_dex_numbers": 8010,
+    "pokedexes": 35,
+    "pokedex_version_groups": 45,
+    "version_groups": 32,
+    "pokemon_stats_past": 235
+  }
+}
