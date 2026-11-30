@@ -1,4 +1,4 @@
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog} from '../data/catalog';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
@@ -52,14 +52,14 @@ async function activateCatalog(automatic=false){
   if(staticPath){text=await downloadStaticCatalog(staticPath);}
   else{const {loadCatalog}=await import('../data/catalog-source.mjs');const snapshot=await loadCatalog((n,total)=>msg('Downloaded '+n+' of '+total+' source files…'));if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');text=JSON.stringify(snapshot);}
   if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
-  localStorage.setItem(activeCatalogStorage(),text);
-  localStorage.removeItem('atlas:demo-choice');
-  msg('Game data ready. Reloading…');location.reload();
+  const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
+  catalogRemove('atlas:demo-choice');
+  msg(storage==='sessionStorage'?'Game data ready for this tab only. Reloading…':'Game data ready. Reloading…');location.reload();
  }catch(e){msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Retry or choose demo.');}
  finally{loadingCatalog=false;load.disabled=false;}
 }
 load?.addEventListener('click',()=>void activateCatalog());
-clear?.addEventListener('click',()=>{try{localStorage.removeItem(activeCatalogStorage());if(!staticPath)localStorage.removeItem(browserCatalogStorage);localStorage.setItem('atlas:demo-choice','true');location.reload();}catch{msg('Could not clear the catalog. Use your browser site data settings.');}});
+clear?.addEventListener('click',()=>{catalogRemove(activeCatalogStorage());if(!staticPath)catalogRemove(browserCatalogStorage);chooseDemo();location.reload();});
 if(autoStatic){
  form?.addEventListener('submit',e=>{if(loadingCatalog&&!demoChosen()){e.preventDefault();e.stopImmediatePropagation();msg('Real game data is loading. Please choose demo or retry if loading fails.');}},true);
  void activateCatalog(true);

@@ -30,3 +30,24 @@ export function teamCoverage(team:string[][],rule:RuleSet){
  team.forEach(t=>typeFactor(available[0],t,rule));
  return available.map(attack=>{const factors=team.map(d=>typeFactor(attack,d,rule));const best=Math.max(...team.flat().map(a=>typeFactor(a,[attack],rule)));return {type:attack,weak:factors.filter(x=>x>1).length,resist:factors.filter(x=>x>0&&x<1).length,immune:factors.filter(x=>x===0).length,neutral:factors.filter(x=>x===1).length,best};});
 }
+
+export const specialMoves=['Freeze-Dry','Flying Press','Thousand Arrows'] as const;
+export const offensiveAbilities=['None','Scrappy','Tinted Lens'] as const;
+export type OffensiveAbility=typeof offensiveAbilities[number];
+// Modern turn-based type scenarios, not a legal moveset or damage simulator.
+export function offenseFactor(move:string,defenders:string[],rule:RuleSet,ability:OffensiveAbility='None'){
+ const special=specialMoves.includes(move as typeof specialMoves[number]);
+ if((special||ability!=='None')&&rule!=='Gen IX')throw Error('Special move and ability scenarios require modern type rules.');
+ if(!offensiveAbilities.includes(ability))throw Error('Unknown offensive ability.');
+ typeFactor(allowedTypes(rule)[0],defenders,rule);
+ if(move==='Thousand Arrows'&&defenders.includes('Flying'))return 1;
+ const primary=move==='Freeze-Dry'?'Ice':move==='Flying Press'?'Fighting':move==='Thousand Arrows'?'Ground':move;
+ let result=defenders.reduce((m,d)=>{let factor=typeFactor(primary,[d],rule);if(move==='Freeze-Dry'&&d==='Water')factor=2;if(ability==='Scrappy'&&d==='Ghost'&&['Normal','Fighting'].includes(primary))factor=1;if(move==='Flying Press')factor*=typeFactor('Flying',[d],rule);return m*factor;},1);
+ if(ability==='Tinted Lens'&&result>0&&result<1)result*=2;
+ return result;
+}
+export function offenseCoverage(attacks:string[],rule:RuleSet,ability:OffensiveAbility='None'){
+ if(!attacks.length||attacks.length>4||new Set(attacks).size!==attacks.length)throw Error('Choose 1–4 distinct attacks.');
+ const available=allowedTypes(rule),targets=available.flatMap((a,i)=>[[a],...available.slice(i+1).map(b=>[a,b])]);
+ return targets.map(target=>{const factors=attacks.map(a=>offenseFactor(a,target,rule,ability));return {target:target.join(' / '),factors,best:Math.max(...factors)};});
+}

@@ -21,7 +21,7 @@ export async function serveStaticReview(port=0,directory='.private-static-review
   let file=resolve(root,'.'+p);if(file!==root&&!file.startsWith(root+'/'))throw Error('Invalid path');
   if(p.endsWith('/'))file=join(file,'index.html');
   const body=await readFile(file);
-  res.writeHead(200,{...headers,...(p.startsWith('/data/pokemon-')?dataHeaders:p==='/data/provenance.json'?provenanceHeaders:p.startsWith('/media/')?mediaHeaders:p.startsWith('/data/media-index-')?mediaIndexHeaders:{}),'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':/^(?:\/data\/pokemon-(catalog|evolution|egg-moves)-|\/data\/media-index-|\/media\/)/.test(p)?'public, max-age=31536000, immutable':'no-store','Content-Length':body.length});
+  res.writeHead(200,{...headers,...(p.startsWith('/data/pokemon-')?dataHeaders:p==='/data/provenance.json'?provenanceHeaders:p.startsWith('/media/')?mediaHeaders:p.startsWith('/data/media-index-')?mediaIndexHeaders:{}),'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':/^(?:\/data\/pokemon-(catalog|evolution|egg-moves|learnset)-|\/data\/media-index-|\/media\/)/.test(p)?'public, max-age=31536000, immutable':'no-store','Content-Length':body.length});
   res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(404,headers);res.end('Not found');}});
  await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',ok);});

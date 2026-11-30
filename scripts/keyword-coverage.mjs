@@ -3,6 +3,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 const ledger=JSON.parse(await readFile('docs/keyword-ledger-v15.json','utf8'));
+const original=JSON.parse(await readFile('docs/keyword-source-metrics-v50.json','utf8'));
+assert.equal(original.rows.length,264);assert.deepEqual(original.rows.map(r=>[r.index,r.keyword,r.id,r.url,r.sourceDecision]),ledger.rows.map(r=>[r.index,r.keyword,r.id,r.url,r.sourceDecision]));assert.equal(original.rows.reduce((n,r)=>n+r.usMonthlySearchVolume,0),519200);
 assert.equal(ledger.rows.length,264);
 assert.equal(new Set(ledger.rows.map(r=>r.keyword.trim().toLowerCase())).size,264);
 const evidence={
@@ -10,15 +12,15 @@ const evidence={
  G02:{anchors:['id="rankMode"','id="top"'],feature:'Personal shortlist and pairwise rank, bounded quick preference test, independent manual generation/type favorites grid, ties, per-type summary and CSV; not a personality quiz.'},
  G03:{anchors:['id="theme"','id="min"','id="max"','id="nicknameType"'],feature:'Original theme/type-inspired nickname ideas and local favorites; not a species or character creator.'},
  G04:{anchors:['id="wheelSource"','id="mode"','id="pool"'],feature:'Custom/catalog species wheel, remove/undo and an original six-stage adventure with recruit/explore/rest; not a clone.'},
- G05:{anchors:['id="difficulty"','id="mode"'],feature:'Text clue quiz; no silhouette, character image or audio identification.'},
- G06:{anchors:['id="rules"','id="view"','id="team"'],feature:'Type factors, historical charts and type-only team coverage; not full damage/moveset simulation.'},
+ G05:{anchors:['id="difficulty"','id="mode"'],feature:'Text clue quiz; optional locally provided/reviewed picture, silhouette and sound modes only when matching media exist. No default official assets.'},
+ G06:{anchors:['id="rules"','id="view"','id="team"'],feature:'Type factors, historical charts, modern special attack and ability scenarios, single/dual-type offensive coverage and type-only team coverage; not full damage/moveset simulation.'},
  G07:{anchors:['id="typeMode"','id="pool"','id="count"'],feature:'One or two distinct random types, or an animated one-type spinner.'},
  G08:{anchors:['id="breed-iv-game"','id="historical-breed-form"','id="nature-rule-form"','id="breedingGen"'],feature:'Breeding compatibility, offspring and historic IV, nature, shiny, Hidden Ability and hatch references; not complete game-specific roster/guide.'},
  G09:{anchors:['id="search"','id="up"','id="down"'],feature:'All 25 natures with boosted/reduced stat filters.'},
  G10:{anchors:['id="ivRule"','id="ivEVMode"','id="observations"','id="six-iv-form"'],feature:'Main-series IV inversion, fixed/separate EV observations and six-stat joint nature/EV/characteristic constraints; not a GO IV appraisal.'},
- G11:{anchors:['id="creatures"','id="tool-form"'],feature:'Compare two to six species/varieties using base stats and type factors; not battle prediction.'},
+ G11:{anchors:['id="creatures"','id="tool-form"'],feature:'Compare two to six species/varieties using base stats, type factors, exact-form versioned learnsets and egg moves; not battle prediction.'},
  G12:{anchors:['id="tool-form"','id="current"'],feature:'GO evolution CP range and combination median from opt-in community source or manual stats; freshness and availability limitations.'},
- G13:{anchors:['id="mode"','id="tool-form"'],feature:'Daily UTC text-clue challenge and practice; not letter-grid Wordle.'}
+ G13:{anchors:['id="mode"','id="tool-form"'],feature:'Daily UTC text-clue challenge and continuous unlimited practice; not letter-grid Wordle.'}
 };
 const paths=new Map();
 for(const row of ledger.rows){assert.ok(evidence[row.id],'Unknown tool ID');assert.ok(!paths.has(row.id)||paths.get(row.id)===row.url,'Inconsistent route');paths.set(row.id,row.url);}
@@ -41,7 +43,7 @@ function scope(row){
  if(row.id==='G04'&&k==='pokewheel')return ['partial-intent','Potential navigational/brand intent; do not imply affiliation.'];
  return ['candidate-feature-fit','Feature scope fits the mapped task; publication rights and search intent still require review.'];
 }
-const rows=ledger.rows.map(row=>{const [status,limitation]=scope(row);return {...row,featureScope:status,featureEvidence:evidence[row.id].feature,limitation,liveUSRankVerified:false,indexingApproved:false};});
+const rows=ledger.rows.map(row=>{const [status,limitation]=scope(row);return {...row,sourceMetrics:original.rows[row.index],featureScope:status,featureEvidence:evidence[row.id].feature,limitation,liveUSRankVerified:false,indexingApproved:false};});
 const counts=rows.reduce((m,row)=>(m[row.featureScope]=(m[row.featureScope]??0)+1,m),{});
 await mkdir('qa-output',{recursive:true});
 await writeFile('qa-output/keyword-coverage.json',JSON.stringify({total:rows.length,counts,sourceDecisionCounts:ledger.counts,note:'Static implementation scope + built markup anchors only; no automated semantic equivalence, US SERP/rank or commercial rights certification.',rows},null,2)+'\n');

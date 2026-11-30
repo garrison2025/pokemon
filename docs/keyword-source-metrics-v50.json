@@ -1,0 +1,7054 @@
+{
+  "schema": 1,
+  "source": "Pokemon 完整建站方案 V2.0 附录 A; source metrics dated 2026-11-29 where updated; not a fresh SERP measurement",
+  "sourceKeywordOrderFNV32": 3504007415,
+  "sourcePackedFNV32": 2674178254,
+  "keywordCount": 264,
+  "competitorRankingUrlEvidence": "Original individual ranking URLs and full 1200-row export are not present in the supplied Markdown appendix. No URLs reconstructed.",
+  "rows": [
+    {
+      "index": 0,
+      "keyword": "random pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 27100,
+      "kd": 27,
+      "cpcUSD": 2.5,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 7187
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 3859
+        },
+        "poketools.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 596
+        }
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 1,
+      "keyword": "random pokemon maker",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 14800,
+      "kd": 25,
+      "cpcUSD": 2.48,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 518
+        },
+        "randompokemonpicker.com": {
+          "position": 26,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 295
+        },
+        "poketools.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 40
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 10
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 2,
+      "keyword": "pokemon random pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 12100,
+      "kd": 12,
+      "cpcUSD": 2.48,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 3071
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1655
+        },
+        "poketools.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 423
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 3,
+      "keyword": "random pokemon picker",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 8100,
+      "kd": 18,
+      "cpcUSD": 2.5,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 2059
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1152
+        },
+        "poketools.com": {
+          "position": 11,
+          "serpFeatures": [],
+          "estimatedTraffic": 40
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 4,
+      "keyword": "random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 5400,
+      "kd": 26,
+      "cpcUSD": 2.54,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1385
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览",
+            "图片包"
+          ],
+          "estimatedTraffic": 796
+        },
+        "poketools.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 102
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 5
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 5,
+      "keyword": "random pokemon gen",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 4400,
+      "kd": 18,
+      "cpcUSD": 2.48,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1123
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 598
+        },
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 193
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 7
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 6,
+      "keyword": "pokemon random",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 21,
+      "cpcUSD": 1.32,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 922
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览",
+            "图片包"
+          ],
+          "estimatedTraffic": 530
+        },
+        "poketools.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 86
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 8
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 7,
+      "keyword": "generate a random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 17,
+      "cpcUSD": 2.5,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 62
+        },
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [
+            "图片包"
+          ],
+          "estimatedTraffic": 112
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 8,
+      "keyword": "random generator pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 27,
+      "cpcUSD": 2.5,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 62
+        },
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览",
+            "图片包"
+          ],
+          "estimatedTraffic": 51
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 9,
+      "keyword": "pokemon picker",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 2400,
+      "kd": 19,
+      "cpcUSD": 1.91,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 280
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 30
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 10,
+      "keyword": "pokemon random generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 2400,
+      "kd": 14,
+      "cpcUSD": 2.48,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 48
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 11,
+      "keyword": "give me a random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 720,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 178
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "图片包"
+          ],
+          "estimatedTraffic": 53
+        },
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 25
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 18
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 12,
+      "keyword": "pokemon team picker",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 720,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 15
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 188
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 13,
+      "keyword": "random pokemon team generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 590,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 112
+        },
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 38
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 32
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 14,
+      "keyword": "generate random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 480,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 124
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        },
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 39
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 24
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 15,
+      "keyword": "random pokémon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 480,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 124
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        },
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 39
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 25
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 16,
+      "keyword": "pokemon team randomizer",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 320,
+      "kd": 4,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 81
+        },
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 30
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 17,
+      "keyword": "random starter pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 320,
+      "kd": 7,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 80
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 31
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 18,
+      "keyword": "pokemon generator random",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 260,
+      "kd": 12,
+      "cpcUSD": 2.5,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 49
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 30
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 54
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 19,
+      "keyword": "pokemon generator team",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 260,
+      "kd": 9,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 34
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 55
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 20,
+      "keyword": "pokemon random team builder",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 260,
+      "kd": 3,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 66
+        },
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 16
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 34
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 21,
+      "keyword": "pokemon team randomiser",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 260,
+      "kd": 6,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 5
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 141
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 22,
+      "keyword": "random pokemon team builder",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 260,
+      "kd": 6,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 66
+        },
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 36
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 23,
+      "keyword": "pick a random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 210,
+      "kd": 15,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 42
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 24,
+      "keyword": "pokemon random starter generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 210,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 4
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 152
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 25,
+      "keyword": "pokemon starter randomizer",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 210,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 40
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 26,
+      "keyword": "starter pokemon randomizer",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 210,
+      "kd": 4,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 92
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 27,
+      "keyword": "name a random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 170,
+      "kd": 12,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 5
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 143
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 28,
+      "keyword": "pokemon random team generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 170,
+      "kd": 0,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 42
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 49
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 29,
+      "keyword": "pokemon randomizer generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 140,
+      "kd": 17,
+      "cpcUSD": 2.5,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 36
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 57
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 30,
+      "keyword": "random pokemon starter generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 140,
+      "kd": 2,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 86
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 31,
+      "keyword": "random legendary pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 110,
+      "kd": 0,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 132
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 32,
+      "keyword": "random pokemon selector",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 110,
+      "kd": 11,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 66
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 33,
+      "keyword": "random shiny pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 110,
+      "kd": 5,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 121
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 34,
+      "keyword": "random pokemon generator shiny",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 90,
+      "kd": 8,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 5
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 151
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 35,
+      "keyword": "random pokemon starter",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 90,
+      "kd": 9,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 5
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 142
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 36,
+      "keyword": "random pokémon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 90,
+      "kd": 12,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 22
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 75
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 37,
+      "keyword": "pokemon legendary generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 70,
+      "kd": 2,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 4
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 166
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 38,
+      "keyword": "random gen 1 pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 70,
+      "kd": 6,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 93
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 39,
+      "keyword": "random pokemon team",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 70,
+      "kd": 8,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 230
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 40,
+      "keyword": "tell me a random pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 70,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 95
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 41,
+      "keyword": "pick a random pokémon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 13
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 100
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 42,
+      "keyword": "pokemon random picker",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 12
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 104
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 43,
+      "keyword": "pokemon randomizer team",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": 9,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 12
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 106
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 44,
+      "keyword": "pokemon starter generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": 2,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 6
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 138
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 45,
+      "keyword": "random team generator pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": 7,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 225
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 46,
+      "keyword": "starter pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 4
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 164
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 47,
+      "keyword": "pokemon randomizer",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 12100,
+      "kd": 31,
+      "cpcUSD": 1.32,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 3000
+        },
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 800
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 3
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 48,
+      "keyword": "pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 9900,
+      "kd": 44,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 314
+        },
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [
+            "AI 概览",
+            "图片包"
+          ],
+          "estimatedTraffic": 483
+        },
+        "poketools.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 89
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 17
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 49,
+      "keyword": "pokemon pokemon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 4400,
+      "kd": 40,
+      "cpcUSD": 1.71,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1123
+        },
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 378
+        },
+        "poketools.com": {
+          "position": 12,
+          "serpFeatures": [],
+          "estimatedTraffic": 30
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 6
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 50,
+      "keyword": "generator pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 54,
+      "cpcUSD": 1.71,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 939
+        },
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 295
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 9
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 51,
+      "keyword": "randomizer pokemon",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 1900,
+      "kd": 34,
+      "cpcUSD": 2.2,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 471
+        },
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 45
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 11
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 52,
+      "keyword": "pokemon randomiser",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 720,
+      "kd": 39,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 178
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 19
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 53,
+      "keyword": "pokémon generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 590,
+      "kd": 31,
+      "cpcUSD": 1.68,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 152
+        },
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        },
+        "poketools.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 21
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 54,
+      "keyword": "pokémon randomizer",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 90,
+      "kd": 37,
+      "cpcUSD": 1.32,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 22
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 71
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 55,
+      "keyword": "random pokémon team generator",
+      "id": "G01",
+      "url": "/",
+      "usMonthlySearchVolume": 50,
+      "kd": null,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 13
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 108
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 56,
+      "keyword": "favorite pokemon picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 18100,
+      "kd": 26,
+      "cpcUSD": 1.53,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 796
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 57,
+      "keyword": "ultimate favorite pokemon picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 15,
+      "cpcUSD": 1.43,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 8
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 58,
+      "keyword": "pokemon favorite picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 2400,
+      "kd": 15,
+      "cpcUSD": 1.13,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 196
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "11-29 Keyword Overview/关键词建议（已核实字段）",
+        "domain": null,
+        "line": null
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 59,
+      "keyword": "favorite pokemon of each type",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 12,
+          "serpFeatures": [],
+          "estimatedTraffic": 8
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 283
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 60,
+      "keyword": "pokemon favourite picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 19,
+      "cpcUSD": 1.53,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 28
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 153
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 61,
+      "keyword": "favorite pokemon chart",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 25,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 22
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 136
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 62,
+      "keyword": "favourite pokemon chooser",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 19,
+      "cpcUSD": 1.32,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 65
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 55
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 63,
+      "keyword": "favourite pokemon picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 18,
+      "cpcUSD": 1.53,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 65
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 54
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 64,
+      "keyword": "pokemon ranker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 27,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 44
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 84
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 65,
+      "keyword": "fav pokemon picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 720,
+      "kd": 19,
+      "cpcUSD": 1.32,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 46
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 79
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 66,
+      "keyword": "fav pokemon of each type",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 590,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 12
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 217
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 67,
+      "keyword": "pokemon favorites",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 480,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 258
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 68,
+      "keyword": "pick your favorite pokemon",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 390,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 13
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 202
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 69,
+      "keyword": "pokemon sorter",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 390,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 111
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 70,
+      "keyword": "choose your favorite pokemon",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 320,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 231
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 71,
+      "keyword": "favorite pokemon test",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 320,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 149
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 72,
+      "keyword": "favourite pokemon test",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 320,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 224
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 73,
+      "keyword": "what is my favorite pokemon",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 260,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 292
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 74,
+      "keyword": "fav pokemon quiz",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 210,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 298
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 75,
+      "keyword": "my fav pokemon",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 210,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 299
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 76,
+      "keyword": "my favorite pokemon picker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 210,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 174
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 77,
+      "keyword": "find your favourite pokemon",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 170,
+      "kd": 28,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 221
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 78,
+      "keyword": "favorite pokemon ranker",
+      "id": "G02",
+      "url": "/favorite-pokemon-picker/",
+      "usMonthlySearchVolume": 140,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 255
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 79,
+      "keyword": "pokemon name generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 396
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 85
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 80,
+      "keyword": "pokemon name gen",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 42
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 88
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 81,
+      "keyword": "pokemon nicknames",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 7,
+      "cpcUSD": 1.21,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 322
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 23
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 82,
+      "keyword": "pokemon nickname",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 21,
+      "cpcUSD": 1.21,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 248
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 26
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 83,
+      "keyword": "pokemon nickname generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 880,
+      "kd": 15,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 227
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 29
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 84,
+      "keyword": "nickname pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 119
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 36
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 85,
+      "keyword": "nicknames for pokemon generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 390,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 96
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 44
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 86,
+      "keyword": "cool names pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 320,
+      "kd": 15,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 150
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 87,
+      "keyword": "nickname for pokemon go game",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 260,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 16
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 179
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 88,
+      "keyword": "nickname generator pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 260,
+      "kd": 7,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 64
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 58
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 89,
+      "keyword": "pokemon generator name",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 260,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 64
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 118
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 90,
+      "keyword": "name generator for pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 210,
+      "kd": 5,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 0
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 288
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 91,
+      "keyword": "nice pokemon names",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 210,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 246
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 92,
+      "keyword": "pokemon name ideas",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 210,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 73
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 93,
+      "keyword": "pokemon nickname ideas",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 210,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 70
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 94,
+      "keyword": "pokemon nicknames generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 210,
+      "kd": 14,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 71
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 95,
+      "keyword": "random pokemon name generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 210,
+      "kd": 6,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 70
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 96,
+      "keyword": "best pokemon nicknames",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 170,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 230
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 97,
+      "keyword": "pokemon cool nicknames",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 170,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 234
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 98,
+      "keyword": "pokemon good nicknames",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 170,
+      "kd": 11,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 218
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 99,
+      "keyword": "pokemon nicknames ideas",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 170,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 42
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 86
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 100,
+      "keyword": "good pokemon nicknames",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 140,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 236
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 101,
+      "keyword": "name generator pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 140,
+      "kd": 3,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 14,
+          "serpFeatures": [],
+          "estimatedTraffic": 0
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 34
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 254
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 102,
+      "keyword": "pokemon random name generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 140,
+      "kd": 8,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 190
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 103,
+      "keyword": "pokemon name randomizer",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 110,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 27
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 65
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 104,
+      "keyword": "pokemon nickname randomizer",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 110,
+      "kd": 0,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 7,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 3
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 188
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 105,
+      "keyword": "pokémon name generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 110,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 189
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 106,
+      "keyword": "names for pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 90,
+      "kd": 28,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 294
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 107,
+      "keyword": "pokémon names generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 90,
+      "kd": 8,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 22
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 196
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 108,
+      "keyword": "pokémon nicknames generator",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 90,
+      "kd": 11,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 22
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 138
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 109,
+      "keyword": "random name generator for pokemon",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 90,
+      "kd": 0,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 11,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 213
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 110,
+      "keyword": "pokémon nicknames",
+      "id": "G03",
+      "url": "/pokemon-name-generator/",
+      "usMonthlySearchVolume": 70,
+      "kd": null,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 264
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 111,
+      "keyword": "pokemon roulette",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 6600,
+      "kd": 40,
+      "cpcUSD": 13.78,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 46
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1720
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词／观察（KD超限或缺失）／高KD，不作低难度承诺",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 47
+      },
+      "sourceDecision": "条件观察（冒险模式）"
+    },
+    {
+      "index": 112,
+      "keyword": "poke roulette",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 25,
+      "cpcUSD": 13.78,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 719
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 11
+      },
+      "sourceDecision": "条件观察（冒险模式）"
+    },
+    {
+      "index": 113,
+      "keyword": "pokemon wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 104
+        },
+        "randompokemonpicker.com": {
+          "position": 12,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 28
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 114,
+      "keyword": "pokemon spin the wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 480,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        },
+        "randompokemonpicker.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 99
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 115,
+      "keyword": "pokemon wheel game",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 480,
+      "kd": 20,
+      "cpcUSD": 1.76,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 62
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 116,
+      "keyword": "pokemon wheel spin",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 480,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 127
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 117,
+      "keyword": "poke wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 390,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 58
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 117
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 118,
+      "keyword": "pokemon spin wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 260,
+      "kd": 9,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 64
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 60
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 119,
+      "keyword": "pokemon spinning wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 210,
+      "kd": 23,
+      "cpcUSD": 1.38,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 18
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 91
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 120,
+      "keyword": "pokemon spin",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 170,
+      "kd": 23,
+      "cpcUSD": 1.14,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 5
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 146
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 121,
+      "keyword": "every pokemon wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 140,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 113
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 122,
+      "keyword": "random pokémon generator wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 140,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 34
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 53
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 123,
+      "keyword": "pokemon wheel of names",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 90,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 112
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 124,
+      "keyword": "pokemon wheels",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 90,
+      "kd": 11,
+      "cpcUSD": 2.58,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 193
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 125,
+      "keyword": "pokemon random wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 70,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 5
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 149
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 126,
+      "keyword": "pokemon spinner game",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 70,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 184
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 127,
+      "keyword": "pokémon spin the wheel gen 1",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 50,
+      "kd": 1,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 3
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 177
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 128,
+      "keyword": "pokewheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 40,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 194
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 129,
+      "keyword": "pokemon wheel spinner",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 590,
+      "kd": 35,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 48
+        },
+        "randompokemonpicker.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 12
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 44
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 130,
+      "keyword": "spin the wheel pokemon",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 480,
+      "kd": 38,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 81
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 131,
+      "keyword": "pokemon spinner wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 260,
+      "kd": 32,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 83
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 132,
+      "keyword": "pokeroulette",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 260,
+      "kd": null,
+      "cpcUSD": 12.19,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 17,
+          "serpFeatures": [],
+          "estimatedTraffic": 0
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 240
+      },
+      "sourceDecision": "条件观察（冒险模式）"
+    },
+    {
+      "index": 133,
+      "keyword": "random pokemon generator wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 260,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 64
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 41
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 35
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 134,
+      "keyword": "random pokemon wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 260,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 64
+        },
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 16
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 37
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 135,
+      "keyword": "wheel of pokemon",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 210,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 43
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 136,
+      "keyword": "wheel with every pokemon",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 170,
+      "kd": 37,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 109
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 137,
+      "keyword": "pokémon roulette",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 140,
+      "kd": null,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 3
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 176
+      },
+      "sourceDecision": "条件观察（冒险模式）"
+    },
+    {
+      "index": 138,
+      "keyword": "pokémon wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 140,
+      "kd": 34,
+      "cpcUSD": 2.26,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 6
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 135
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 139,
+      "keyword": "wheel of every pokemon",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 110,
+      "kd": 33,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 116
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 140,
+      "keyword": "pokemonroulette",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 90,
+      "kd": 47,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 202
+      },
+      "sourceDecision": "条件观察（冒险模式）"
+    },
+    {
+      "index": 141,
+      "keyword": "pokémon spinner wheel",
+      "id": "G04",
+      "url": "/pokemon-wheel/",
+      "usMonthlySearchVolume": 40,
+      "kd": 32,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 1
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 219
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 142,
+      "keyword": "who's pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 14800,
+      "kd": 28,
+      "cpcUSD": 1.57,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 518
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 15
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 143,
+      "keyword": "pokemon who's that",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 70
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 97
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 144,
+      "keyword": "name that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 24
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 128
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 145,
+      "keyword": "pokemon whos that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 25,
+      "cpcUSD": 2,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 132
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 33
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 146,
+      "keyword": "pokemon outline",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 880,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 16
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 181
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 147,
+      "keyword": "pokemon quiz whos that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 880,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 30
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 116
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 148,
+      "keyword": "who that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 720,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 146
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 149,
+      "keyword": "who's this pokemon quiz",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 720,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 95
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 45
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 150,
+      "keyword": "pokemon silhouettes",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 390,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 107
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 151,
+      "keyword": "who is that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 390,
+      "kd": 19,
+      "cpcUSD": 2,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 106
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 152,
+      "keyword": "guess that pokemon game",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 320,
+      "kd": 15,
+      "cpcUSD": 0.83,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 42
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 87
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 153,
+      "keyword": "whos that pokemon game",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 320,
+      "kd": 12,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 42
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 89
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 154,
+      "keyword": "guess that pokemon quiz",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 260,
+      "kd": 14,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 225
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 155,
+      "keyword": "pokemon silhouette quiz",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 260,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 64
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 59
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 156,
+      "keyword": "who's that pokemon game",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 260,
+      "kd": 27,
+      "cpcUSD": 2,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 249
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 157,
+      "keyword": "pokemon name that pokemon game",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 210,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 13
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 206
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 158,
+      "keyword": "whats that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 210,
+      "kd": 27,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 122
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 159,
+      "keyword": "who's that pokemon generator",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 210,
+      "kd": 14,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 52
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 72
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 160,
+      "keyword": "silhouette pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 140,
+      "kd": 25,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 165
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 161,
+      "keyword": "pokemon shadow quiz",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 110,
+      "kd": 12,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 268
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 162,
+      "keyword": "what's that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 110,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 290
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 163,
+      "keyword": "pokemon silhouette generator",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 70,
+      "kd": 9,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 23,
+          "serpFeatures": [],
+          "estimatedTraffic": 0
+        },
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 258
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 164,
+      "keyword": "who's that pokemon silhouette",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 70,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 269
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 165,
+      "keyword": "whos that pokemon generator",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 70,
+      "kd": 14,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 173
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 166,
+      "keyword": "guess the pokemon silhouette",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 40,
+      "kd": 2,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／素材或生成意图需核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 263
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 167,
+      "keyword": "whos that pokemon shadow",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 40,
+      "kd": 14,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 270
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 168,
+      "keyword": "who's that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 14800,
+      "kd": 33,
+      "cpcUSD": 1.57,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 2188
+        },
+        "poketools.com": {
+          "position": 24,
+          "serpFeatures": [],
+          "estimatedTraffic": 22
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 3
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 169,
+      "keyword": "whos that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 12100,
+      "kd": 31,
+      "cpcUSD": 1.57,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 494
+        },
+        "poketools.com": {
+          "position": 21,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 19
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 170,
+      "keyword": "whos is that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 9900,
+      "kd": 32,
+      "cpcUSD": 1.57,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1359
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 6
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 171,
+      "keyword": "guess the pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 55,
+      "cpcUSD": 1.38,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 16,
+          "serpFeatures": [],
+          "estimatedTraffic": 10
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 241
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 172,
+      "keyword": "pokemon guesser",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 35,
+      "cpcUSD": 0.48,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 14,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 196
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 173,
+      "keyword": "whose that pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 31,
+      "cpcUSD": 2.14,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 162
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 46
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 174,
+      "keyword": "pokemon guess that",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 880,
+      "kd": 40,
+      "cpcUSD": 0.35,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 116
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 37
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 175,
+      "keyword": "what is this pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 590,
+      "kd": 50,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 21
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 139
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 176,
+      "keyword": "who is this pokemon",
+      "id": "G05",
+      "url": "/guess-the-pokemon/",
+      "usMonthlySearchVolume": 480,
+      "kd": 30,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 109
+      },
+      "sourceDecision": "条件观察（素材/题型意图）"
+    },
+    {
+      "index": 177,
+      "keyword": "pokemon type calculator",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 22200,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 7,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 771
+        }
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 6
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 178,
+      "keyword": "pokemon type calc",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 6600,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 39
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 196
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 179,
+      "keyword": "type calculator",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 6,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 146
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 49
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 180,
+      "keyword": "type calc",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 1900,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 60
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 224
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 181,
+      "keyword": "pokemon weakness calculator",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 30
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 276
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 182,
+      "keyword": "pokemon type coverage calculator",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 271
+      },
+      "sourceDecision": "条件目标（团队覆盖）"
+    },
+    {
+      "index": 183,
+      "keyword": "type coverage calculator",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 267
+      },
+      "sourceDecision": "条件目标（团队覆盖）"
+    },
+    {
+      "index": 184,
+      "keyword": "calc type",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 720,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 15
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 542
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 185,
+      "keyword": "pokemon team type calculator",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 590,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 592
+      },
+      "sourceDecision": "条件目标（团队覆盖）"
+    },
+    {
+      "index": 186,
+      "keyword": "pokemon weakness chart",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 40500,
+      "kd": 53,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 29,
+          "serpFeatures": [],
+          "estimatedTraffic": 28
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 292
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 187,
+      "keyword": "type chart pokemon",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 27100,
+      "kd": 51,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 35,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 467
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 188,
+      "keyword": "effective type chart pokemon",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 44,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 110
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 189,
+      "keyword": "type calculator pokemon",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 61,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 493
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 190,
+      "keyword": "type effectiveness chart",
+      "id": "G06",
+      "url": "/pokemon-type-calculator/",
+      "usMonthlySearchVolume": 2400,
+      "kd": 39,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 57
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 124
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 191,
+      "keyword": "random pokemon type generator",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 27,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 84
+        },
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 45
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 29
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 192,
+      "keyword": "pokemon random type generator",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 720,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 46
+        },
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 25
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 48
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 193,
+      "keyword": "pokemon type generator",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 590,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        },
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 77
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 98
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 194,
+      "keyword": "pokemon type randomizer",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 27,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "randompokemonpicker.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 82
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 195,
+      "keyword": "type generator pokemon",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 111
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 196,
+      "keyword": "pokemon types wheel",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 320,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 12,
+          "serpFeatures": [],
+          "estimatedTraffic": 1
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 233
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 197,
+      "keyword": "pokemon type random generator",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 170,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 110
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 198,
+      "keyword": "pokemon type spinner",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 140,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 3
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 180
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 199,
+      "keyword": "type wheel pokemon",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 140,
+      "kd": 12,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 3
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 173
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 200,
+      "keyword": "give me a random pokemon type",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 110,
+      "kd": 15,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 201
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 201,
+      "keyword": "pokemon type spin wheel",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 110,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 18,
+          "serpFeatures": [],
+          "estimatedTraffic": 0
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 238
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 202,
+      "keyword": "pokemon randomizer types",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 70,
+      "kd": 22,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 2
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 182
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 203,
+      "keyword": "pokemon type picker",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 70,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 14,
+          "serpFeatures": [],
+          "estimatedTraffic": 0
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 265
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 204,
+      "keyword": "pokemon type random",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 70,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 8,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 1
+        },
+        "randompokemonpicker.com": null,
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 209
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 205,
+      "keyword": "random type generator pokemon",
+      "id": "G07",
+      "url": "/random-pokemon-type-generator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 30,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        },
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemon.com",
+        "line": 60
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 206,
+      "keyword": "pokemon breeding calculator",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 119
+        },
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 39
+        }
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 35
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 207,
+      "keyword": "pokemon breeding",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 1900,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 155
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 32
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 208,
+      "keyword": "pokemon breeding guide",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 720,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 13
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 205
+      },
+      "sourceDecision": "条件观察（版本/攻略意图）"
+    },
+    {
+      "index": 209,
+      "keyword": "breeding guide for pokemon",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 590,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 20
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 152
+      },
+      "sourceDecision": "条件观察（版本/攻略意图）"
+    },
+    {
+      "index": 210,
+      "keyword": "pokemon breeding help",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 590,
+      "kd": 25,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 151
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 211,
+      "keyword": "breed pokemon",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 320,
+      "kd": 28,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 256
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 212,
+      "keyword": "pokemon emerald breeding",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 170,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 42
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 90
+      },
+      "sourceDecision": "条件观察（版本/攻略意图）"
+    },
+    {
+      "index": 213,
+      "keyword": "breeding calculator pokemon",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 110,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 27
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 117
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 214,
+      "keyword": "pokemon breeding chart",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 70,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 252
+      },
+      "sourceDecision": "条件观察（版本/攻略意图）"
+    },
+    {
+      "index": 215,
+      "keyword": "pokémon breeding calculator",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 50,
+      "kd": 6,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 1,
+          "serpFeatures": [],
+          "estimatedTraffic": 12
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 213
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 216,
+      "keyword": "breeding calculator",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 34,
+      "cpcUSD": 0.03,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 108
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 41
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 217,
+      "keyword": "breeding pokemon",
+      "id": "G08",
+      "url": "/pokemon-breeding-calculator/",
+      "usMonthlySearchVolume": 880,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 72
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 51
+      },
+      "sourceDecision": "观察（KD超限或缺失）"
+    },
+    {
+      "index": 218,
+      "keyword": "pokemon nature chart",
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "usMonthlySearchVolume": 27100,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 14,
+          "serpFeatures": [],
+          "estimatedTraffic": 148
+        },
+        "poketools.com": {
+          "position": 28,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        }
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 40
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 219,
+      "keyword": "bold nature pokemon",
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "usMonthlySearchVolume": 12100,
+      "kd": 21,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 27,
+          "serpFeatures": [],
+          "estimatedTraffic": 18
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 454
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 220,
+      "keyword": "nature chart pokemon",
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "usMonthlySearchVolume": 9900,
+      "kd": 11,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 24,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 584
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 221,
+      "keyword": "nature chart",
+      "id": "G09",
+      "url": "/pokemon-nature-chart/",
+      "usMonthlySearchVolume": 1900,
+      "kd": 16,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 10,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 503
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 222,
+      "keyword": "pokemon iv calculator",
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "usMonthlySearchVolume": 8100,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 14,
+          "serpFeatures": [],
+          "estimatedTraffic": 40
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 93
+      },
+      "sourceDecision": "条件观察（主系列/GO）"
+    },
+    {
+      "index": 223,
+      "keyword": "iv calculator for pokemon",
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 18,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 15,
+          "serpFeatures": [],
+          "estimatedTraffic": 10
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 240
+      },
+      "sourceDecision": "条件观察（主系列/GO）"
+    },
+    {
+      "index": 224,
+      "keyword": "pokemon calculator stats",
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "usMonthlySearchVolume": 2400,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 105
+        }
+      },
+      "sourceRole": "辅助词／意图需复核",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 53
+      },
+      "sourceDecision": "条件观察（主系列/GO）"
+    },
+    {
+      "index": 225,
+      "keyword": "iv calc",
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "usMonthlySearchVolume": 1900,
+      "kd": 13,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 9,
+          "serpFeatures": [],
+          "estimatedTraffic": 24
+        }
+      },
+      "sourceRole": "辅助词／意图需复核",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 339
+      },
+      "sourceDecision": "条件观察（主系列/GO）"
+    },
+    {
+      "index": 226,
+      "keyword": "pokemon iv calc",
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 23,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 10
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 242
+      },
+      "sourceDecision": "条件观察（主系列/GO）"
+    },
+    {
+      "index": 227,
+      "keyword": "iv calculator",
+      "id": "G10",
+      "url": "/pokemon-iv-calculator/",
+      "usMonthlySearchVolume": 6600,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 23,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）／意图需复核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 266
+      },
+      "sourceDecision": "条件观察（主系列/GO）"
+    },
+    {
+      "index": 228,
+      "keyword": "compare pokemon",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 720,
+      "kd": 9,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        },
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 95
+        }
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 108
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 229,
+      "keyword": "pokemon comparison",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 590,
+      "kd": 12,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        },
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 77
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 191
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 230,
+      "keyword": "pokemon compare",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 480,
+      "kd": 10,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 142
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 231,
+      "keyword": "pokemon comparer",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 480,
+      "kd": 8,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        },
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 63
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 145
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 232,
+      "keyword": "pokemon stat comparison",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 390,
+      "kd": 4,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        },
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 51
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 172
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 233,
+      "keyword": "compare pokemon stats",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 210,
+      "kd": 8,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": null,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 7
+        },
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 17
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 300
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 234,
+      "keyword": "pokemon comparison stats",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 110,
+      "kd": 6,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 560
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 235,
+      "keyword": "pokemon comparison tool",
+      "id": "G11",
+      "url": "/compare-pokemon/",
+      "usMonthlySearchVolume": 110,
+      "kd": 2,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 2,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 567
+      },
+      "sourceDecision": "候选目标（发布权利及任务复核）"
+    },
+    {
+      "index": 236,
+      "keyword": "pokemon go evolution calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 5400,
+      "kd": 27,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 488
+        }
+      },
+      "sourceRole": "主词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 7
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 237,
+      "keyword": "evolution calculator for pokemon go",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 4400,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 381
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 9
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 238,
+      "keyword": "calculator pokemon go evolution",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 12,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 59
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 183
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 239,
+      "keyword": "evolve calculator for pokemon go",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 3600,
+      "kd": 17,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [
+            "AI 概览"
+          ],
+          "estimatedTraffic": 174
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 50
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 240,
+      "keyword": "evolution pokemon calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 1300,
+      "kd": 26,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 31
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 266
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 241,
+      "keyword": "pokemon go evolve calc",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 28,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 44
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 173
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 242,
+      "keyword": "pokemon go evolve calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 1000,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 30
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 282
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 243,
+      "keyword": "pokemon evolve calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 880,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 30
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 273
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 244,
+      "keyword": "pokemon go evolution calc",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 880,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 57
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 125
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 245,
+      "keyword": "pogo evolution calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 320,
+      "kd": 29,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 26
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 311
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 246,
+      "keyword": "pokemon go cp evolution calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 320,
+      "kd": 20,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 20
+        }
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 412
+      },
+      "sourceDecision": "条件目标（GO数据与公式）"
+    },
+    {
+      "index": 247,
+      "keyword": "pokemon evolution calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 37,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 104
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 58
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 248,
+      "keyword": "pokemon evolution calculator pokemon go",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 880,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 38
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 209
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 249,
+      "keyword": "pokemon go evo calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 880,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 57
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 130
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 250,
+      "keyword": "evolution calculator pokemon go",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 590,
+      "kd": 32,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 38
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 213
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 251,
+      "keyword": "pokemon go pokemon evolution calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 590,
+      "kd": 30,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 7,
+          "serpFeatures": [],
+          "estimatedTraffic": 14
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 557
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 252,
+      "keyword": "evo calculator pokemon go",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 31,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 395
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 253,
+      "keyword": "evolve calculator pokemon go",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 480,
+      "kd": 30,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 39
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 197
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 254,
+      "keyword": "pokémon go evolve calculator",
+      "id": "G12",
+      "url": "/pokemon-go-evolution-calculator/",
+      "usMonthlySearchVolume": 260,
+      "kd": 39,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": null,
+        "poketools.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 21
+        }
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "poketools.com",
+        "line": 396
+      },
+      "sourceDecision": "观察（KD超限或意图）"
+    },
+    {
+      "index": 255,
+      "keyword": "pokemon wordle",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 8100,
+      "kd": 15,
+      "cpcUSD": 2.31,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 81
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "主词／命名与意图待核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 48
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 256,
+      "keyword": "poke wordle",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 2900,
+      "kd": 0,
+      "cpcUSD": 2.31,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 127
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／命名与意图待核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 34
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 257,
+      "keyword": "wordle pokemon",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 390,
+      "kd": 24,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 5,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／命名与意图待核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 271
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 258,
+      "keyword": "pokemon worldle",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 140,
+      "kd": 15,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 265
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 259,
+      "keyword": "pokemon wordles",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 110,
+      "kd": 19,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 3,
+          "serpFeatures": [],
+          "estimatedTraffic": 9
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／命名与意图待核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 262
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 260,
+      "keyword": "daily pokemon",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 5400,
+      "kd": 45,
+      "cpcUSD": 0.69,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 16,
+          "serpFeatures": [],
+          "estimatedTraffic": 16
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 184
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 261,
+      "keyword": "pokemon guessing game",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 1600,
+      "kd": 32,
+      "cpcUSD": 0.85,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 6,
+          "serpFeatures": [],
+          "estimatedTraffic": 48
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 76
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 262,
+      "keyword": "pokewordle",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 880,
+      "kd": 47,
+      "cpcUSD": 1.42,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 8,
+          "serpFeatures": [],
+          "estimatedTraffic": 19
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）／命名与意图待核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 156
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    },
+    {
+      "index": 263,
+      "keyword": "pokemon wordle game",
+      "id": "G13",
+      "url": "/daily-pokemon-guess/",
+      "usMonthlySearchVolume": 170,
+      "kd": 36,
+      "cpcUSD": 0,
+      "competitors": {
+        "randompokemon.com": null,
+        "randompokemonpicker.com": {
+          "position": 4,
+          "serpFeatures": [],
+          "estimatedTraffic": 11
+        },
+        "poketools.com": null
+      },
+      "sourceRole": "辅助词／观察（KD超限或缺失）／命名与意图待核",
+      "source": {
+        "type": "导出",
+        "domain": "randompokemonpicker.com",
+        "line": 222
+      },
+      "sourceDecision": "条件观察（命名/游戏意图）"
+    }
+  ]
+}
