@@ -10,6 +10,7 @@ const pinNames={catalog:'pin',api:'apiPin',art:'artworkPin'};
 const repos={catalog:'PokeAPI/pokeapi',api:'PokeAPI/api-data',art:'PokeAPI/sprites'};
 const origin='https://pokemon-5nj.pages.dev';
 const out='qa-output/maintenance.json';
+const coverageFile='src/data/maintenance-coverage.json';
 const get=async(url,options={})=>{
  const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(60000),...options});
  assert.ok(res.ok,'HTTP '+res.status+' '+new URL(url).pathname);
@@ -42,12 +43,20 @@ export function replacePins(content,updates){
 export function compatibleCatalog(old,newer){
  assert.equal(old.license,newer.license,'Upstream license changed');
  const before=new Map(old.records.map(r=>[r.id,r])),after=new Map(newer.records.map(r=>[r.id,r]));
- assert.equal(after.size,before.size,'Catalog size changed; review new forms/species');
+ assert.equal(before.size,old.records.length,'Duplicate baseline IDs');assert.equal(after.size,newer.records.length,'Duplicate candidate IDs');assert.ok(after.size>=before.size&&after.size-before.size<=100,'Removal or oversized catalog change');
  for(const [id,a] of before){const b=after.get(id);assert.ok(b,'Removed catalog ID '+id);for(const k of ['id','speciesId','identifier','isDefault','generation'])assert.equal(b[k],a[k],'Catalog identity or generation changed: '+id+' '+k);}
- return [...before.keys()].filter(id=>JSON.stringify(before.get(id))!==JSON.stringify(after.get(id)));
+ for(const [id,b] of after){if(before.has(id))continue;assert.ok(Number.isSafeInteger(id)&&id>0&&b.generation>=1&&b.generation<=9,'Unsupported new catalog identity/generation');assert.ok(b.isDefault?b.generation===9:after.has(b.speciesId),'New species outside supported generation or orphan form');assert.ok(Array.isArray(b.types)&&b.types.length>0&&Array.isArray(b.stats)&&b.stats.length===6,'Incomplete new record');}
+ return [...after.keys()].filter(id=>!before.has(id)||JSON.stringify(before.get(id))!==JSON.stringify(after.get(id)));
 }
 export function previewOnly(manifest,rights){
  return manifest.approval==='pending'&&manifest.productionOrigin===null&&manifest.routes.length===13&&manifest.routes.every(r=>!r.publicApproval&&!r.commercialApproval&&!r.indexing)&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).length===2&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).every(r=>r.allowed_public==='false'&&r.allowed_commercial==='false'&&['pending','blocked'].includes(r.status));
+}
+export function additionsOnly(a,b,keys){return keys.every(k=>!a.has(k)||b.has(k));}
+export function coverageFrom(snapshot,evolutionRows,normal,shiny){
+ const ids=snapshot.records.map(r=>r.id),defaults=snapshot.records.filter(r=>r.isDefault),forms=snapshot.records.filter(r=>!r.isDefault);
+ assert.ok(defaults.every((r,i)=>r.id===i+1)&&forms.every((r,i)=>r.id===10001+i),'Non-contiguous identity ranges require manual review');
+ assert.ok(Number.isSafeInteger(evolutionRows)&&evolutionRows>0,'Invalid evolution coverage');
+ return {records:ids.length,defaultSpecies:defaults.length,alternateVarieties:forms.length,evolutionRules:evolutionRows,normalMissing:ids.filter(id=>!normal.has(id+'.png')),shinyMissing:ids.filter(id=>!shiny.has(id+'.png')),missingAbilityIds:snapshot.records.filter(r=>!r.abilities.length).map(r=>r.id),csvRows:Object.fromEntries(['pokemon_dex_numbers','pokedexes','pokedex_version_groups','version_groups','pokemon_stats_past'].map(k=>[k,snapshot.manifest[k].rows]))};
 }
 async function snapshot(){return JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',"import {loadCatalog} from './src/data/catalog-source.mjs';console.log(JSON.stringify(await loadCatalog()))"],{encoding:'utf8',maxBuffer:8*1024*1024,timeout:240000}));}
 async function latest(repo,old){
@@ -73,7 +82,7 @@ async function main(){
    const response=await get('https://pogoapi.net/api/v1/'+name);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length<=4000000,'GO source too large');const data=JSON.parse(bytes);assert.ok(Array.isArray(data)&&data.length>0,'GO source empty');report.health[name]={rows:data.length,sha256:hash(bytes)};
   }
   const pins={};for(const [kind,file] of Object.entries(pinFiles)){const value=(await txt(file)).match(new RegExp('(?:const|let) '+pinNames[kind]+"='([a-f0-9]{40})'"))?.[1];assert.match(value||'',sha);pins[kind]=value;}
-  const candidate={};for(const [kind,repo] of Object.entries(repos)){const old=pins[kind],next=await latest(repo,old);report.sources[kind]={repo,old,latest:next,changed:[]};candidate[kind]=old;if(old===next)continue;
+  const coverage=JSON.parse(await txt(coverageFile));let nextArtTrees=null;const candidate={};for(const [kind,repo] of Object.entries(repos)){const old=pins[kind],next=await latest(repo,old);report.sources[kind]={repo,old,latest:next,changed:[]};candidate[kind]=old;if(old===next)continue;
    const license=kind==='art'?'LICENCE.txt':kind==='api'?'LICENSE.txt':'LICENSE.md';{const [a,b]=await Promise.all([raw(repo,old,license,200000),raw(repo,next,license,200000)]);assert.equal(hash(a),hash(b),'License notice changed: '+kind);}
    if(kind==='catalog'){
     const keys=[...new Set([...files,'pokemon_evolution','evolution_triggers','items','locations','moves','pokemon_moves','move_names','pokemon_move_methods','generations','regions'])].map(k=>k+'.csv');
@@ -82,14 +91,14 @@ async function main(){
    }else if(kind==='api'){
     // Form IDs and moves are used, not the API repository code.
     const [a,b]=await Promise.all([tree(repo,old,'data/api/v2/pokemon'),tree(repo,next,'data/api/v2/pokemon')]);const keys=[...new Set([...a.keys(),...b.keys()])].filter(k=>/^\d+$/.test(k));
-    assert.ok(sameCoverage(a,b,keys),'API form coverage changed; manual review');
+    assert.ok(additionsOnly(a,b,keys),'API form removal; manual review');
     const changed=changedEntries(a,b,keys);report.sources[kind].changed=changed;assert.ok(changed.length<=100,'Large API form change; manual review');
-    for(const id of changed){const [prior,updated]=await Promise.all([raw(repo,old,'data/api/v2/pokemon/'+id+'/index.json',4000000),raw(repo,next,'data/api/v2/pokemon/'+id+'/index.json',4000000)]);const a=JSON.parse(prior),b=JSON.parse(updated);assert.equal(b.id,a.id);assert.equal(b.name,a.name);assert.ok(Array.isArray(b.moves),'Invalid moves');}
+    for(const id of changed){const b=JSON.parse(await raw(repo,next,'data/api/v2/pokemon/'+id+'/index.json',4000000));assert.equal(b.id,Number(id));assert.ok(typeof b.name==='string'&&Array.isArray(b.moves),'Invalid moves');if(a.has(id)){const oldData=JSON.parse(await raw(repo,old,'data/api/v2/pokemon/'+id+'/index.json',4000000));assert.equal(b.name,oldData.name);}}
     if(changed.length)candidate[kind]=next;
    }else{
-    const ids=[...Array.from({length:1025},(_,i)=>i+1),...Array.from({length:326},(_,i)=>i+10001)].map(i=>i+'.png');let changed=[];
+    let changed=[];nextArtTrees=[];
     for(const dir of ['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny']){
-     const [a,b]=await Promise.all([tree(repo,old,dir),tree(repo,next,dir)]);assert.ok(sameCoverage(a,b,ids),'Artwork coverage changed; manual review');
+     const [a,b]=await Promise.all([tree(repo,old,dir),tree(repo,next,dir)]);const ids=[...new Set([...a.keys(),...b.keys()])].filter(n=>/^\d+\.png$/.test(n));assert.ok(additionsOnly(a,b,ids),'Artwork removed; manual review');nextArtTrees.push(b);
      const names=changedEntries(a,b,ids);changed.push(...names.map(n=>dir+'/'+n));assert.ok(changed.length<=100,'Large artwork change; manual review');
      for(const name of names){const bytes=await raw(repo,next,dir+'/'+name,4000000);assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a','Non-PNG artwork');}
     }report.sources[kind].changed=changed;if(changed.length)candidate[kind]=next;
@@ -99,13 +108,25 @@ async function main(){
   report.changes=updates;
   if(!updates.length){report.status='unchanged';return;}
   if(mode==='scan'){report.status='candidate-detected';return;}
-  const baseline=updates.some(u=>u.kind==='catalog')?await snapshot():null;
+  const baseline=updates.some(u=>u.kind==='catalog'||u.kind==='art')?await snapshot():null;
+  // New row counts are obtained from the exact candidate CSVs; semantic version and generation changes remain blocked.
+  if(updates.some(u=>u.kind==='catalog')){
+   const next=candidate.catalog;const csvRows={};for(const k of Object.keys(coverage.csvRows)){const a=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/'+k+'.csv')).toString('utf8')),b=csv((await raw(repos.catalog,next,'data/v2/csv/'+k+'.csv')).toString('utf8'));if(['version_groups','pokedexes','pokedex_version_groups'].includes(k))assert.deepEqual(b,a,'Game/version rule changes need manual review: '+k);csvRows[k]=b.length;}
+   const p='src/data/catalog-source.mjs';let source=await txt(p);for(const [k,n] of Object.entries(csvRows))source=source.replace('tables.'+k+'.length,'+coverage.csvRows[k],'tables.'+k+'.length,'+n);await writeFile(p,source);
+  }
   // Replace only exact known pins and cache-key prefixes in tracked runtime/config/test sources, never historical documentation.
   for(const path of tracked().filter(p=>/^(src|scripts|tests|public)\//.test(p)&&/\.(?:ts|mts|mjs|astro|json|css|txt|svg)$/.test(p)&&p!=='scripts/semimonthly-maintenance.mjs'&&p!=='tests/maintenance-policy.test.ts')){
    const before=await txt(path),after=replacePins(before,updates);if(before!==after)await writeFile(path,after);
   }
   if(baseline){const after=await snapshot();report.changedCatalogIds=compatibleCatalog(baseline,after);
-   const p='docs/ASSET_RIGHTS_REGISTER.csv',before=await txt(p);await writeFile(p,replacePins(before,updates.filter(u=>u.kind==='catalog')));}
+   const evolutionRows=csv((await raw(repos.catalog,candidate.catalog,'data/v2/csv/pokemon_evolution.csv')).toString('utf8')).length;
+   const [normal,shiny]=nextArtTrees||await Promise.all(['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny'].map(dir=>tree(repos.art,candidate.art,dir)));
+   const nextCoverage=coverageFrom(after,evolutionRows,normal,shiny);assert.ok(nextCoverage.defaultSpecies>=coverage.defaultSpecies&&nextCoverage.alternateVarieties>=coverage.alternateVarieties,'Catalog removal');
+   assert.ok(nextCoverage.missingAbilityIds.every(id=>coverage.missingAbilityIds.includes(id)),'New missing abilities require review');
+   // New records need API data before they can become a supported tool record.
+   const apiForms=await tree(repos.api,candidate.api,'data/api/v2/pokemon');const oldIds=new Set(baseline.records.map(r=>r.id));for(const record of after.records.filter(r=>!oldIds.has(r.id))){assert.ok(apiForms.has(String(record.id)),'Missing API form '+record.id);const form=JSON.parse(await raw(repos.api,candidate.api,'data/api/v2/pokemon/'+record.id+'/index.json',4000000));assert.equal(form.id,record.id);assert.equal(form.name,record.identifier);assert.ok(Array.isArray(form.moves),'Missing learnset');}
+   const {updateCoverageFiles}=await import('./maintenance-coverage.mjs');await updateCoverageFiles(coverage,nextCoverage);await writeFile(coverageFile,JSON.stringify(nextCoverage,null,2)+'\\n');report.coverage=nextCoverage;
+   const p='docs/ASSET_RIGHTS_REGISTER.csv',before=await txt(p);await writeFile(p,replacePins(before,updates));}
   report.status='candidate-prepared';
  }catch(e){report.status='blocked';report.blocked.push(String(e.message||e));process.exitCode=1;}
  finally{await writeFile(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));}
