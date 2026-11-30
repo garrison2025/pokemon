@@ -59,6 +59,9 @@ await h.goto('https://pokemon-5nj.pages.dev/');
 assert.match(await h.locator('#catalog-mode').innerText(),/Demo/);
 assert.equal(hostedRequests,18);
 await hosted.close();
+// Test the custom-domain hostname against the exact locally built candidate, not the existing deployment.
+const builtInfo=await (await fetch(host+'/build-info.json')).json();
+process.env.MAIN_DOMAIN_TEST_SOURCE=host;process.env.EXPECTED_LIVE_SHA=builtInfo.commit;await import('./live-main-domain.mjs');delete process.env.MAIN_DOMAIN_TEST_SOURCE;delete process.env.EXPECTED_LIVE_SHA;
 console.log('Hosted preview automatic real data, external picture quiz, cached navigation and explicit demo opt-out passed.');
 console.log('Browser-local catalog download, cache, cross-page hydration and removal passed. No catalog artifact uploaded.');
 }finally{try{await browser?.close();}finally{await server.stop();}}
