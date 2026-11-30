@@ -45,6 +45,7 @@ try{
  await page.getByRole('button',{name:'Save team locally'}).click();
  await page.evaluate(v=>{localStorage.setItem('atlas:v1:G01:'+v,JSON.stringify(['Prior version history']));localStorage.removeItem('atlas:v1:G01:real');},catalogVersion);
  const before=await daily(page,origin,coverage.records);
+ const savedDaily=await page.evaluate(()=>localStorage.getItem('atlas:v1:G13:real:daily-progress'));assert.ok(savedDaily);assert.deepEqual(JSON.parse(savedDaily),{'2026-11-30':false});
  await closeServer();const upgraded=await serveStaticReview(port,site);server=upgraded.server;assert.equal(upgraded.origin,origin);
  await page.goto(legacyUrl);await waitCatalog(page,nextCoverage.records);await team(page,'Bulbasaur');
  await page.waitForFunction(()=>document.querySelector('#message')?.textContent?.includes('earlier catalog'));
@@ -60,7 +61,7 @@ try{
  await page.locator('#tool-form button[type=submit]').click();await page.locator('#result .result-card strong').waitFor();assert.notEqual(await page.locator('#result .result-card strong').textContent(),'Bulbasaur');
  await page.getByRole('button',{name:'Copy team link'}).click();await page.waitForFunction(v=>window.__qaClipboard?.includes(v),nextVersion);
  const after=await daily(page,origin,nextCoverage.records);assert.equal(after,before);
- const progress=await page.evaluate(()=>localStorage.getItem('atlas:v1:G13:real:daily-progress'));assert.ok(progress&&JSON.parse(progress)['2026-11-30']);
+ const progress=await page.evaluate(()=>localStorage.getItem('atlas:v1:G13:real:daily-progress'));assert.ok(progress);assert.deepEqual(JSON.parse(progress),JSON.parse(savedDaily));assert.equal(JSON.parse(progress)['2026-11-30'],false,'A completed skip must remain a recorded loss, not become a win');
  await closeServer();const restored=await serveStaticReview(port,originalSite);server=restored.server;
  await page.goto(legacyUrl);await waitCatalog(page,coverage.records);await team(page,'Bulbasaur');assert.match(await page.locator('#history').textContent(),/Prior version history/);
  assert.deepEqual(errors,[]);
