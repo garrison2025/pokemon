@@ -7,6 +7,9 @@ updates:
       cronjob: "43 9 1,15 * *"
       timezone: "Asia/Taipei"
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       compatible-npm:
         update-types: [minor, patch]
@@ -17,3 +20,6 @@ updates:
       cronjob: "53 9 1,15 * *"
       timezone: "Asia/Taipei"
     open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

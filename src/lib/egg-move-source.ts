@@ -1,8 +1,9 @@
+import {coverage} from '../data/catalog-version.mjs';
 import {csv,pin} from '../data/catalog-source.mjs';
 type Row=Record<string,string>;
 type EggRecord=[number,number,number];
 export type EggSnapshot={schema:1;pin:string;versions:Record<string,string>;moves:Record<string,string>;rows:EggRecord[]};
-const apiPin='c0b639fa76e4a17054cacbac47f2e6b3ca0e9505';
+const apiPin=coverage.pins.api;
 const positive=(n:unknown):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>0;
 const digest=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 export function normalizeEggMoves(text:string,versionRows:Row[],moveRows:Row[],names:Row[],allowed:Set<number>):EggSnapshot{
@@ -43,7 +44,7 @@ export async function loadEggSource(allowed:Set<number>,includeLearnsets=false){
 let staticData:Promise<EggSnapshot>|undefined;
 
 async function readStatic(path:string){
- if(!/^\/data\/pokemon-egg-moves-v1-de6760be38b6-[a-f0-9]{64}\.json$/.test(path))throw Error('Invalid egg move snapshot URL');
+ if(!new RegExp('^/data/pokemon-egg-moves-v1-'+pin.slice(0,12)+'-[a-f0-9]{64}\\.json$').test(path))throw Error('Invalid egg move snapshot URL');
  const r=await fetch(path,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Egg move snapshot HTTP '+r.status);
  const bytes=await r.arrayBuffer();if(bytes.byteLength>4000000||!path.endsWith('-'+await digest(bytes)+'.json'))throw Error('Egg move snapshot size or checksum mismatch');
  const data:unknown=JSON.parse(new TextDecoder().decode(bytes));if(!validEggSnapshot(data))throw Error('Invalid egg move snapshot schema');return data;
@@ -69,7 +70,7 @@ const validLearnRows=(rows:unknown):rows is LearnRow[]=>Array.isArray(rows)&&row
 async function readLearnJson(path:string,pattern:RegExp){if(!pattern.test(path))throw Error('Invalid learnset snapshot path');const r=await fetch(path,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Learnset HTTP '+r.status);const bytes=await r.arrayBuffer();if(bytes.byteLength>2000000||!path.endsWith('-'+await digest(bytes)+'.json'))throw Error('Learnset size or checksum mismatch');return JSON.parse(new TextDecoder().decode(bytes));}
 let learnIndex:Promise<Record<string,string>>|undefined;
 const learnCache=new Map<number,Promise<LearnRow[]>>();
-async function readLearnIndex(path:string){const data=await readLearnJson(path,/^\/data\/pokemon-learnset-index-v1-de6760be38b6-[a-f0-9]{64}\.json$/);if(data.schema!==1||data.pin!==pin||!data.files||typeof data.files!=='object'||Object.keys(data.files).length!==1351)throw Error('Invalid learnset index');return data.files as Record<string,string>;}
+async function readLearnIndex(path:string){const data=await readLearnJson(path,new RegExp('^/data/pokemon-learnset-index-v1-'+pin.slice(0,12)+'-[a-f0-9]{64}\\.json$'));if(data.schema!==1||data.pin!==pin||!data.files||typeof data.files!=='object'||Object.keys(data.files).length!==coverage.records)throw Error('Invalid learnset index');return data.files as Record<string,string>;}
 async function readLearnForm(id:number,identifier:string,marker:string|null){
  if(marker){learnIndex??=readLearnIndex(marker).catch(e=>{learnIndex=undefined;throw e;});const path=(await learnIndex)[String(id)];if(!path||!path.startsWith('/data/pokemon-learnset-'+id+'-'))throw Error('No matching form shard');const data=await readLearnJson(path,/^\/data\/pokemon-learnset-[1-9]\d{0,5}-[a-f0-9]{64}\.json$/);if(data.schema!==1||data.pin!==pin||data.id!==id||!validLearnRows(data.rows))throw Error('Invalid form learnset');return data.rows;}
  if(document.querySelector('meta[name="atlas-release-profile"][content="public"]'))throw Error('Versioned learnset snapshot unavailable');

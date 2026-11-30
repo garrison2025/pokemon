@@ -10,6 +10,9 @@ on:
       - 'src/data/maintenance-coverage.json'
       - 'tests/maintenance-coverage.test.ts'
       - 'scripts/maintenance-alert.sh'
+      - 'src/data/catalog-version.mjs'
+      - 'src/lib/catalog-continuity.mjs'
+      - 'tests/catalog-continuity.test.ts'
   schedule:
     - cron: '23 1 1,15 * *'
   workflow_dispatch:
@@ -21,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: semi-monthly-maintenance
+  group: semi-monthly-maintenance-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 jobs:
   smoke:
@@ -43,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MAINTENANCE_LIVE_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          node --experimental-strip-types --test tests/maintenance-policy.test.ts tests/maintenance-coverage.test.ts
+          node --experimental-strip-types --test tests/maintenance-policy.test.ts tests/maintenance-coverage.test.ts tests/catalog-continuity.test.ts
           node scripts/semimonthly-maintenance.mjs scan
           git diff --exit-code
       - uses: actions/upload-artifact@v4

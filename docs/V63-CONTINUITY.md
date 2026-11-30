@@ -1,0 +1,6 @@
+# V63 continuity and maintenance
+- One version/coverage manifest: src/data/maintenance-coverage.json. Candidate preparation updates this manifest and the rights source register, not arbitrary count literals. Existing upstream release and commercial gates remain unchanged.
+- Known compatible older pins are accepted after stable-ID and append-only review; unknown revisions are rejected. Team identity and trait seeds retained; current rules and stats may differ. Wheel configuration is restored but pool outcomes can change. No claim of exact archived simulation.
+- Real user storage is version-independent; old per-version entries are read lazily and never overwritten or deleted. Demo remains isolated. Generated caches are disposable, static mode retains one previous snapshot for rollback.
+- Daily UTC challenge uses the original fixed 1–1025 default species cohort and date seed, not the expanding pool. New species remain available in other modes. Source corrections may change clue text without changing answer identity.
+- Dependabot checks twice monthly, ignores semver-major version updates; security updates and compatible PRs remain test-gated. No extra platform. Main protection requires an owner-authorized GitHub settings action; automation still validates the exact candidate, refuses concurrent changes and verifies deployment.

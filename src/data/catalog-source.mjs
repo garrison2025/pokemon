@@ -1,3 +1,5 @@
+import {coverage,pin} from './catalog-version.mjs';
+export {pin};
 // Stable output order with bounded concurrency; stop scheduling after a failure.
 export async function mapBounded(items,limit,worker){
  if(!Number.isInteger(limit)||limit<1)throw Error('Invalid concurrency limit');
@@ -7,7 +9,6 @@ export async function mapBounded(items,limit,worker){
  return results;
 }
 // Shared source normalization: runs only on an explicit load or the private CLI.
-export const pin='de6760be38b60a3024f1d9054330ff265f0dc619';
 const base='https://raw.githubusercontent.com/PokeAPI/pokeapi/'+pin+'/';
 const assert={ok(v,m='Invalid source data'){if(!v)throw Error(m)},equal(a,b,m='Unexpected source value'){if(a!==b)throw Error(m)},deepEqual(a,b,m='Unexpected source values'){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m)}};
 async function hash(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
@@ -55,7 +56,7 @@ const bulba=records.find(r=>r.id===1),pika=records.find(r=>r.id===25),mewtwo=rec
 assert.deepEqual(bulba.stats,[45,49,49,65,65,45]);assert.deepEqual(bulba.types,['Grass','Poison']);assert.equal(pika.name,'Pikachu');assert.deepEqual(pika.types,['Electric']);assert.equal(mewtwo.rarity,'Legendary');
 // A regional dex is a species index, not a game transfer/encounter roster.
 const dexById=byId(tables.pokedexes),versionById=byId(tables.version_groups),dexBySpecies=group(tables.pokemon_dex_numbers,'species_id'),linksByDex=group(tables.pokedex_version_groups,'pokedex_id'),pastByPokemon=group(tables.pokemon_stats_past,'pokemon_id');
-assert.equal(tables.pokemon_dex_numbers.length,8010);assert.equal(tables.pokedexes.length,35);assert.equal(tables.pokedex_version_groups.length,45);assert.equal(tables.version_groups.length,32);assert.equal(tables.pokemon_stats_past.length,235);
+assert.equal(tables.pokemon_dex_numbers.length,coverage.csvRows.pokemon_dex_numbers);assert.equal(tables.pokedexes.length,coverage.csvRows.pokedexes);assert.equal(tables.pokedex_version_groups.length,coverage.csvRows.pokedex_version_groups);assert.equal(tables.version_groups.length,coverage.csvRows.version_groups);assert.equal(tables.pokemon_stats_past.length,coverage.csvRows.pokemon_stats_past);
 for(const row of tables.pokemon_dex_numbers){assert.ok(species.has(Number(row.species_id))&&dexById.has(Number(row.pokedex_id))&&Number.isInteger(Number(row.pokedex_number))&&Number(row.pokedex_number)>=0,'Invalid dex link');}
 for(const row of tables.pokedex_version_groups){assert.ok(dexById.has(Number(row.pokedex_id))&&versionById.has(Number(row.version_group_id)),'Invalid version link');}
 for(const r of records){

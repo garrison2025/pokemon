@@ -1,3 +1,4 @@
+import {coverage} from '../data/catalog-version.mjs';
 import {csv,pin} from '../data/catalog-source.mjs';
 import type {Creature} from '../data/catalog';
 type Row=Record<string,string>;
@@ -18,7 +19,7 @@ export async function loadEvolutionSource(){
   }));
   for(const {name,rows,entry} of batch){tables[name]=rows;manifest[name]=entry;}
  }
- if(tables.pokemon_evolution.length!==702||new Set(tables.pokemon_evolution.map(r=>r.id)).size!==702)throw Error('Unexpected evolution source coverage');
+ if(tables.pokemon_evolution.length!==coverage.evolutionRules||new Set(tables.pokemon_evolution.map(r=>r.id)).size!==coverage.evolutionRules)throw Error('Unexpected evolution source coverage');
  return {tables,manifest};
 }
 const pretty=(s:string)=>s.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
@@ -41,13 +42,13 @@ let loaded:Promise<NormalizedRule[]>|undefined;
 export function validEvolutionSnapshot(value:unknown):value is {schema:1;pin:string;rules:NormalizedRule[]}{
  if(!value||typeof value!=='object')return false;
  const s=value as {schema:number;pin:string;rules:NormalizedRule[]};
- return s.schema===1&&s.pin===pin&&Array.isArray(s.rules)&&s.rules.length===702&&new Set(s.rules.map(r=>r?.id)).size===702&&s.rules.every(r=>r&&typeof r.id==='string'&&/^\d+$/.test(r.id)&&Number.isInteger(r.targetId)&&r.targetId>0&&r.targetId<=1025&&typeof r.species==='string'&&r.species.length>0&&typeof r.version==='string'&&r.version.length>0&&Array.isArray(r.conditions)&&r.conditions.every(c=>typeof c==='string'));
+ return s.schema===1&&s.pin===pin&&Array.isArray(s.rules)&&s.rules.length===coverage.evolutionRules&&new Set(s.rules.map(r=>r?.id)).size===coverage.evolutionRules&&s.rules.every(r=>r&&typeof r.id==='string'&&/^\d+$/.test(r.id)&&Number.isInteger(r.targetId)&&r.targetId>0&&r.targetId<=coverage.defaultSpecies&&typeof r.species==='string'&&r.species.length>0&&typeof r.version==='string'&&r.version.length>0&&Array.isArray(r.conditions)&&r.conditions.every(c=>typeof c==='string'));
 }
 async function loadRules(catalog:Creature[]){
  const marker=typeof document==='undefined'?null:document.querySelector<HTMLMetaElement>('meta[name="atlas-static-evolution"]');
  if(marker){
   const path=marker.content;
-  if(!/^\/data\/pokemon-evolution-v1-de6760be38b6-[a-f0-9]{64}\.json$/.test(path))throw Error('Invalid static evolution URL');
+  if(!new RegExp('^/data/pokemon-evolution-v1-'+pin.slice(0,12)+'-[a-f0-9]{64}\\.json$').test(path))throw Error('Invalid static evolution URL');
   const res=await fetch(path,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});
   if(!res.ok)throw Error('Static evolution HTTP '+res.status);
   const bytes=await res.arrayBuffer();if(bytes.byteLength>1000000)throw Error('Evolution snapshot exceeds budget');
