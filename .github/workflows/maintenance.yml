@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/maintenance.yml'
       - 'scripts/semimonthly-maintenance.mjs'
+      - 'src/config/index-policy.mjs'
+      - 'scripts/hosted-index-policy.mjs'
+      - 'scripts/assemble-hosted-index.mjs'
       - 'tests/maintenance-policy.test.ts'
       - 'scripts/maintenance-coverage.mjs'
       - 'src/data/maintenance-coverage.json'
@@ -155,10 +158,10 @@ jobs:
         id: live
         run: |
           GITHUB_SHA="$CANDIDATE" node scripts/wait-preview.mjs
-          node scripts/deployment-evidence.mjs verify https://pokemon-5nj.pages.dev "$CANDIDATE"
+          node scripts/deployment-evidence.mjs verify https://pokemon-5nj.pages.dev "$CANDIDATE" --expect-index
           EXPECTED_LIVE_SHA="$CANDIDATE" node tests/live-artwork.mjs
           LIVE_ORIGIN=https://critterslate.com GITHUB_SHA="$CANDIDATE" node scripts/wait-preview.mjs
-          node scripts/deployment-evidence.mjs verify https://critterslate.com "$CANDIDATE"
+          node scripts/deployment-evidence.mjs verify https://critterslate.com "$CANDIDATE" --expect-index
           EXPECTED_LIVE_SHA="$CANDIDATE" node tests/live-main-domain.mjs
       - name: Restore previous tested tree if live verification fails
         if: failure() && steps.live.outcome == 'failure'
