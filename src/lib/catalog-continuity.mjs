@@ -20,7 +20,7 @@ export function readMigratedToolValue(key,tool,versions,read,write){
 // Only recognized generated caches are disposable. Keep a single previous static snapshot for rollback.
 export function pruneCatalogCaches(storage,active){
  const keys=Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(k=>typeof k==='string');
- const hosted=keys.filter(k=>/^atlas:catalog:v2\\.1:[a-f0-9]{12}$/.test(k));
+ const hosted=keys.filter(k=>/^atlas:catalog:v2\.1:[a-f0-9]{12}$/.test(k));
  const statics=keys.filter(k=>/^atlas:static-catalog:[a-f0-9]{64}$/.test(k));
  if(active.startsWith('atlas:catalog:')){
   for(const key of hosted)if(key!==active)storage.removeItem(key);

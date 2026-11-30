@@ -5,8 +5,6 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 const sha=/^[a-f0-9]{40}$/;
-const pinFiles={catalog:'src/data/catalog-source.mjs',api:'src/lib/egg-move-source.ts',art:'src/lib/reference-artwork.ts'};
-const pinNames={catalog:'pin',api:'apiPin',art:'artworkPin'};
 const repos={catalog:'PokeAPI/pokeapi',api:'PokeAPI/api-data',art:'PokeAPI/sprites'};
 const origin='https://pokemon-5nj.pages.dev';
 const out='qa-output/maintenance.json';
@@ -128,7 +126,7 @@ async function main(){
    const next=candidate.catalog,csvRows={};for(const k of Object.keys(coverage.csvRows)){const a=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/'+k+'.csv')).toString('utf8')),b=csv((await raw(repos.catalog,next,'data/v2/csv/'+k+'.csv')).toString('utf8'));if(['version_groups','pokedexes','pokedex_version_groups'].includes(k))assert.deepEqual(b,a,'Game/version rule changes need manual review: '+k);csvRows[k]=b.length;}
    provisional.csvRows=csvRows;provisional.previousCatalogPins=[pins.catalog,...previousCatalogPins.filter(p=>p!==pins.catalog)];
   }
-  await writeFile(coverageFile,JSON.stringify(provisional,null,2)+'\\n');
+  await writeFile(coverageFile,JSON.stringify(provisional,null,2)+'\n');
   if(baseline){const after=await snapshot();report.changedCatalogIds=compatibleCatalog(baseline,after);
    const evolutionRows=csv((await raw(repos.catalog,candidate.catalog,'data/v2/csv/pokemon_evolution.csv')).toString('utf8')).length;
    const [normal,shiny]=nextArtTrees||await Promise.all(['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny'].map(dir=>tree(repos.art,candidate.art,dir)));
