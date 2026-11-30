@@ -48,27 +48,7 @@ async function loadRules(catalog:Creature[]){
  const marker=typeof document==='undefined'?null:document.querySelector<HTMLMetaElement>('meta[name="atlas-static-evolution"]');
  if(marker){
   const path=marker.content;
-  if(!new RegExp('^/data/pokemon-evolution-v1-'+pin.slice(0,12)+'-[a-f0-9]{64}\\.json.test(path))throw Error('Invalid static evolution URL');
-  const res=await fetch(path,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});
-  if(!res.ok)throw Error('Static evolution HTTP '+res.status);
-  const bytes=await res.arrayBuffer();if(bytes.byteLength>1000000)throw Error('Evolution snapshot exceeds budget');
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(!path.endsWith('-'+digest+'.json'))throw Error('Static evolution checksum mismatch');
-  const data:unknown=JSON.parse(new TextDecoder().decode(bytes));
-  if(!validEvolutionSnapshot(data))throw Error('Unexpected static evolution schema');
-  const species=new Map(catalog.filter(c=>c.isDefault).map(c=>[c.speciesId,c.name]));
-  if(data.rules.some(r=>species.get(r.targetId)!==r.species))throw Error('Evolution catalog mismatch');
-  return data.rules;
- }
- return normalizeEvolutionRules((await loadEvolutionSource()).tables,catalog);
-}
-export async function evolutionRules(creature:Creature,catalog:Creature[]):Promise<EvolutionRule[]>{
- if(!loaded)loaded=loadRules(catalog).catch(e=>{loaded=undefined;throw e;});
- const rules=await loaded,sid=creature.speciesId??creature.id;
- const children=new Set(catalog.filter(x=>x.isDefault&&x.evolvesFrom===sid).map(x=>x.speciesId));
- return rules.filter(r=>r.targetId===sid||children.has(r.targetId)).map(({targetId,...rule})=>rule);
-}
-).test(path))throw Error('Invalid static evolution URL');
+  if(!new RegExp('^/data/pokemon-evolution-v1-'+pin.slice(0,12)+'-[a-f0-9]{64}\\.json$').test(path))throw Error('Invalid static evolution URL');
   const res=await fetch(path,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});
   if(!res.ok)throw Error('Static evolution HTTP '+res.status);
   const bytes=await res.arrayBuffer();if(bytes.byteLength>1000000)throw Error('Evolution snapshot exceeds budget');
