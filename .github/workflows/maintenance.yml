@@ -1,5 +1,11 @@
 name: Semi-monthly free maintenance
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/maintenance.yml'
+      - 'scripts/semimonthly-maintenance.mjs'
+      - 'tests/maintenance-policy.test.ts'
   schedule:
     - cron: '23 1 1,15 * *'
   workflow_dispatch:
@@ -14,7 +20,36 @@ concurrency:
   group: semi-monthly-maintenance
   cancel-in-progress: false
 jobs:
+  smoke:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Validate maintenance policy tests and real read-only source scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAINTENANCE_LIVE_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node --experimental-strip-types --test tests/maintenance-policy.test.ts
+          node scripts/semimonthly-maintenance.mjs scan
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maintenance-read-only-evidence
+          path: qa-output/maintenance.json
+          if-no-files-found: warn
   inspect:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
@@ -130,7 +165,7 @@ jobs:
           if-no-files-found: warn
   alert:
     needs: [inspect, validate, promote]
-    if: always() && (needs.inspect.result == 'failure' || needs.validate.result == 'failure' || needs.promote.result == 'failure')
+    if: always() && github.event_name != 'pull_request' && (needs.inspect.result == 'failure' || needs.validate.result == 'failure' || needs.promote.result == 'failure')
     runs-on: ubuntu-24.04
     permissions:
       issues: write

@@ -65,7 +65,7 @@ async function main(){
   const manifest=JSON.parse(await txt('docs/route-release-manifest.json'));const {csv,files}=await import('../src/data/catalog-source.mjs');const rights=csv(await txt('docs/ASSET_RIGHTS_REGISTER.csv'));
   assert.ok(previewOnly(manifest,rights),'Formal release rights/domain require explicit maintenance approval; no automatic preview-to-public transition');
   const info=await (await get(origin+'/build-info.json?maintenance='+Date.now())).json();
-  assert.equal(info.commit,report.base,'Live deployment is not the checked-out main revision');assert.equal(info.routeCount,13);assert.equal(info.indexing,false);assert.equal(info.ads,false);
+  const expectedLive=process.env.MAINTENANCE_LIVE_BASE||report.base;assert.match(expectedLive,sha);if(mode==='prepare')assert.equal(expectedLive,report.base,'Cannot override deployment identity for preparation');assert.equal(info.commit,expectedLive,'Live deployment is not the expected main revision');report.liveCommit=info.commit;assert.equal(info.routeCount,13);assert.equal(info.indexing,false);assert.equal(info.ads,false);
   for(const p of [...manifest.routes.map(r=>r.url),'/about/','/contact/','/credits/','/privacy/','/terms/']){
    const response=await get(origin+p);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const html=await response.text();assert.match(html,/<h1\b/);assert.match(html,/noindex/);if(manifest.routes.some(r=>r.url===p)){assert.match(html,/application\/ld\+json/);assert.match(html,/meta name="description"/);assert.match(html,/Critter Slate/);}
   }report.health.pages=18;
@@ -74,7 +74,7 @@ async function main(){
   }
   const pins={};for(const [kind,file] of Object.entries(pinFiles)){const value=(await txt(file)).match(new RegExp('(?:const|let) '+pinNames[kind]+"='([a-f0-9]{40})'"))?.[1];assert.match(value||'',sha);pins[kind]=value;}
   const candidate={};for(const [kind,repo] of Object.entries(repos)){const old=pins[kind],next=await latest(repo,old);report.sources[kind]={repo,old,latest:next,changed:[]};candidate[kind]=old;if(old===next)continue;
-   const license=kind==='art'?'LICENCE.txt':'LICENSE.md';if(kind!=='api'){const [a,b]=await Promise.all([raw(repo,old,license,200000),raw(repo,next,license,200000)]);assert.equal(hash(a),hash(b),'License notice changed: '+kind);}
+   const license=kind==='art'?'LICENCE.txt':kind==='api'?'LICENSE.txt':'LICENSE.md';{const [a,b]=await Promise.all([raw(repo,old,license,200000),raw(repo,next,license,200000)]);assert.equal(hash(a),hash(b),'License notice changed: '+kind);}
    if(kind==='catalog'){
     const keys=[...new Set([...files,'pokemon_evolution','evolution_triggers','items','locations','moves','pokemon_moves','move_names','pokemon_move_methods','generations','regions'])].map(k=>k+'.csv');
     const [a,b]=await Promise.all([tree(repo,old,'data/v2/csv'),tree(repo,next,'data/v2/csv')]);assert.ok(sameCoverage(a,b,keys),'Data source file coverage changed');

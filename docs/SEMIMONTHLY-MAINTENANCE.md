@@ -6,3 +6,5 @@
 - GitHub token pushes do not normally trigger GitHub Actions; this workflow explicitly runs deployment identity, response and hosted artwork tests after push. Cloudflare Git integration must accept bot pushes; verify actual deployment, restore exact prior tree on failure if main is unchanged, verify restoration and report failures in an issue. No forced push.
 - Current preview-only release scope: formal domain, index/ads and asset approvals remain unchanged. Once actual public release is approved, adapt health checks and rights policy to the confirmed public origin and reviewed automatic-update scope; fail closed until then.
 - A workflow run and GitHub notification configuration must be verified; no promise of email delivery. Failure issues are deduplicated; successful unchanged runs only produce artifacts. Dependencies are audited, not automatically force-upgraded; security findings are reviewed.
+
+- Pull requests changing the maintenance workflow run a real read-only upstream/site scan against the exact base deployment and policy tests; they cannot publish.
