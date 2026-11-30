@@ -20,3 +20,9 @@
 .atlas p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:.08em}.atlas p a:hover{text-decoration-thickness:.14em}
 /* The fixed mobile header could obscure a settings control during touch scroll. */
 @media(max-width:660px){.player-header{position:relative;top:auto}.atlas #tool-form select,.atlas #tool-form input:not([type=checkbox]):not([type=radio]),.atlas .quiz-tools button,.atlas .quiz-entry button{min-height:44px}.atlas #tool-form select,.atlas #result button{scroll-margin-block:12px}}
+
+#type-species-panel{min-width:0}.offense-quick[hidden],.fields .field[hidden]{display:none!important}
+
+/* Numeric labels must not lose text contrast to translucent decorative layers. */
+.atlas .creature-art .number{opacity:1;background:var(--element-bg,#fff);color:var(--element-ink,#245e94);border-radius:3px;padding:1px 3px}
+.atlas .creature-art:has(.stat-portrait)::before,.atlas .creature-art:has(.stat-portrait)::after{display:none}
