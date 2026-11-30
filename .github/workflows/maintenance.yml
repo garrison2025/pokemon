@@ -46,7 +46,7 @@ jobs:
           node --experimental-strip-types --test tests/maintenance-policy.test.ts tests/maintenance-coverage.test.ts
           node scripts/semimonthly-maintenance.mjs scan
           git diff --exit-code
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: maintenance-read-only-evidence
@@ -95,7 +95,7 @@ jobs:
           candidate=$(git rev-parse HEAD)
           git push origin HEAD:"refs/heads/maintenance/candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: maintenance-inspection
@@ -161,7 +161,7 @@ jobs:
           restored=$(git rev-parse HEAD)
           GITHUB_SHA="$restored" node scripts/wait-preview.mjs
           node scripts/deployment-evidence.mjs verify https://pokemon-5nj.pages.dev "$restored"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: maintenance-live-evidence

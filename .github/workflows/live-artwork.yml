@@ -35,7 +35,7 @@ jobs:
       - run: node node_modules/playwright/cli.js install --with-deps chromium
       - name: Check actual HTTPS preview and decoded character images
         run: node tests/live-artwork.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: hosted-artwork-evidence
