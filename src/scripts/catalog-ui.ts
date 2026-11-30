@@ -56,7 +56,7 @@ if(hostedPreviewCatalog()&&siteBrand.confirmedOrigin){
   note.append(link,document.createTextNode(' · Saved history stays on this domain. Export or copy important results before switching.'));anchor.after(note);
  }
 }
-if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':optionalHosted?'Basic tools are ready now. Load game data only for species-based features.':'Demo selected or shared demo link. Real data is available on request.';if(mode&&optionalHosted)mode.textContent='Ready · optional Pokémon catalog';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
+if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'First visit only · Choose demo to cancel':optionalHosted?'Basic tools ready · Catalog optional':'Demo mode · Real data available';if(mode&&optionalHosted)mode.textContent='Ready · optional Pokémon catalog';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
 if(staticPath){
  if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
