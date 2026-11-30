@@ -53,6 +53,7 @@ assert.equal(hostedRequests,17);assert.equal(artRequests,0);
 await h.locator('#clear-catalog').click();
 await h.locator('#catalog-mode').filter({hasText:'Demo'}).waitFor();
 await h.goto('https://pokemon-5nj.pages.dev/');
+await h.locator('main[data-tool-ready=true]').waitFor();
 assert.match(await h.locator('#catalog-mode').innerText(),/Demo/);
 assert.equal(hostedRequests,17);
 await hosted.close();

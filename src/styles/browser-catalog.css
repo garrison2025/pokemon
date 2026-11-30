@@ -17,3 +17,18 @@
 
 /* Keep button geometry stable while its event handlers initialize. */
 .player-v6 [data-init-submit]:disabled{cursor:wait;opacity:.8}
+
+/* Stable control geometry across server-rendered, downloading and ready states. */
+.player-v6 .catalog-control-actions{width:132px;min-height:44px;justify-content:flex-end;align-items:center}
+.player-v6 .catalog-control-actions button{width:132px;min-height:44px;max-width:none}
+.player-v6 .catalog-control-copy p{min-height:3em}
+.player-v6 #catalog-disclosure{min-height:32px}
+.player-v6 #creatures{height:270px;max-height:270px;overflow:auto}
+.player-v6 #creature-selection-count{min-height:1.5em}
+@media(max-width:660px){.player-v6 .catalog-control-actions{width:106px;min-width:106px}.player-v6 .catalog-control-actions button{width:106px;max-width:106px}.player-v6 .catalog-control-copy p{min-height:4.2em}.player-v6 #catalog-disclosure{min-height:38px}.player-v6 #quiz-clue-slot .fine{min-height:2.8em}}
+
+/* Reserve ordinary catalog states without clipping readable text. */
+.player-v6 .catalog-control-copy>div{min-width:0;flex:1}
+.player-v6 #catalog-mode{display:block;min-height:2.8em;line-height:1.4}
+.player-v6 #catalog-help{line-height:1.4;min-height:4.2em}
+.player-v6 #catalog-status{min-height:3em}

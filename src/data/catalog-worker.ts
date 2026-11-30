@@ -5,7 +5,7 @@ import localLicense from '../../public/notices/pokeapi-license.txt?raw';
 const scope=globalThis as unknown as {postMessage:(data:unknown)=>void};
 scope.postMessage({kind:'ready'});
 void (async()=>{try{
- const data=await loadCatalog((completed,total)=>scope.postMessage({kind:'progress',completed,total}),{localLicense});
+ const data=await loadCatalog((completed,total)=>scope.postMessage({kind:'progress',completed,total}),{localLicense,browser:true,network:(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection});
  if(!validSnapshot(data))throw Error('Unexpected catalog schema');
  scope.postMessage({kind:'result',text:JSON.stringify(data)});
 }catch(e){scope.postMessage({kind:'error',message:e instanceof Error?e.message:String(e)});}})();

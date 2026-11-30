@@ -1,4 +1,5 @@
 import {coverage} from '../data/catalog-version.mjs';
+import {preconnectCatalogSource} from '../data/catalog-connection';
 import {needsAutoCatalog,requiresCatalogForMode} from '../config/catalog-load-policy.mjs';
 import {knownRealCatalog} from '../data/catalog';
 import {siteBrand} from '../config/site-brand.mjs';
@@ -20,22 +21,22 @@ if(browserCatalog&&form){
   let el=document.getElementById(f.name);
   if(!el&&f.kind==='select'){
    const wrapper=document.createElement('div');wrapper.className='field wide';
-   if(id==='G01')wrapper.dataset.advanced='true';
+   if(id==='G01'){wrapper.dataset.advanced='true';wrapper.hidden=document.querySelector('#advanced-toggle')?.getAttribute('aria-expanded')!=='true';}
    const label=document.createElement('label');label.htmlFor=f.name;label.textContent=f.label;
    const s=document.createElement('select');s.name=f.name;s.id=f.name;wrapper.append(label,s);form.querySelector('.fields')?.prepend(wrapper);el=s;
   }
-  if(el instanceof HTMLSelectElement&&f.options)options(el,f.options,f.value);
+  if(el instanceof HTMLSelectElement&&f.options){options(el,f.options,f.value);if(el.dataset.catalogFilter==='true')el.disabled=false;}
   else if(el instanceof HTMLInputElement&&f.kind==='number'&&f.max!==undefined)el.max=String(f.max);
   else if(el instanceof HTMLTextAreaElement&&f.value!==undefined){el.defaultValue=f.value;el.value=f.value;}
   else if(f.name==='creatures'&&el&&f.options){const legend=el.querySelector('legend');el.replaceChildren();if(legend)el.append(legend);for(const value of f.options){const label=document.createElement('label');label.className='option-chip';const input=document.createElement('input');input.type='checkbox';input.name=f.name;input.value=value;input.defaultChecked=f.value?.split('|').includes(value)||false;const span=document.createElement('span');span.textContent=value;label.append(input,span);el.append(label);}}
  }
  const disclosure=document.querySelector('#catalog-disclosure');
- if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent='Local game data · No official artwork · Review mode';const sourceLink=document.createElement('a');sourceLink.href='/credits/';sourceLink.textContent='Data sources & license ↗';disclosure.append(span,sourceLink);}
+ if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent='Game data source · No official artwork';const sourceLink=document.createElement('a');sourceLink.href='/credits/';sourceLink.textContent='Data details ↗';disclosure.append(span,sourceLink);}
  const fine=document.querySelector('.settings-panel .fine');if(fine)fine.textContent='Game records are loaded locally. Species data and rules are not version-specific unless explicitly noted.';
  const limit=document.querySelector('.guide-panel');if(limit){const para=Array.from(limit.querySelectorAll('p')).find(x=>x.textContent?.includes('Development fixture v0.1.0'));if(para){para.textContent='Local PokéAPI catalog; default and alternate varieties, no official artwork or audio. Calculation rules still require game-version validation. ';const a=document.createElement('a');a.href='/credits/';a.textContent='Data and credits';para.append(a);}}
 }
-if(realCatalog){msg('Game data ready.');const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
-else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
+if(realCatalog){msg('Game data ready.');const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=coverage.defaultSpecies.toLocaleString('en-US')+' species + '+coverage.alternateVarieties+' forms · Pinned data';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
+else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Load real Pokémon data once; reuse it on this device.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
 const hosted=hostedAutoCatalog()&&!staticPath;
@@ -55,7 +56,7 @@ if(hostedPreviewCatalog()&&siteBrand.confirmedOrigin){
   note.append(link,document.createTextNode(' · Saved history stays on this domain. Export or copy important results before switching.'));anchor.after(note);
  }
 }
-if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':optionalHosted?'Basic tools are ready now. Load game data only for species-based features.':'Demo selected or shared demo link. Real data is available on request.';if(mode&&optionalHosted)mode.textContent='Ready · optional Pokémon catalog';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
+if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'First visit only · Choose demo to cancel':optionalHosted?'Basic tools ready · Catalog optional':'Demo mode · Real data available';if(mode&&optionalHosted)mode.textContent='Ready · optional Pokémon catalog';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
 if(staticPath){
  if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
@@ -71,7 +72,7 @@ async function activateCatalog(automatic=false){
  try{
   let text:string;
   if(staticPath){text=await downloadStaticCatalog(staticPath);}
-  else{const {loadBrowserCatalog}=await import('../data/catalog-browser-loader');text=await loadBrowserCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'));}
+  else{preconnectCatalogSource();const {loadBrowserCatalog}=await import('../data/catalog-browser-loader');text=await loadBrowserCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'));}
   if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
   const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
   cleanCatalogCaches();catalogRemove('atlas:demo-choice');

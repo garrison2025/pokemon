@@ -3,7 +3,7 @@ type Progress=(completed:number,total:number)=>void;
 async function mainThreadFallback(progress:Progress){
  const {loadCatalog}=await import('./catalog-source.mjs');
  const {default:localLicense}=await import('../../public/notices/pokeapi-license.txt?raw');
- const snapshot=await loadCatalog(progress,{localLicense});
+ const snapshot=await loadCatalog(progress,{localLicense,browser:true,network:(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection});
  if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');
  return JSON.stringify(snapshot);
 }
