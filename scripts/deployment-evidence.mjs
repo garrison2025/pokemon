@@ -44,6 +44,10 @@ if(mode==='stamp'){
     const html=await r.text();assertHostedIndexPage(info,origin.origin,path,r.headers.get('x-robots-tag'),html);
     assert.equal([...html.matchAll(/<h1\b/gi)].length,1);
     assert.match(html,/\bid=["']tool-form["']/);
+    const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];assert.ok(desc,'Missing live meta description');
+    const decoded=desc.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>'}[x]??String.fromCodePoint(x.startsWith('&#x')?parseInt(x.slice(3,-1),16):parseInt(x.slice(2,-1),10))));
+    assert.ok([...decoded].length<=160,'Live description exceeds budget: '+path);
+    for(const tag of ['property="og:description"','name="twitter:description"'])assert.ok(html.includes('<meta '+tag+' content="'+desc+'"'),'Live social description mismatch: '+path);
     assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics\.com|raw\.githubusercontent\.com\/PokeAPI\/sprites/i);
   });
   if(info?.indexing){for(const path of supportPaths)await check(path,async r=>{assert.equal(r.status,200);assertHostedIndexPage(info,origin.origin,path,r.headers.get('x-robots-tag'),await r.text());});

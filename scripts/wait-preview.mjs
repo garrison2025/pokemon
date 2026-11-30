@@ -9,7 +9,7 @@ const origin=process.env.LIVE_ORIGIN||siteBrand.previewOrigin;
 if(![siteBrand.confirmedOrigin,siteBrand.previewOrigin].includes(origin))throw Error('Unknown live origin');
 const attempts=[];
 let matched=false;
-for(let n=0;n<12;n++){
+for(let n=0;n<20;n++){
  const entry={attempt:n+1,at:new Date().toISOString()};
  try{
   const url=new URL('/build-info.json',origin);url.searchParams.set('_deployment_check',String(Date.now()));
@@ -23,7 +23,7 @@ for(let n=0;n<12;n++){
  }catch(error){entry.error=String(error.message||error);}
  attempts.push(entry);console.log(JSON.stringify(entry));
  if(matched)break;
- if(n<11)await delay(15000);
+ if(n<19)await delay(15000);
 }
 await mkdir('qa-output',{recursive:true});
 await writeFile(origin===siteBrand.confirmedOrigin?'qa-output/deployment-propagation-main.json':'qa-output/deployment-propagation.json',JSON.stringify({origin,expected,matched,attempts},null,2)+'\n');
