@@ -129,7 +129,7 @@ export const guides:Record<string,Guide>={
       "Choose the available clue style: Picture, Silhouette, Text clues or Visual stats. Sound requires matching permitted local or reviewed audio files. Demo mode uses text clues.",
       "Choose an answer or type a guess; punctuation and accent variants of the English name or source identifier are accepted. Reveal the answer and review your score."
     ],
-    "example": "In a picture round, identify the displayed Pokémon; a silhouette round hides image colors and details. Text and visual stat clues show factual attributes, with a record ID when needed to distinguish identical clues.",
+    "example": "In a text round, use type, generation and base-stat clues to narrow the candidates. Visual stats shows an original stat profile, not a silhouette. With matching permitted media, picture or silhouette mode is also available.",
     "qa": [
       [
         "Can I play a picture or silhouette quiz?",
@@ -277,7 +277,7 @@ export const guides:Record<string,Guide>={
     "steps": [
       "Enter base stat manually or choose a variety and stat from the loaded catalog.",
       "Select the standard Gen III–V (0–255 EV) or Gen VI–IX (0–252 EV) formula, HP or non-HP, and nature multiplier. Enter each observation as level, stat, EV or ?.",
-      "Calculate and inspect the highlighted possible IVs, or open the all-six-stat panel for shared nature and optional highest-IV characteristic constraints (Gen IV onward). Use fixed EV for unchanged training, or separate EV per observation when training differs. Nature multiplier stays shared. Use the base stat from your game; the loaded catalog is not a historical stat archive."
+      "Calculate and inspect the highlighted possible IVs, or open the all-six-stat panel for shared nature and optional highest-IV characteristic constraints (Gen IV onward). Use fixed EV for unchanged training, or separate EV per observation when training differs. Nature multiplier stays shared. Use the base stat from your game. Recorded historical base-stat changes for default species can be selected by generation, but the catalog is not a complete historical archive."
     ],
     "example": "At level 100, a neutral non-HP stat with base 49, EV 0 and observed value 134 gives IV 31: 2×49 + 31 + 5 = 134.",
     "qa": [
@@ -301,13 +301,13 @@ export const guides:Record<string,Guide>={
     ]
   },
   "G11": {
-    "title": "Compare Pokémon – Base Stats, Types and Weaknesses",
-    "desc": "Compare two to six Pokémon side by side with six base-stat bars, stat totals, types and weaknesses. Search varieties with real game data or demo mode.",
+    "title": "Compare Pokémon – Stats, Types & Moves",
+    "desc": "Compare 2–6 Pokémon by base stats, types, weaknesses, abilities and recorded moves. Search exact forms and compare side by side.",
     "intro": "Compare Pokémon stats side by side to understand base-stat differences. This comparison tool shows species or variety base stats, not trained stats, win rates or battle outcomes.",
     "steps": [
       "Use the loaded catalog for real species and alternate varieties, or choose demo mode.",
       "Search by name and select two to six creatures; selected entries remain available while searching.",
-      "Calculate to compare six stats, total base stats, typing and ordinary type weaknesses."
+      "Compare six base stats, typing, weaknesses and abilities; load recorded moves or egg moves for a selected version group when needed."
     ],
     "example": "Compare Bulbasaur and Pikachu after loading the catalog to see how their base Speed and defensive attributes differ. The result does not account for EV, IV, level or nature. Copy the comparison link to reopen the same selection in the matching data mode.",
     "qa": [

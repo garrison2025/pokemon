@@ -39,6 +39,7 @@ export function publicSeoGraph(html,route){
  const website={'@type':'WebSite','@id':home+'#website',url:home,name:siteBrand.name,inLanguage:'en'};
  const application={...app,'@id':canonical.href+'#application',url:canonical.href};delete application['@context'];
  const page={'@type':'WebPage','@id':canonical.href+'#webpage',url:canonical.href,name:app.name,description:app.description,inLanguage:'en',isPartOf:{'@id':website['@id']},mainEntity:{'@id':application['@id']}};
+ const reviewed=html.match(/Guide reviewed <time datetime="(\d{4}-\d{2}-\d{2})">/);if(reviewed)page.dateModified=reviewed[1];
  const graph=[website,page,application];
  if(canonical.pathname!=='/'){
   const crumb={'@type':'BreadcrumbList','@id':canonical.href+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:home},{'@type':'ListItem',position:2,name:app.name,item:canonical.href}]};page.breadcrumb={'@id':crumb['@id']};graph.push(crumb);
