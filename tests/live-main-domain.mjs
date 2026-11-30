@@ -25,10 +25,10 @@ try{
   assert.equal(await page.locator('#result .stat-portrait').count(),3);assert.equal(downloads,17);assert.equal(mainNavigations,1,'Cold automatic catalog must not reload HTML');
   await page.goto(origin+'/guess-the-pokemon/');
   assert.equal(await page.getByLabel('Quiz clue style').inputValue(),'Text clues');
-  await page.locator('#tool-form button[type=submit]').click();await page.getByRole('button',{name:'Skip / reveal'}).click();assert.match(await page.locator('.quiz-feedback').textContent(),/Answer:/);
+  await page.locator('#tool-form button[type=submit]').click();await page.locator('.quiz-clue .quiz-stat-visual').waitFor();assert.match(await page.locator('.quiz-clue .quiz-stat-visual').getAttribute('aria-label'),/^Mystery Pokémon base stats:/);await page.getByRole('button',{name:'Skip / reveal'}).click();assert.match(await page.locator('.quiz-feedback').textContent(),/Answer:/);
   await page.goto(origin+'/compare-pokemon/?catalog='+catalogVersion+'&compare=1,25,150');await page.locator('.comparison-chart').waitFor();
   assert.equal(await page.locator('.compare-stat').count(),6);
-  await page.goto(origin+'/contact/');assert.equal(await page.locator('a[href="mailto:'+siteBrand.contactEmail+'"]').count(),1);
+  await page.goto(origin+'/privacy/');assert.match(await page.locator('main').innerText(),/does not include advertising or analytics SDKs/);assert.match(await page.locator('main').innerText(),/child-directed treatment/);await page.goto(origin+'/credits/');assert.match(await page.locator('main').innerText(),/does not|do not claim/);await page.goto(origin+'/contact/');assert.equal(await page.locator('a[href="mailto:'+siteBrand.contactEmail+'"]').count(),1);
   for(const path of ['/','/favorite-pokemon-picker/','/pokemon-name-generator/','/pokemon-wheel/','/guess-the-pokemon/','/pokemon-type-calculator/','/random-pokemon-type-generator/','/pokemon-breeding-calculator/','/pokemon-nature-chart/','/pokemon-iv-calculator/','/compare-pokemon/','/pokemon-go-evolution-calculator/','/daily-pokemon-guess/']){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);if(!isolated)assertHostedIndexPage(info,origin,path,res.headers()['x-robots-tag'],await res.text());else assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);await page.locator('#tool-form').waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,path+' overflow');
   }
