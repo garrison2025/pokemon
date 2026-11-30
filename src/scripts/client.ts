@@ -12,7 +12,7 @@ import {favoritesByType,wheelPool,hatchEstimate,hatchGames,hatchBoostSupported,t
 import {regionalStarterIds,supportsSex,answerMatches,parseSharedIds} from '../lib/tool-gaps';
 import {startRanking,decide,rivalIndex,rankedRows,validRanking,moveRankGroup,type Ranking} from '../lib/favorite-ranking';
 import {allowedTypes,typeFactor,defenseFactor,teamCoverage,offenseCoverage,offenseFactor,specialMoves,type OffensiveAbility,type RuleSet,type Ability} from '../lib/type-rules';
-import {creatures,stats,realCatalog,catalogKey,staticCatalogPath,chooseDemo,demoChosen,catalogRead,catalogWrite,hostedAutoCatalog,acceptsCatalog,knownRealCatalog,toolStorageKey,readToolStorage} from '../data/catalog';
+import {creatures,stats,realCatalog,catalogKey,staticCatalogPath,chooseDemo,demoChosen,catalogWrite,hostedAutoCatalog,acceptsCatalog,knownRealCatalog,toolStorageKey,readToolStorage} from '../data/catalog';
 import {types,multiplier,seeded,random,sample,natures,names,compatibility,ivCandidates,cp} from '../lib/engine';
 const main=document.querySelector<HTMLElement>('main[data-tool]')!;
 const id=main.dataset.tool!;

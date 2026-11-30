@@ -1,7 +1,7 @@
 import {validSnapshot} from './catalog-validation';
 export {validSnapshot} from './catalog-validation';
 import {siteBrand} from '../config/site-brand.mjs';
-import {coverage,pin,catalogVersion,compatibleCatalogKeys} from './catalog-version.mjs';
+import {pin,catalogVersion,compatibleCatalogKeys} from './catalog-version.mjs';
 import {pruneCatalogCaches,readMigratedToolValue} from '../lib/catalog-continuity.mjs';
 import {creatures as fixtures,stats} from './fixtures';
 export {stats};

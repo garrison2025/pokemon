@@ -16,3 +16,5 @@ const search=document.querySelector<HTMLInputElement>('#creature-search');const 
 function filterPicker(){if(!search||!creaturePicker)return;const q=search.value.trim().toLowerCase();const options=Array.from(creaturePicker.querySelectorAll<HTMLInputElement>('input[type=checkbox]'));let shown=0;for(const x of options){const match=x.value.toLowerCase().includes(q);const show=x.checked||(match&&shown<60);x.closest('label')!.hidden=!show;if(show&&!x.checked)shown++;}if(selectionCount)selectionCount.textContent=options.filter(x=>x.checked).length+' selected · search for more';}
 search?.addEventListener('input',filterPicker);creaturePicker?.addEventListener('change',e=>{const x=e.target;if(x instanceof HTMLInputElement&&x.checked&&creaturePicker.querySelectorAll('input:checked').length>6)x.checked=false;filterPicker();});document.querySelector('#tool-form')?.addEventListener('reset',()=>queueMicrotask(filterPicker));filterPicker();queueMicrotask(filterPicker);
 document.addEventListener('atlas:tool-ready',()=>{filterPicker();syncCount();if(adv)setAdvanced(adv.getAttribute('aria-expanded')==='true');});
+
+export {};
