@@ -42,7 +42,7 @@ if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game 
 let loadingCatalog=false;
 if(staticPath){
  if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
- if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · no official artwork':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
+ if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · reviewed media only if supplied':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
  if(load)load.textContent='Load real Pokémon data';
  const note=document.querySelector('.catalog-source-note p');
  if(note)note.textContent=(publicRelease?'This website':'This isolated review build')+' serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Evolution conditions are also served from this origin when requested. The optional GO source still uses an external request. No official artwork or sounds are included.';

@@ -5,7 +5,7 @@ export const routes = [
     "title": "Random Pokémon Generator",
     "description": "Generate one creature or a team with filters, simulated traits, unique picks and a reproducible seed.",
     "group": "Explore",
-    "guide": "Choose a pool, set quantity and generate. Use demo or opt-in game data."
+    "guide": "Choose a pool, set quantity and generate. Wait for the real catalog or choose demo mode."
   },
   {
     "id": "G02",
@@ -37,7 +37,7 @@ export const routes = [
     "title": "Guess the Pokémon",
     "description": "Guess Pokémon from pictures or silhouettes when available, or play with text and visual stat clues.",
     "group": "Play",
-    "guide": "Answer clues, skip or reveal. Image and audio modes are not enabled."
+    "guide": "Choose available clue styles, answer, skip or reveal. Picture and silhouette require matching images; sound requires matching permitted audio."
   },
   {
     "id": "G06",
@@ -85,7 +85,7 @@ export const routes = [
     "title": "Compare Pokémon",
     "description": "Compare two to six creatures by stats and weaknesses.",
     "group": "Calculate",
-    "guide": "Select at least two creatures. Demo values are illustrative; game data is available through local loading."
+    "guide": "Select at least two creatures. Demo values are illustrative; use the loaded real catalog for game data."
   },
   {
     "id": "G12",

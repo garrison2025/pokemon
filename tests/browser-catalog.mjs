@@ -35,7 +35,7 @@ await h.waitForFunction(()=>[...document.querySelectorAll('#result .local-charac
 assert.match(await h.locator('#result .local-character-image').first().getAttribute('src'),/official-artwork\/1\.png$/);
 assert.equal(hostedRequests,18);
 await h.goto('https://pokemon-5nj.pages.dev/guess-the-pokemon/');
-assert.equal(await h.getByLabel('Quiz clue style').inputValue(),'Picture');
+assert.equal(await h.getByLabel('Quiz clue style').inputValue(),'Picture');assert.match(await h.title(),/Picture, Silhouette & Text Quiz/);assert.match(await h.locator('.guide-intro').innerText(),/defaults to pictures/);
 await h.locator('#tool-form button[type=submit]').click();
 await h.locator('.quiz-local-image').waitFor();await h.waitForFunction(()=>{const im=document.querySelector('.quiz-local-image');return im?.complete&&im.naturalWidth>0});
 await h.getByRole('button',{name:'Skip / reveal'}).click();
