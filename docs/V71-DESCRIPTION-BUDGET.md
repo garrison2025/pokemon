@@ -1,0 +1,2 @@
+# V71 meta description optimization
+Owner reported homepage 181/160. Shortened G01, G02 and G06 (all tool descriptions above 160 characters). All 13 remain distinct and at most 160 decoded Unicode characters. Keep title, on-page guides, canonical, index policy, functionality and keyword mapping unchanged. The build audit rejects overlength descriptions or divergent OG/Twitter copy. This is an editorial snippet budget, not a Google ranking requirement or guarantee of exact display.
