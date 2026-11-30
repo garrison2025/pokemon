@@ -1,3 +1,4 @@
+import {siteBrand} from '../src/config/site-brand.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -38,6 +39,6 @@ test('production schema uses canonical origin and visible two-item breadcrumb on
  const path='https://example.test/pokemon-type-calculator/';const out=publicSeoGraph(sample,{canonical:path});
  const data=JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
  assert.deepEqual(data['@graph'].map((x:any)=>x['@type']),['WebSite','WebPage','WebApplication','BreadcrumbList']);
- assert.equal(data['@graph'][1].url,path);assert.equal(data['@graph'][3].itemListElement[1].item,path);assert.match(out,/aria-label="Breadcrumb"/);assert.match(out,/aria-current="page">Type calculator/);
+ assert.equal(data['@graph'][0].name,siteBrand.name);assert.equal(data['@graph'][1].url,path);assert.equal(data['@graph'][3].itemListElement[1].item,path);assert.match(out,/aria-label="Breadcrumb"/);assert.match(out,/aria-current="page">Type calculator/);
  assert.doesNotMatch(publicSeoGraph(sample,{canonical:'https://example.test/'}),/BreadcrumbList/);
 });

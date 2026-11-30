@@ -36,20 +36,20 @@ const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
 const hosted=hostedPreviewCatalog()&&!staticPath;
 const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
-const autoStatic=!!staticPath&&!realCatalog&&!demoChosen();
+const autoStatic=!!staticPath&&!realCatalog&&!demoChosen()&&!sharedDemo;
 const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo;
 if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':'Demo selected or shared demo link. Real data is available on request.';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
 if(staticPath){
  if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
- if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · no official artwork':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
+ if(help)help.textContent=realCatalog?'Versioned same-origin snapshot · reviewed media only if supplied':autoStatic?'Loading real game data automatically from this site.':'Demo selected. Load the same-origin catalog to use real Pokémon.';
  if(load)load.textContent='Load real Pokémon data';
  const note=document.querySelector('.catalog-source-note p');
  if(note)note.textContent=(publicRelease?'This website':'This isolated review build')+' serves a versioned, checksum-verified game-data snapshot from its own origin. The core catalog makes no third-party requests. Evolution conditions are also served from this origin when requested. The optional GO source still uses an external request. No official artwork or sounds are included.';
 }
 async function activateCatalog(automatic=false){
  if(!load||loadingCatalog)return;
- loadingCatalog=true;load.disabled=true;
+ loadingCatalog=true;load.disabled=true;load.textContent='Loading game data…';if(clear)clear.hidden=false;
  msg(staticPath?'Loading verified local snapshot…':'Loading source files…');
  try{
   let text:string;
@@ -59,7 +59,7 @@ async function activateCatalog(automatic=false){
   const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
   catalogRemove('atlas:demo-choice');
   msg(storage==='sessionStorage'?'Game data ready for this tab only. Reloading…':'Game data ready. Reloading…');location.reload();
- }catch(e){msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Retry or choose demo.');}
+ }catch(e){load.textContent='Retry game data';msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Retry or choose demo.');}
  finally{loadingCatalog=false;load.disabled=false;}
 }
 load?.addEventListener('click',()=>void activateCatalog());

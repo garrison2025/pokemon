@@ -62,3 +62,12 @@ export function advanceAdventure(state:AdventureState,pool:string[],choice:'Recr
  else{const success=rng()<Math.min(.9,.45+.1*next.team.length);next.energy--;if(success){next.score+=2;event='Trail challenge cleared · +2 points';}else{next.energy--;event='Trail challenge missed · −2 energy';}}
  next.log.push('Stage '+next.stage+': '+event);next.finished=next.energy<=0||next.stage===6;next.won=next.finished&&next.energy>0&&next.team.length>=2&&next.score>=2;return next;
 }
+
+/** Format exact candidate sets as maximal consecutive runs, without implying excluded values are possible. */
+export function formatIVCandidates(values:readonly number[]):string{
+ const sorted=[...new Set(values)].sort((a,b)=>a-b);if(!sorted.length)return 'None';
+ const runs:string[]=[];let start=sorted[0],end=start;
+ const add=()=>runs.push(start===end?String(start):start+'–'+end);
+ for(const n of sorted.slice(1)){if(n===end+1)end=n;else{add();start=end=n;}}add();
+ return runs.length<=2?runs.join(' or '):runs.slice(0,-1).join(', ')+', or '+runs[runs.length-1];
+}
