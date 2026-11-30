@@ -3,6 +3,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 const ledger=JSON.parse(await readFile('docs/keyword-ledger-v15.json','utf8'));
+const original=JSON.parse(await readFile('docs/keyword-source-metrics-v50.json','utf8'));
+assert.equal(original.rows.length,264);assert.deepEqual(original.rows.map(r=>[r.index,r.keyword,r.id,r.url,r.sourceDecision]),ledger.rows.map(r=>[r.index,r.keyword,r.id,r.url,r.sourceDecision]));assert.equal(original.rows.reduce((n,r)=>n+r.usMonthlySearchVolume,0),519200);
 assert.equal(ledger.rows.length,264);
 assert.equal(new Set(ledger.rows.map(r=>r.keyword.trim().toLowerCase())).size,264);
 const evidence={
@@ -41,7 +43,7 @@ function scope(row){
  if(row.id==='G04'&&k==='pokewheel')return ['partial-intent','Potential navigational/brand intent; do not imply affiliation.'];
  return ['candidate-feature-fit','Feature scope fits the mapped task; publication rights and search intent still require review.'];
 }
-const rows=ledger.rows.map(row=>{const [status,limitation]=scope(row);return {...row,featureScope:status,featureEvidence:evidence[row.id].feature,limitation,liveUSRankVerified:false,indexingApproved:false};});
+const rows=ledger.rows.map(row=>{const [status,limitation]=scope(row);return {...row,sourceMetrics:original.rows[row.index],featureScope:status,featureEvidence:evidence[row.id].feature,limitation,liveUSRankVerified:false,indexingApproved:false};});
 const counts=rows.reduce((m,row)=>(m[row.featureScope]=(m[row.featureScope]??0)+1,m),{});
 await mkdir('qa-output',{recursive:true});
 await writeFile('qa-output/keyword-coverage.json',JSON.stringify({total:rows.length,counts,sourceDecisionCounts:ledger.counts,note:'Static implementation scope + built markup anchors only; no automated semantic equivalence, US SERP/rank or commercial rights certification.',rows},null,2)+'\n');
