@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - run: npm ci --no-audit --no-fund
       - name: Audit locked dependencies (high and critical gate)
         run: node scripts/dependency-audit.mjs
@@ -84,7 +84,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - name: Install isolated pinned browser test runner
@@ -169,7 +169,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - name: Install isolated pinned browser test runner
@@ -200,7 +200,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - name: Record actual live base revision (not the PR revision)
         env:
           EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
