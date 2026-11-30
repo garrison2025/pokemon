@@ -1,0 +1,43 @@
+name: Hosted artwork acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/live-artwork.mjs'
+      - '.github/workflows/live-artwork.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hosted-artwork-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  live-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPECTED_LIVE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Wait for exact hosted build
+        if: github.event_name != 'pull_request'
+        run: node scripts/wait-preview.mjs
+      - name: Install isolated pinned browser runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright" node_modules
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Check actual HTTPS preview and decoded character images
+        run: node tests/live-artwork.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-artwork-evidence
+          path: qa-output/live-artwork.json
+          if-no-files-found: warn
