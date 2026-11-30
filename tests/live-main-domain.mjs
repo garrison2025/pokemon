@@ -22,7 +22,7 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3,null,{timeout:180000});
   assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
   assert.match(await page.locator('#catalog-mode').textContent(),new RegExp(coverage.records.toLocaleString('en-US')));
-  assert.equal(await page.locator('#result .stat-portrait').count(),3);assert.equal(downloads,18);
+  assert.equal(await page.locator('#result .stat-portrait').count(),3);assert.equal(downloads,17);
   await page.goto(origin+'/guess-the-pokemon/');
   assert.equal(await page.getByLabel('Quiz clue style').inputValue(),'Text clues');
   await page.locator('#tool-form button[type=submit]').click();await page.getByRole('button',{name:'Skip / reveal'}).click();assert.match(await page.locator('.quiz-feedback').textContent(),/Answer:/);
@@ -32,7 +32,7 @@ try{
   for(const path of ['/','/favorite-pokemon-picker/','/pokemon-name-generator/','/pokemon-wheel/','/guess-the-pokemon/','/pokemon-type-calculator/','/random-pokemon-type-generator/','/pokemon-breeding-calculator/','/pokemon-nature-chart/','/pokemon-iv-calculator/','/compare-pokemon/','/pokemon-go-evolution-calculator/','/daily-pokemon-guess/']){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);if(!isolated)assertHostedIndexPage(info,origin,path,res.headers()['x-robots-tag'],await res.text());else assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);await page.locator('#tool-form').waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,path+' overflow');
   }
-  assert.equal(downloads,18);assert.deepEqual(art,[]);assert.deepEqual(errors,[]);
+  assert.equal(downloads,17);assert.deepEqual(art,[]);assert.deepEqual(errors,[]);
   results.push({width,routes:13,autoCatalog:true,records:coverage.records,catalogRequests:downloads,externalArtworkRequests:art.length,statVisuals:true,textQuiz:true,comparison:true,contact:true,pass:true});await ctx.close();
  }
 }finally{await browser.close();await mkdir('qa-output',{recursive:true});await writeFile(isolated?'qa-output/main-domain-candidate-browser.json':'qa-output/main-domain-browser.json',JSON.stringify({origin,isolated,commit:expected,results},null,2)+'\n');console.log(JSON.stringify({origin,isolated,commit:expected,results}));}
