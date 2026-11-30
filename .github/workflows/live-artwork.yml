@@ -1,10 +1,5 @@
-name: Hosted artwork acceptance
+name: Hosted legacy domain acceptance
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'tests/live-artwork.mjs'
-      - '.github/workflows/live-artwork.yml'
   push:
     branches: [main]
   workflow_dispatch:
@@ -33,7 +28,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
           ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
       - run: node node_modules/playwright/cli.js install --with-deps chromium
-      - name: Check actual HTTPS preview and decoded character images
+      - name: Check actual HTTPS legacy preview, migration link and zero external artwork
         run: node tests/live-artwork.mjs
       - uses: actions/upload-artifact@v4
         if: always()
