@@ -1,4 +1,5 @@
 import {coverage} from '../data/catalog-version.mjs';
+import {preconnectCatalogSource} from '../data/catalog-connection';
 import {needsAutoCatalog,requiresCatalogForMode} from '../config/catalog-load-policy.mjs';
 import {knownRealCatalog} from '../data/catalog';
 import {siteBrand} from '../config/site-brand.mjs';
@@ -71,7 +72,7 @@ async function activateCatalog(automatic=false){
  try{
   let text:string;
   if(staticPath){text=await downloadStaticCatalog(staticPath);}
-  else{const {loadBrowserCatalog}=await import('../data/catalog-browser-loader');text=await loadBrowserCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'));}
+  else{preconnectCatalogSource();const {loadBrowserCatalog}=await import('../data/catalog-browser-loader');text=await loadBrowserCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'));}
   if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
   const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
   cleanCatalogCaches();catalogRemove('atlas:demo-choice');

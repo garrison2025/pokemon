@@ -1,5 +1,6 @@
 import './tool-shell';
 import './workspace-ui';
+import {preconnectCatalogSource} from '../data/catalog-connection';
 // Initial hosted hydration without a second HTML navigation. Do not import
 // catalog.ts until the catalog (or explicit demo choice) is available.
 import {siteBrand} from '../config/site-brand.mjs';
@@ -15,6 +16,7 @@ const hosted=location.origin===siteBrand.confirmedOrigin||location.origin===site
 const cold=hosted&&!document.querySelector('meta[name="atlas-static-catalog"]')&&!read(key)&&read('atlas:demo-choice')!=='true'&&shared!=='fixture-v1'&&needsAutoCatalog(id,shared===catalogVersion||shared!==null&&compatibleCatalogKeys.includes(shared));
 async function start(){
  if(cold){
+  preconnectCatalogSource();
   const form=document.querySelector<HTMLFormElement>('#tool-form'),load=document.querySelector<HTMLButtonElement>('#load-catalog'),demo=document.querySelector<HTMLButtonElement>('#clear-catalog'),status=document.querySelector<HTMLElement>('#catalog-status'),mode=document.querySelector<HTMLElement>('#catalog-mode'),help=document.querySelector<HTMLElement>('#catalog-help');
   const abort=new AbortController();let optedOut=false;const msg=(s:string)=>{if(status)status.textContent=s;};
   const block=(e:Event)=>{e.preventDefault();e.stopImmediatePropagation();msg('Real game data is preparing. You can choose demo or wait for the real catalog.');};

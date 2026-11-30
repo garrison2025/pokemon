@@ -14,6 +14,15 @@ const base='https://raw.githubusercontent.com/PokeAPI/pokeapi/'+pin+'/';
 const assert={ok(v,m='Invalid source data'){if(!v)throw Error(m)},equal(a,b,m='Unexpected source value'){if(a!==b)throw Error(m)},deepEqual(a,b,m='Unexpected source values'){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m)}};
 async function hash(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
 export const files=['pokemon','pokemon_species','pokemon_species_names','pokemon_stats','pokemon_types','pokemon_abilities','abilities','types','pokemon_forms','pokemon_form_names','pokemon_egg_groups','egg_groups','pokedexes','pokemon_dex_numbers','pokedex_version_groups','version_groups','pokemon_stats_past'];
+// Browser download scheduling is separate from canonical file/manifest ordering.
+// Prioritize the largest source tables so they cannot become a late serial tail.
+const largeTables=['pokemon_species_names','pokemon_form_names','pokemon_stats','pokemon_dex_numbers','pokemon_forms','pokemon_species','pokemon','pokemon_abilities','pokemon_types'];
+export function catalogDownloadPlan(network, browser=false){
+ if(!browser)return {order:[...files],concurrency:4};
+ const constrained=network?.saveData===true||['slow-2g','2g'].includes(network?.effectiveType);
+ const order=[...largeTables,...files.filter(file=>!largeTables.includes(file))];
+ return {order,concurrency:constrained?3:6};
+}
 export function csv(text){
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=ch;}
@@ -24,11 +33,13 @@ export function csv(text){
 export async function loadCatalog(onProgress=()=>{},options={}){
 const tables={},manifest={};
 let completed=0;
-// A rolling four-worker queue avoids waiting for the slowest file in each batch.
-const downloaded=await mapBounded(files,4,async file=>{
+// A bounded rolling queue, large tables first in browsers, avoids serial tails.
+const plan=catalogDownloadPlan(options.network,options.browser===true);
+const downloaded=await mapBounded(plan.order,plan.concurrency,async file=>{
  const url=base+'data/v2/csv/'+file+'.csv';const response=await fetchPinnedSource(url);assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));const entry={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);return {file,data,entry};
 });
-for(const {file,data,entry} of downloaded){tables[file]=data;manifest[file]=entry;}
+const byFile=new Map(downloaded.map(row=>[row.file,row]));
+for(const file of files){const {data,entry}=byFile.get(file);tables[file]=data;manifest[file]=entry;}
 let license=options.localLicense;
 if(license===undefined){const response=await fetchPinnedSource(base+'LICENSE.md');assert.ok(response.ok);license=await response.text();}
 assert.ok(typeof license==='string'&&license.includes('Pokémon character names are trademarks'));manifest.license={url:base+'LICENSE.md',sha256:await hash(new TextEncoder().encode(license))};
