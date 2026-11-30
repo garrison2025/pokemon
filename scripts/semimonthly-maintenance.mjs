@@ -82,7 +82,19 @@ async function main(){
    const response=await get('https://pogoapi.net/api/v1/'+name);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length<=4000000,'GO source too large');const data=JSON.parse(bytes);assert.ok(Array.isArray(data)&&data.length>0,'GO source empty');report.health[name]={rows:data.length,sha256:hash(bytes)};
   }
   const pins={};for(const [kind,file] of Object.entries(pinFiles)){const value=(await txt(file)).match(new RegExp('(?:const|let) '+pinNames[kind]+"='([a-f0-9]{40})'"))?.[1];assert.match(value||'',sha);pins[kind]=value;}
-  const coverage=JSON.parse(await txt(coverageFile));let nextArtTrees=null;const candidate={};for(const [kind,repo] of Object.entries(repos)){const old=pins[kind],next=await latest(repo,old);report.sources[kind]={repo,old,latest:next,changed:[]};candidate[kind]=old;if(old===next)continue;
+  const coverage=JSON.parse(await txt(coverageFile));
+  // Check the actual pinned resources even when upstream HEAD has not changed.
+  const checkedSnapshot=await snapshot();
+  const oldEvolution=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/pokemon_evolution.csv')).toString('utf8'));
+  assert.equal(new Set(oldEvolution.map(r=>r.id)).size,oldEvolution.length,'Duplicate pinned evolution IDs');
+  const oldArtTrees=await Promise.all(['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny'].map(dir=>tree(repos.art,pins.art,dir)));
+  const observed=coverageFrom(checkedSnapshot,oldEvolution.length,...oldArtTrees);
+  assert.deepEqual(observed,coverage,'Pinned data coverage differs from recorded baseline');
+  for(const id of [1,25,150]){const form=JSON.parse(await raw(repos.api,pins.api,'data/api/v2/pokemon/'+id+'/index.json',4000000));assert.equal(form.id,id);assert.ok(Array.isArray(form.moves),'Pinned form moves unavailable');
+   for(const dir of ['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny']){const bytes=await raw(repos.art,pins.art,dir+'/'+id+'.png',4000000);assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a','Invalid pinned reference PNG');}
+  }
+  report.health.pinned={records:observed.records,defaultSpecies:observed.defaultSpecies,alternateVarieties:observed.alternateVarieties,evolutionRules:observed.evolutionRules,normalMissing:observed.normalMissing,shinyMissing:observed.shinyMissing,pngSignatureSamples:6,apiFormSamples:3};
+  let nextArtTrees=null;const candidate={};for(const [kind,repo] of Object.entries(repos)){const old=pins[kind],next=await latest(repo,old);report.sources[kind]={repo,old,latest:next,changed:[]};candidate[kind]=old;if(old===next)continue;
    const license=kind==='art'?'LICENCE.txt':kind==='api'?'LICENSE.txt':'LICENSE.md';{const [a,b]=await Promise.all([raw(repo,old,license,200000),raw(repo,next,license,200000)]);assert.equal(hash(a),hash(b),'License notice changed: '+kind);}
    if(kind==='catalog'){
     const keys=[...new Set([...files,'pokemon_evolution','evolution_triggers','items','locations','moves','pokemon_moves','move_names','pokemon_move_methods','generations','regions'])].map(k=>k+'.csv');
@@ -108,7 +120,7 @@ async function main(){
   report.changes=updates;
   if(!updates.length){report.status='unchanged';return;}
   if(mode==='scan'){report.status='candidate-detected';return;}
-  const baseline=updates.some(u=>u.kind==='catalog'||u.kind==='art')?await snapshot():null;
+  const baseline=updates.some(u=>u.kind==='catalog'||u.kind==='art')?checkedSnapshot:null;
   // New row counts are obtained from the exact candidate CSVs; semantic version and generation changes remain blocked.
   if(updates.some(u=>u.kind==='catalog')){
    const next=candidate.catalog;const csvRows={};for(const k of Object.keys(coverage.csvRows)){const a=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/'+k+'.csv')).toString('utf8')),b=csv((await raw(repos.catalog,next,'data/v2/csv/'+k+'.csv')).toString('utf8'));if(['version_groups','pokedexes','pokedex_version_groups'].includes(k))assert.deepEqual(b,a,'Game/version rule changes need manual review: '+k);csvRows[k]=b.length;}
