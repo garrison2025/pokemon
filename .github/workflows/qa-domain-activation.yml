@@ -1,0 +1,31 @@
+name: One-time custom domain connectivity check
+on:
+  push:
+    branches: [qa/domain-activation-v65]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check DNS, HTTPS, deployment identity and mail DNS
+        run: |
+          for host in critterslate.com www.critterslate.com pokemon-5nj.pages.dev; do
+            echo "HOST=$host"
+            for type in A AAAA CNAME NS MX; do
+              echo "DNS $type"
+              dig +time=3 +tries=1 +short "$host" "$type" || true
+            done
+            for path in /build-info.json /robots.txt /; do
+              echo "HTTPS https://$host$path"
+              curl -sS --connect-timeout 8 --max-time 15 -D /tmp/domain-headers -o /tmp/domain-body "https://$host$path" && {
+                grep -Ei '^(HTTP/|location:|x-robots-tag:|content-type:|server:)' /tmp/domain-headers || true
+                case "$path" in
+                  /build-info.json|/robots.txt) head -c 1500 /tmp/domain-body; echo ;;
+                  /) grep -o -m1 '<title>[^<]*</title>' /tmp/domain-body | head -c 300; echo ;;
+                esac
+              } || true
+            done
+          done
+          echo 'Email DNS is not proof of mailbox delivery.'
