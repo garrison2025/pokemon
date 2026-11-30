@@ -1,4 +1,5 @@
 import './tool-shell';
+import './workspace-ui';
 // Initial hosted hydration without a second HTML navigation. Do not import
 // catalog.ts until the catalog (or explicit demo choice) is available.
 import {siteBrand} from '../config/site-brand.mjs';
@@ -31,7 +32,8 @@ async function start(){
   }finally{form?.removeEventListener('submit',block,true);demo?.removeEventListener('click',choose);if(load){load.disabled=false;load.textContent='Load real Pokémon data';}}
  }
  await import('./client');
- await import('./workspace-ui');
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-init-submit]'))button.disabled=false;
+ if(main)main.dataset.toolReady='true';
  document.dispatchEvent(new Event('atlas:tool-ready'));
 }
 void start().catch(e=>{console.error('Tool initialization failed',e);const status=document.querySelector('#catalog-status');if(status)status.textContent='Tool could not start. Reload this page to retry.';});

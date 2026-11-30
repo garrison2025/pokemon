@@ -16,6 +16,7 @@ try{
  assert.equal(info.indexing,true);assert.equal(info.ads,false);
  const headers=await read('_headers');const rules=headers.split(/\r?\n\r?\n/);
  const global=rules.find(x=>x.startsWith('/*\n'));assert.ok(global);assert.doesNotMatch(global,/X-Robots-Tag/);assert.match(global,/Content-Security-Policy/);
+ assert.equal(rules.filter(x=>x.startsWith('/build-info.json\n')).length,1);assert.match(rules.find(x=>x.startsWith('/build-info.json\n')), /Cache-Control: no-store/);
  for(const rule of ['https://:project.pages.dev/*','https://:version.:project.pages.dev/*','https://www.critterslate.com/*','/build-info.json','/404.html','/notices/*']){
   const block=rules.find(x=>x.startsWith(rule+'\n'));assert.ok(block,'Missing noindex rule '+rule);assert.match(block,/X-Robots-Tag: noindex, nofollow/);
  }
