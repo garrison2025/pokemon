@@ -1,0 +1,14 @@
+---
+import {allowedTypes,defenseFactor} from '../lib/type-rules';
+import {palette} from '../lib/type-palette';
+const factors=allowedTypes('Gen IX').map(t=>({t,m:defenseFactor(t,['Water'],'Gen IX','None','None',false)}));
+const groups=[
+ {label:'Weak',cls:'weak',rows:factors.filter(x=>x.m>1)},
+ {label:'Reduced damage',cls:'resist',rows:factors.filter(x=>x.m>0&&x.m<1)},
+ {label:'Immune',cls:'immune',rows:factors.filter(x=>x.m===0)},
+ {label:'Neutral',cls:'neutral',rows:factors.filter(x=>x.m===1)}
+];
+---
+<p class="battle-rule-label">Gen IX · Incoming ordinary damaging moves</p>
+<div class="matchup-summary">{groups.map(g=><section class={'matchup-group '+g.cls}><h3>{g.label} · {g.rows.length}</h3><div class="matchup-tags">{g.rows.length?g.rows.map(x=><span class="type-chip" style={palette[x.t]?'--element-bg:'+palette[x.t][0]+';--element-ink:'+palette[x.t][1]:undefined}>{x.t} {x.m}×</span>):<span class="muted">None</span>}</div></section>)}</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable result table: Attacking type"><table aria-label="Results by Attacking type"><thead><tr><th scope="col">Attacking type</th><th scope="col">Multiplier</th></tr></thead><tbody>{factors.map(x=><tr><td>{x.t}</td><td class={x.m===0?'factor-immune':x.m>1?'factor-weak':x.m<1?'factor-resist':'factor-neutral'}>{x.m}×</td></tr>)}</tbody></table></div>
