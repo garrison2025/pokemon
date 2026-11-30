@@ -5,6 +5,7 @@ export const paths=["/","/favorite-pokemon-picker/","/pokemon-name-generator/","
 const root=resolve('dist');
 const report={schema:1,kind:'static build budget; not real user metrics',routes:[],assets:[],limits:{routeHtmlGzip:40960,allJsCssGzip:256000},brokenLinks:[]};
 const headers=await readFile(join(root,'_headers'),'utf8');
+if(!headers.includes('/_astro/*\n  Cache-Control: public, max-age=31536000, immutable')||!headers.includes('/build-info.json\n  Cache-Control: no-store'))throw Error('Missing fingerprinted asset or deployment identity cache policy');
 if(!headers.includes('X-Robots-Tag: noindex, nofollow')||!headers.includes("script-src 'self'")||!headers.includes("frame-ancestors 'none'"))throw Error('Missing preview protection headers');
 const robots=await readFile(join(root,'robots.txt'),'utf8');if(/Sitemap:/i.test(robots))throw Error('Preview must not advertise an indexable sitemap');
 async function exists(p){try{return (await stat(p)).isFile()}catch{return false}}

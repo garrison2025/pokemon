@@ -17,9 +17,9 @@ try{
     await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==host&&['http:','https:'].includes(u.protocol)){external.push(u.origin);return route.abort();}return route.continue();});
     for(const path of paths){
      const r=await page.goto(host+path);assert.equal(r.status(),200,name+' '+path);
-     await page.locator('h1').waitFor({state:'visible'});assert.equal(await page.locator('h1').count(),1);assert.ok(await page.locator('#tool-form').isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),name+' '+width+' overflow '+path);
+     await page.locator('h1').waitFor({state:'visible'});assert.equal(await page.locator('h1').count(),1);await page.locator('main[data-tool-ready=true]').waitFor();assert.ok(await page.locator('#tool-form').isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),name+' '+width+' overflow '+path);
     }
-    await page.goto(host+'/pokemon-nature-chart/');await page.context().setOffline(true);await page.locator('#search').fill('Bold');await page.locator('#tool-form button[type=submit]').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#result').innerText(),/Bold/);
+    await page.goto(host+'/pokemon-nature-chart/');await page.locator('main[data-tool-ready=true]').waitFor();await page.context().setOffline(true);await page.locator('#search').fill('Bold');await page.locator('#tool-form button[type=submit]').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#result').innerText(),/Bold/);
     await page.context().setOffline(false);assert.deepEqual(errors,[],name+' '+width+' page errors');assert.deepEqual(external,[],name+' unsolicited requests');
     rows.push({browser:name,width,routeCount:paths.length,offlineKeyboardNature:true,unsolicitedExternalRequests:0,pass:true});await page.close();
    }

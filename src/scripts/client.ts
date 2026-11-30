@@ -12,7 +12,7 @@ import {favoritesByType,wheelPool,hatchEstimate,hatchGames,hatchBoostSupported,t
 import {regionalStarterIds,supportsSex,answerMatches,parseSharedIds} from '../lib/tool-gaps';
 import {startRanking,decide,rivalIndex,rankedRows,validRanking,moveRankGroup,type Ranking} from '../lib/favorite-ranking';
 import {allowedTypes,typeFactor,defenseFactor,teamCoverage,offenseCoverage,offenseFactor,specialMoves,type OffensiveAbility,type RuleSet,type Ability} from '../lib/type-rules';
-import {creatures,stats,realCatalog,catalogKey,staticCatalogPath,chooseDemo,demoChosen,catalogRead,catalogWrite,hostedAutoCatalog,acceptsCatalog,knownRealCatalog,toolStorageKey,readToolStorage} from '../data/catalog';
+import {creatures,stats,realCatalog,catalogKey,staticCatalogPath,chooseDemo,demoChosen,catalogWrite,hostedAutoCatalog,acceptsCatalog,knownRealCatalog,toolStorageKey,readToolStorage} from '../data/catalog';
 import {types,multiplier,seeded,random,sample,natures,names,compatibility,ivCandidates,cp} from '../lib/engine';
 const main=document.querySelector<HTMLElement>('main[data-tool]')!;
 const id=main.dataset.tool!;
@@ -338,8 +338,6 @@ form.addEventListener('submit',e=>{e.preventDefault();try{run()}catch(e){msg(e i
 form.addEventListener('reset',()=>{epoch++;cancelQuiz();clear();locked.clear();drawn=[];drawSignature='';drawCatalog=catalogKey;rerollSerial=0;animatedSlot=-2;drawShiny=false;traitSeeds.clear();adventureState=adventureStart();adventureSerial=0;wheelItems=[];lastWheelInput='';quickPreferenceTest=false;ranking=undefined;shortlist=undefined;selectedIds=[];shortlistCursor=0;favoritePoolSettings=undefined;favoriteSnapshots=[];favoriteRedo=[];if(id==='G02')stopFavoriteAutoResume();write(favoriteKey,'');msg('Reset.');});
 document.querySelector('#copy')?.addEventListener('click',()=>copy(output));
 document.querySelector('#clear')?.addEventListener('click',()=>{logs=[];write(key,'[]');historyRender()});
-if(read('atlas:theme')==='dark')document.documentElement.classList.add('dark');
-document.querySelector('#theme-toggle')?.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');write('atlas:theme',dark?'dark':'light')});
 if(id==='G01'){const q=new URLSearchParams(location.search);for(const name of ['count','minBST','maxBST','dexVersion','generation','type','forms','originRegion','speciesSearch','secondType','abilitySearch','stage','rarity','sexFilter','starterFilter','assignedNature','abilityMode','shinyMode','shinyOdds','uniqueSpecies','seed','unique','shiny']){const f=form.elements.namedItem(name);const v=q.get(name);if(v!==null&&v.length<=200&&(f instanceof HTMLInputElement||f instanceof HTMLSelectElement)){if(f instanceof HTMLInputElement&&f.type==='checkbox')f.checked=v==='on';else if(f instanceof HTMLSelectElement){if(Array.from(f.options).some(o=>o.value===v))f.value=v;}else f.value=v;}}try{
  const team=q.get('team');
  if(q.has('team')){

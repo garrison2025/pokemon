@@ -44,7 +44,8 @@ export function indexHeaders(headers){
  assert.equal([...headers.matchAll(line)].length,1);
  // Absolute host patterns are a documented Cloudflare Pages static _headers feature.
  const legacy='https://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n';
- return headers.replace(line,'')+'\n'+legacy+'\n/build-info.json\n  X-Robots-Tag: noindex, nofollow\n\n/notices/*\n  X-Robots-Tag: noindex, nofollow\n\n/404.html\n  X-Robots-Tag: noindex, nofollow\n\nhttps://www.critterslate.com/*\n  X-Robots-Tag: noindex, nofollow\n';
+ const cleaned=headers.replace(line,'').replace('/build-info.json\n  Cache-Control: no-store','/build-info.json\n  Cache-Control: no-store\n  X-Robots-Tag: noindex, nofollow');
+ return cleaned+'\n'+legacy+'\n/notices/*\n  X-Robots-Tag: noindex, nofollow\n\n/404.html\n  X-Robots-Tag: noindex, nofollow\n\nhttps://www.critterslate.com/*\n  X-Robots-Tag: noindex, nofollow\n';
 }
 export async function assembleHostedIndex(root){
  assert.equal(indexPolicy.origin,siteBrand.confirmedOrigin);assert.equal(toolPaths.length,13);assert.equal(new Set(indexPaths).size,18);
