@@ -1,4 +1,5 @@
 import {coverage,pin} from './catalog-version.mjs';
+import {fetchPinnedSource} from './pinned-source-fetch.mjs';
 export {pin};
 // Stable output order with bounded concurrency; stop scheduling after a failure.
 export async function mapBounded(items,limit,worker){
@@ -20,15 +21,17 @@ export function csv(text){
  if(quoted)throw Error('Unclosed CSV quote');if(row.length||field){row.push(field.replace(/\r$/,''));rows.push(row);}
  const header=rows.shift();return rows.filter(r=>r.some(Boolean)).map(r=>{assert.equal(r.length,header.length,'Malformed CSV row');return Object.fromEntries(header.map((h,i)=>[h,r[i]]));});
 }
-export async function loadCatalog(onProgress=()=>{}){
+export async function loadCatalog(onProgress=()=>{},options={}){
 const tables={},manifest={};
 let completed=0;
 // A rolling four-worker queue avoids waiting for the slowest file in each batch.
 const downloaded=await mapBounded(files,4,async file=>{
- const url=base+'data/v2/csv/'+file+'.csv';const response=await fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));const entry={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);return {file,data,entry};
+ const url=base+'data/v2/csv/'+file+'.csv';const response=await fetchPinnedSource(url);assert.ok(response.ok,file+' '+response.status);const bytes=await response.arrayBuffer();const data=csv(new TextDecoder().decode(bytes));const entry={url,sha256:await hash(bytes),rows:data.length};onProgress(++completed,files.length+1);return {file,data,entry};
 });
 for(const {file,data,entry} of downloaded){tables[file]=data;manifest[file]=entry;}
-const licenceResponse=await fetch(base+'LICENSE.md',{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});assert.ok(licenceResponse.ok);const license=await licenceResponse.text();assert.ok(license.includes('Pokémon character names are trademarks'));manifest.license={url:base+'LICENSE.md',sha256:await hash(new TextEncoder().encode(license))};
+let license=options.localLicense;
+if(license===undefined){const response=await fetchPinnedSource(base+'LICENSE.md');assert.ok(response.ok);license=await response.text();}
+assert.ok(typeof license==='string'&&license.includes('Pokémon character names are trademarks'));manifest.license={url:base+'LICENSE.md',sha256:await hash(new TextEncoder().encode(license))};
 onProgress(++completed,files.length+1);
 const byId=rows=>new Map(rows.map(r=>[Number(r.id),r]));
 const group=(rows,key)=>{const map=new Map();for(const row of rows){const id=Number(row[key]);if(!map.has(id))map.set(id,[]);map.get(id).push(row);}return map};

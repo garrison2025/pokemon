@@ -68,7 +68,7 @@ async function activateCatalog(automatic=false){
  try{
   let text:string;
   if(staticPath){text=await downloadStaticCatalog(staticPath);}
-  else{const {loadCatalog}=await import('../data/catalog-source.mjs');const snapshot=await loadCatalog((n,total)=>msg('Downloaded '+n+' of '+total+' source files…'));if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');text=JSON.stringify(snapshot);}
+  else{const {loadCatalog}=await import('../data/catalog-source.mjs');const {default:localLicense}=await import('../../public/notices/pokeapi-license.txt?raw');const snapshot=await loadCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'),{localLicense});if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');text=JSON.stringify(snapshot);}
   if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
   const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
   cleanCatalogCaches();catalogRemove('atlas:demo-choice');

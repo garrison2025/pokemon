@@ -139,6 +139,7 @@ async function main(){
   for(const k of Object.keys(repos))assert.match(pins[k],sha);assert.ok(Array.isArray(previousCatalogPins)&&previousCatalogPins.every(p=>sha.test(p)));
   // Check the actual pinned resources even when upstream HEAD has not changed.
   const checkedSnapshot=await snapshot();
+  assert.equal(await txt('public/notices/pokeapi-license.txt'),checkedSnapshot.license,'Local license notice must exactly match pinned upstream license');
   const oldEvolution=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/pokemon_evolution.csv')).toString('utf8'));
   assert.equal(new Set(oldEvolution.map(r=>r.id)).size,oldEvolution.length,'Duplicate pinned evolution IDs');
   const observed=coverageFrom(checkedSnapshot,oldEvolution.length);

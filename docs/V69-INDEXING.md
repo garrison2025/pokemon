@@ -8,3 +8,5 @@ Owner explicitly instructed changing noindex to index for the existing hosted si
 - Index eligibility is not actual Google/Bing indexing, ranking or AI citation. Submit https://critterslate.com/sitemap.xml in verified Search Console and Bing after live checks. No fake verification credentials.
 
 Reconciled after PR #74 (d1334ac): keep active catalog/API only maintenance, preserve the archival artwork pin without fetching images, retain live CSP safety check. Scheduled promotion checks explicit index state and both origins; PR scan may examine the still-noindex base. No parallel release branch may overwrite the merged maintenance work.
+
+V72 status clarification: actual hosted indexing is controlled by src/config/index-policy.mjs; docs/route-release-manifest.json governs separately gated static-data redistribution and commercial releases only. A pending manifest must never be read as noindex for the currently indexed hosted reference site. V71 main 0774e0c live verification passed on retry (run 46398810193); no rights flags changed.
