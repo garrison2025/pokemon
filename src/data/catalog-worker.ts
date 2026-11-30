@@ -1,5 +1,5 @@
 import {loadCatalog} from './catalog-source.mjs';
-import {validSnapshot} from './catalog';
+import {validSnapshot} from './catalog-validation';
 import localLicense from '../../public/notices/pokeapi-license.txt?raw';
 // This module runs in a dedicated browser worker. Only progress and the serialized result cross the boundary.
 const scope=globalThis as unknown as {postMessage:(data:unknown)=>void};

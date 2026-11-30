@@ -1,3 +1,5 @@
+import {validSnapshot} from './catalog-validation';
+export {validSnapshot} from './catalog-validation';
 import {siteBrand} from '../config/site-brand.mjs';
 import {coverage,pin,catalogVersion,compatibleCatalogKeys} from './catalog-version.mjs';
 import {pruneCatalogCaches,readMigratedToolValue} from '../lib/catalog-continuity.mjs';
@@ -35,8 +37,6 @@ export async function downloadStaticCatalog(path:string){
  if(!validSnapshot(JSON.parse(text)))throw Error('Unexpected static catalog schema');
  return text;
 }
-const knownTypes=new Set(['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel','Fairy']);
-export function validSnapshot(x:unknown):x is LocalCatalog{if(!x||typeof x!=='object')return false;const v=x as LocalCatalog;if(v.schema!==2||v.pin!==pin||!Array.isArray(v.records)||v.records.length!==coverage.records)return false;return new Set(v.records.map(r=>r?.id)).size===coverage.records&&v.records.filter(r=>r?.isDefault===true).length===coverage.defaultSpecies&&v.records.every(r=>r&&Number.isInteger(r.id)&&r.id>0&&typeof r.name==='string'&&r.name.length<=200&&Number.isInteger(r.generation)&&r.generation>=1&&r.generation<=9&&Array.isArray(r.types)&&r.types.length>=1&&r.types.length<=2&&new Set(r.types).size===r.types.length&&r.types.every(t=>knownTypes.has(t))&&Array.isArray(r.stats)&&r.stats.length===6&&r.stats.every(n=>Number.isInteger(n)&&n>=1&&n<=255)&&typeof r.stage==='string'&&typeof r.rarity==='string'&&typeof r.ability==='string'&&Array.isArray(r.abilities)&&r.abilities.every(a=>a&&typeof a.name==='string'&&typeof a.hidden==='boolean')&&Array.isArray(r.eggGroups)&&r.eggGroups.every(e=>typeof e==='string')&&typeof r.isDefault==='boolean'&&typeof r.category==='string'&&Array.isArray(r.dexVersions)&&r.dexVersions.every(v=>typeof v==='string'&&/^[a-z0-9-]+$/.test(v))&&Array.isArray(r.pastStats)&&r.pastStats.every(p=>p&&Number.isInteger(p.through)&&p.through>=2&&p.through<=9&&Number.isInteger(p.stat)&&p.stat>=0&&p.stat<6&&Number.isInteger(p.value)&&p.value>=1&&p.value<=255)&&(r.hatchCounter===undefined||r.hatchCounter===null||Number.isInteger(r.hatchCounter)&&r.hatchCounter>=0&&r.hatchCounter<=1000));}
 function readBrowserCatalog(){if(typeof window==='undefined')return undefined;try{if(demoChosen())return undefined;const text=catalogRead(activeCatalogStorage());if(!text||text.length>2500000)return undefined;const data:unknown=JSON.parse(text);return validSnapshot(data)?data:undefined;}catch{return undefined;}}
 const local=import.meta.glob('./local-catalog.json',{eager:true,import:'default'}) as Record<string,LocalCatalog>;
 const devSnapshot=import.meta.env.DEV?local['./local-catalog.json']:undefined;

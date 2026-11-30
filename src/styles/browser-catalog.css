@@ -8,3 +8,9 @@
 .player-v6 .quiz-session-controls>.fine{background:var(--subtle);color:var(--ink);border-radius:4px;padding:2px 4px}
 .player-v6 .creature-art:has(.stat-portrait) .fixture-mark{background:#fff;color:#231f36;opacity:1;font-size:9px}
 .player-v6 .stat-portrait text{fill:#231f36;stroke:#fff;stroke-width:2.2px;stroke-linejoin:round;paint-order:stroke fill;font-size:9px;opacity:1}
+
+/* Reserve stable notice/status dimensions before JS changes the text. */
+.player-v6 #catalog-status{display:block;min-height:1.5em;line-height:1.5;margin:0}
+.player-v6 #catalog-status:empty{display:block;visibility:hidden}
+.player-v6 .catalog-control-copy p{min-height:2.8em}
+@media(max-width:660px){.player-v6 .catalog-control-copy{min-height:54px}.player-v6 .catalog-control-actions{min-width:100px;justify-content:flex-end}.player-v6 .catalog-control-copy p{min-height:4.2em}}

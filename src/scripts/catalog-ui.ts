@@ -34,15 +34,15 @@ if(browserCatalog&&form){
  const fine=document.querySelector('.settings-panel .fine');if(fine)fine.textContent='Game records are loaded locally. Species data and rules are not version-specific unless explicitly noted.';
  const limit=document.querySelector('.guide-panel');if(limit){const para=Array.from(limit.querySelectorAll('p')).find(x=>x.textContent?.includes('Development fixture v0.1.0'));if(para){para.textContent='Local PokéAPI catalog; default and alternate varieties, no official artwork or audio. Calculation rules still require game-version validation. ';const a=document.createElement('a');a.href='/credits/';a.textContent='Data and credits';para.append(a);}}
 }
-if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
+if(realCatalog){msg('Game data ready.');const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
 const hosted=hostedAutoCatalog()&&!staticPath;
 const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen()&&!sharedDemo;
-const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo&&needsAutoCatalog(id,knownRealCatalog(new URLSearchParams(location.search).get('catalog')));
-const optionalHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo&&!autoHosted;
+const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo&&main?.dataset.catalogStartupFailed!=='true'&&needsAutoCatalog(id,knownRealCatalog(new URLSearchParams(location.search).get('catalog')));
+const optionalHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo&&!autoHosted&&main?.dataset.catalogStartupFailed!=='true';
 if(hosted){
  const note=document.querySelector('.catalog-source-note p');if(note)note.textContent='Species-based tools automatically load pinned game data; other tools load it only on request. Original stat profiles replace official artwork. Choose demo to opt out.';
 }
