@@ -1,3 +1,4 @@
+import {coverage,catalogVersion} from '../src/data/catalog-version.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
@@ -16,14 +17,14 @@ try{
   page.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))catalogRequests++;});
   page.on('response',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/')){if(r.ok())art.add(r.url());else failed.push(r.status()+' '+r.url());}});
   const ready=async selector=>{await page.waitForFunction(s=>{const a=[...document.querySelectorAll(s)];return a.length>0&&a.every(i=>i.complete&&i.naturalWidth>0)},selector,{timeout:60000});};
-  await page.goto(origin+'/?count=3&team=1,25,150&catalog=local-v2-de6760be38b6',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/?count=3&team=1,25,150&catalog='+catalogVersion+'',{waitUntil:'domcontentloaded'});
   await page.locator('#result .result-card').first().waitFor({timeout:180000});
   assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
   await ready('#result .local-character-image');assert.equal(await page.locator('#result .local-character-image').count(),3);assert.equal(catalogRequests,18);
   await page.goto(origin+'/guess-the-pokemon/');assert.equal(await page.getByLabel('Quiz clue style').inputValue(),'Picture');
   await page.locator('#tool-form button[type=submit]').click();await ready('.quiz-local-image');
   await page.getByRole('button',{name:'Skip / reveal'}).click();assert.match(await page.locator('.quiz-feedback').innerText(),/Answer:/);
-  await page.goto(origin+'/compare-pokemon/?catalog=local-v2-de6760be38b6&compare=1,25,150');
+  await page.goto(origin+'/compare-pokemon/?catalog='+catalogVersion+'&compare=1,25,150');
   await ready('.comparison-media-grid .local-character-image');assert.equal(await page.locator('.comparison-media-grid .local-character-image').count(),3);
   await page.goto(origin+'/pokemon-wheel/');await page.locator('#wheelSource').selectOption('Catalog pool');await page.locator('#tool-form button[type=submit]').click();await page.getByRole('button',{name:'Skip animation'}).click();await ready('.wheel-media-result .local-character-image');
   assert.equal(catalogRequests,18);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);

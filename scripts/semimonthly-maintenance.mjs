@@ -81,8 +81,8 @@ async function main(){
   for(const name of ['pokemon_stats.json','pokemon_evolutions.json']){
    const response=await get('https://pogoapi.net/api/v1/'+name);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length<=4000000,'GO source too large');const data=JSON.parse(bytes);assert.ok(Array.isArray(data)&&data.length>0,'GO source empty');report.health[name]={rows:data.length,sha256:hash(bytes)};
   }
-  const pins={};for(const [kind,file] of Object.entries(pinFiles)){const value=(await txt(file)).match(new RegExp('(?:const|let) '+pinNames[kind]+"='([a-f0-9]{40})'"))?.[1];assert.match(value||'',sha);pins[kind]=value;}
-  const coverage=JSON.parse(await txt(coverageFile));
+  const version=JSON.parse(await txt(coverageFile));const {pins,previousCatalogPins,...coverage}=version;
+  for(const k of Object.keys(repos))assert.match(pins[k],sha);assert.ok(Array.isArray(previousCatalogPins)&&previousCatalogPins.every(p=>sha.test(p)));
   // Check the actual pinned resources even when upstream HEAD has not changed.
   const checkedSnapshot=await snapshot();
   const oldEvolution=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/pokemon_evolution.csv')).toString('utf8'));
@@ -121,15 +121,14 @@ async function main(){
   if(!updates.length){report.status='unchanged';return;}
   if(mode==='scan'){report.status='candidate-detected';return;}
   const baseline=updates.some(u=>u.kind==='catalog'||u.kind==='art')?checkedSnapshot:null;
-  // New row counts are obtained from the exact candidate CSVs; semantic version and generation changes remain blocked.
-  if(updates.some(u=>u.kind==='catalog')){
-   const next=candidate.catalog;const csvRows={};for(const k of Object.keys(coverage.csvRows)){const a=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/'+k+'.csv')).toString('utf8')),b=csv((await raw(repos.catalog,next,'data/v2/csv/'+k+'.csv')).toString('utf8'));if(['version_groups','pokedexes','pokedex_version_groups'].includes(k))assert.deepEqual(b,a,'Game/version rule changes need manual review: '+k);csvRows[k]=b.length;}
-   const p='src/data/catalog-source.mjs';let source=await txt(p);for(const [k,n] of Object.entries(csvRows))source=source.replace('tables.'+k+'.length,'+coverage.csvRows[k],'tables.'+k+'.length,'+n);await writeFile(p,source);
+  // All runtime/test counts and source pins read one JSON manifest. Prepare the provisional
+  // candidate counts needed to parse new data; never rewrite numerical literals in source.
+  let provisional={...version,pins:{...candidate},previousCatalogPins:[...previousCatalogPins]};
+  if(candidate.catalog!==pins.catalog){
+   const next=candidate.catalog,csvRows={};for(const k of Object.keys(coverage.csvRows)){const a=csv((await raw(repos.catalog,pins.catalog,'data/v2/csv/'+k+'.csv')).toString('utf8')),b=csv((await raw(repos.catalog,next,'data/v2/csv/'+k+'.csv')).toString('utf8'));if(['version_groups','pokedexes','pokedex_version_groups'].includes(k))assert.deepEqual(b,a,'Game/version rule changes need manual review: '+k);csvRows[k]=b.length;}
+   provisional.csvRows=csvRows;provisional.previousCatalogPins=[pins.catalog,...previousCatalogPins.filter(p=>p!==pins.catalog)];
   }
-  // Replace only exact known pins and cache-key prefixes in tracked runtime/config/test sources, never historical documentation.
-  for(const path of tracked().filter(p=>/^(src|scripts|tests|public)\//.test(p)&&/\.(?:ts|mts|mjs|astro|json|css|txt|svg)$/.test(p)&&p!=='scripts/semimonthly-maintenance.mjs'&&p!=='tests/maintenance-policy.test.ts')){
-   const before=await txt(path),after=replacePins(before,updates);if(before!==after)await writeFile(path,after);
-  }
+  await writeFile(coverageFile,JSON.stringify(provisional,null,2)+'\\n');
   if(baseline){const after=await snapshot();report.changedCatalogIds=compatibleCatalog(baseline,after);
    const evolutionRows=csv((await raw(repos.catalog,candidate.catalog,'data/v2/csv/pokemon_evolution.csv')).toString('utf8')).length;
    const [normal,shiny]=nextArtTrees||await Promise.all(['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny'].map(dir=>tree(repos.art,candidate.art,dir)));
@@ -139,8 +138,9 @@ async function main(){
    assert.ok(nextCoverage.shinyMissing.every(id=>id>nextCoverage.defaultSpecies),'Default shiny artwork incomplete; manual review');
    // New records need API data before they can become a supported tool record.
    const apiForms=await tree(repos.api,candidate.api,'data/api/v2/pokemon');const oldIds=new Set(baseline.records.map(r=>r.id));for(const record of after.records.filter(r=>!oldIds.has(r.id))){assert.ok(apiForms.has(String(record.id)),'Missing API form '+record.id);const form=JSON.parse(await raw(repos.api,candidate.api,'data/api/v2/pokemon/'+record.id+'/index.json',4000000));assert.equal(form.id,record.id);assert.equal(form.name,record.identifier);assert.ok(Array.isArray(form.moves),'Missing learnset');}
-   const {updateCoverageFiles}=await import('./maintenance-coverage.mjs');await updateCoverageFiles(coverage,nextCoverage);await writeFile(coverageFile,JSON.stringify(nextCoverage,null,2)+'\n');report.coverage=nextCoverage;
-   const p='docs/ASSET_RIGHTS_REGISTER.csv',before=await txt(p);await writeFile(p,replacePins(before,updates));}
+   await writeFile(coverageFile,JSON.stringify({...nextCoverage,pins:provisional.pins,previousCatalogPins:provisional.previousCatalogPins},null,2)+'\n');report.coverage=nextCoverage;
+  }
+  const p='docs/ASSET_RIGHTS_REGISTER.csv',before=await txt(p);await writeFile(p,replacePins(before,updates));
   report.status='candidate-prepared';
  }catch(e){report.status='blocked';report.blocked.push(String(e.message||e));process.exitCode=1;}
  finally{await writeFile(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));}

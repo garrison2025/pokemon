@@ -1,14 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {migrateCounts,updateArtwork} from '../scripts/maintenance-coverage.mjs';
 import {coverageFrom,compatibleCatalog} from '../scripts/semimonthly-maintenance.mjs';
 const old=JSON.parse(readFileSync('src/data/maintenance-coverage.json','utf8'));
-test('count migration updates precise counts, not substrings in IDs or unrelated stats',()=>{
- const next={...old,records:old.records+2,defaultSpecies:old.defaultSpecies+1,alternateVarieties:old.alternateVarieties+1,evolutionRules:old.evolutionRules+1};
- const sample=[old.records,old.defaultSpecies,old.alternateVarieties,old.evolutionRules,old.records.toLocaleString('en-US'),'1'+old.records,'31'].join(' ');
- assert.equal(migrateCounts(sample,old,next),[next.records,next.defaultSpecies,next.alternateVarieties,next.evolutionRules,next.records.toLocaleString('en-US'),'1'+old.records,'31'].join(' '));
- const art=updateArtwork(readFileSync('src/lib/reference-artwork.ts','utf8'),old,next);assert.ok(art.includes('id<='+next.defaultSpecies));assert.ok(art.includes('id<='+(10000+next.alternateVarieties)));
+test('single manifest supplies counts and source pins without rewriting business code',()=>{
+ assert.equal(old.records,old.defaultSpecies+old.alternateVarieties);
+ assert.match(old.pins.catalog,/^[a-f0-9]{40}$/);assert.match(old.pins.api,/^[a-f0-9]{40}$/);assert.match(old.pins.art,/^[a-f0-9]{40}$/);
+ assert.ok(old.previousCatalogPins.every((p:string)=>/^[a-f0-9]{40}$/.test(p)&&p!==old.pins.catalog));
+ const runtime=readFileSync('src/data/catalog.ts','utf8');assert.match(runtime,/coverage\.records/);assert.match(runtime,/coverage\.defaultSpecies/);
 });
 test('coverage is computed from actual identities and source rows; unsupported holes block',()=>{
  const base={records:[{id:1,isDefault:true,generation:9,abilities:['x']},{id:10001,isDefault:false,generation:9,abilities:[]}],manifest:Object.fromEntries(Object.keys(old.csvRows).map(k=>[k,{rows:1}]))};
