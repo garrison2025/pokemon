@@ -1,5 +1,5 @@
 import {coverage} from '../data/catalog-version.mjs';
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,cleanCatalogCaches} from '../data/catalog';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,hostedAutoCatalog,cleanCatalogCaches} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
@@ -35,7 +35,7 @@ if(realCatalog){const label=document.querySelector('#eligible-label');if(label)l
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
-const hosted=hostedPreviewCatalog()&&!staticPath;
+const hosted=hostedAutoCatalog()&&!staticPath;
 const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen()&&!sharedDemo;
 const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo;

@@ -2,6 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {siteBrand} from '../src/config/site-brand.mjs';
 const ledger=JSON.parse(await readFile(new URL('../docs/keyword-ledger-v15.json',import.meta.url),'utf8'));
 const paths=[...new Set(ledger.rows.map(row=>row.url))];
 assert.equal(paths.length,13,'Expected exactly 13 tool routes');
@@ -46,6 +47,6 @@ if(mode==='stamp'){
   await check('/robots.txt',async r=>{assert.equal(r.status,200);assert.match(await r.text(),/User-agent:\s*\*/i);});
   await check('/__deployment-check-missing-page__/',async r=>{assert.equal(r.status,404,'Expected real HTTP 404');});
   const report={origin:origin.origin,expectedCommit:expected.toLowerCase(),checkedAt:new Date().toISOString(),rows,pass:rows.every(r=>r.pass)};
-  await mkdir('qa-output',{recursive:true});await writeFile('qa-output/deployment-verification.json',JSON.stringify(report,null,2)+'\n');
+  await mkdir('qa-output',{recursive:true});await writeFile(origin.origin===siteBrand.confirmedOrigin?'qa-output/deployment-verification-main.json':'qa-output/deployment-verification.json',JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;
 }else throw Error('Usage: node scripts/deployment-evidence.mjs stamp | verify https://preview.example <full SHA>');

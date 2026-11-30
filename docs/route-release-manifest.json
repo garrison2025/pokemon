@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reviewDate": "2026-11-30",
-  "productionOrigin": null,
+  "productionOrigin": "https://critterslate.com",
   "approval": "pending",
   "routes": [
     {
@@ -248,7 +248,8 @@
       "approvalEvidence": null
     }
   ],
-  "rightsContactEmail": null,
+  "rightsContactEmail": "contact@critterslate.com",
   "rightsContactEvidence": null,
-  "releaseEvidence": null
+  "releaseEvidence": null,
+  "domainEvidence": "Owner confirmed purchase and binding; public DNS/HTTPS and V64 build verified in https://github.com/garrison2025/pokemon/actions/runs/46387044973"
 }

@@ -3,7 +3,9 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 const expected=process.env.GITHUB_SHA?.toLowerCase();
 if(!expected||!/^([a-f0-9]{40})$/.test(expected))throw Error('A full GitHub commit SHA is required');
-const origin='https://pokemon-5nj.pages.dev';
+import {siteBrand} from '../src/config/site-brand.mjs';
+const origin=process.env.LIVE_ORIGIN||siteBrand.previewOrigin;
+if(![siteBrand.confirmedOrigin,siteBrand.previewOrigin].includes(origin))throw Error('Unknown live origin');
 const attempts=[];
 let matched=false;
 for(let n=0;n<12;n++){
@@ -23,5 +25,5 @@ for(let n=0;n<12;n++){
  if(n<11)await delay(15000);
 }
 await mkdir('qa-output',{recursive:true});
-await writeFile('qa-output/deployment-propagation.json',JSON.stringify({origin,expected,matched,attempts},null,2)+'\n');
+await writeFile(origin===siteBrand.confirmedOrigin?'qa-output/deployment-propagation-main.json':'qa-output/deployment-propagation.json',JSON.stringify({origin,expected,matched,attempts},null,2)+'\n');
 if(!matched)console.warn('Build identity not confirmed during propagation window. Full response check will record the actual deployment state.');
