@@ -13,6 +13,10 @@ on:
       - 'src/data/catalog-version.mjs'
       - 'src/lib/catalog-continuity.mjs'
       - 'tests/catalog-continuity.test.ts'
+      - 'scripts/go-maintenance.mjs'
+      - 'src/lib/go-source.ts'
+      - 'tests/go-maintenance.test.ts'
+      - 'tests/catalog-upgrade-browser.mjs'
   schedule:
     - cron: '23 1 1,15 * *'
   workflow_dispatch:
@@ -46,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MAINTENANCE_LIVE_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          node --experimental-strip-types --test tests/maintenance-policy.test.ts tests/maintenance-coverage.test.ts tests/catalog-continuity.test.ts
+          node --experimental-strip-types --test tests/maintenance-policy.test.ts tests/maintenance-coverage.test.ts tests/catalog-continuity.test.ts tests/go-maintenance.test.ts
           node scripts/semimonthly-maintenance.mjs scan
           git diff --exit-code
       - uses: actions/upload-artifact@v4

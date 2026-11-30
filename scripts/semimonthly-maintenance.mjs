@@ -76,9 +76,12 @@ async function main(){
   for(const p of [...manifest.routes.map(r=>r.url),'/about/','/contact/','/credits/','/privacy/','/terms/']){
    const response=await get(origin+p);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const html=await response.text();assert.match(html,/<h1\b/);assert.match(html,/noindex/);if(manifest.routes.some(r=>r.url===p)){assert.match(html,/application\/ld\+json/);assert.match(html,/meta name="description"/);assert.match(html,/Critter Slate/);}
   }report.health.pages=18;
+  const goRows=[];
   for(const name of ['pokemon_stats.json','pokemon_evolutions.json']){
-   const response=await get('https://pogoapi.net/api/v1/'+name);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length<=4000000,'GO source too large');const data=JSON.parse(bytes);assert.ok(Array.isArray(data)&&data.length>0,'GO source empty');report.health[name]={rows:data.length,sha256:hash(bytes)};
+   const response=await get('https://pogoapi.net/api/v1/'+name);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length<=4000000,'GO source too large');const data=JSON.parse(bytes);assert.ok(Array.isArray(data)&&data.length>0,'GO source empty');report.health[name]={rows:data.length,sha256:hash(bytes)};goRows.push(data);
   }
+  const {auditGo}=await import('./go-maintenance.mjs');report.health.go=auditGo(...goRows);
+
   const version=JSON.parse(await txt(coverageFile));const {pins,previousCatalogPins,...coverage}=version;
   for(const k of Object.keys(repos))assert.match(pins[k],sha);assert.ok(Array.isArray(previousCatalogPins)&&previousCatalogPins.every(p=>sha.test(p)));
   // Check the actual pinned resources even when upstream HEAD has not changed.
