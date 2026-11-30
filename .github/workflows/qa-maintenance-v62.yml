@@ -1,0 +1,81 @@
+name: Isolated maintenance publish rollback and alert drill
+on:
+  push:
+    branches: [qa/maintenance-v62-drill]
+permissions:
+  contents: read
+jobs:
+  isolated-drill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      checks: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAINTENANCE_DRILL: 'true'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Exercise actual issue create, repeat and recovery
+        run: |
+          set -euo pipefail
+          bash scripts/maintenance-alert.sh fail
+          bash scripts/maintenance-alert.sh fail
+          title="[Maintenance QA] Isolated incident $GITHUB_RUN_ID"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$title\") | .number")
+          test "$(printf '%s\n' "$issue" | wc -l)" = 1
+          test -n "$issue"
+          gh issue view "$issue" --repo "$GITHUB_REPOSITORY" --json comments,state --jq '.comments|length' | grep -Fx 1
+          bash scripts/maintenance-alert.sh recover
+          gh issue view "$issue" --repo "$GITHUB_REPOSITORY" --json state --jq .state | grep -Fx CLOSED
+          mkdir -p qa-output
+          printf '{"issue":%s,"deduplicated":true,"recovered":true}\n' "$issue" > qa-output/maintenance-alert-drill.json
+      - name: Build and validate an isolated candidate before publishing
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          echo "BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "DRILL_BRANCH=qa/maintenance-v62-release-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          printf '\n<!-- isolated maintenance candidate, not production -->\n' >> public/icon.svg
+          git add public/icon.svg
+          git commit -m 'QA only: safe candidate for isolated deployment'
+          echo "CANDIDATE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Push tested candidate to isolated Cloudflare branch
+        run: |
+          set -euo pipefail
+          [[ "$DRILL_BRANCH" == qa/maintenance-v62-release-* ]]
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          git push origin HEAD:"refs/heads/$DRILL_BRANCH"
+      - name: Wait for actual candidate and check all tool routes
+        run: bash scripts/qa-maintenance-preview.sh "$CANDIDATE" candidate
+      - name: Deliberately fail a deployment assertion and restore exact old tree
+        run: |
+          set -euo pipefail
+          candidate_url=$(cat qa-output/candidate-url.txt)
+          # A wrong expected commit MUST fail. Do not introduce a broken main deployment.
+          if node scripts/deployment-evidence.mjs verify "$candidate_url" "$BASE"; then exit 1; fi
+          git fetch origin "$DRILL_BRANCH"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          git revert --no-edit "$CANDIDATE"
+          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse "$BASE^{tree}")"
+          echo "RESTORED=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git push origin HEAD:"refs/heads/$DRILL_BRANCH"
+      - name: Verify actual restored deployment
+        run: bash scripts/qa-maintenance-preview.sh "$RESTORED" restored
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maintenance-publish-rollback-alert-evidence
+          path: qa-output/
+          if-no-files-found: warn
