@@ -9,8 +9,6 @@ export function staticCatalogPath(){
  const value=document.querySelector<HTMLMetaElement>('meta[name="atlas-static-catalog"]')?.content||'';
  return /^\/data\/pokemon-catalog-v2-de6760be38b6-[a-f0-9]{64}\.json$/.test(value)?value:null;
 }
-// The owner's existing noindex Pages preview uses the public source in the browser, never a redistributed media pack.
-export function hostedPreviewCatalog(){return typeof location!=='undefined'&&location.protocol==='https:'&&location.hostname==='pokemon-5nj.pages.dev';}
 export function activeCatalogStorage(){const path=staticCatalogPath();return path?'atlas:static-catalog:'+path.split('-').at(-1)!.slice(0,-5):browserCatalogStorage;}
 let demoInPage=false;
 export function catalogRead(key:string){if(typeof window==='undefined')return null;for(const type of ['localStorage','sessionStorage'] as const){try{const value=window[type].getItem(key);if(value!==null)return value;}catch{}}return null;}
