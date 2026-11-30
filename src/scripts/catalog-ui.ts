@@ -1,4 +1,5 @@
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog} from '../data/catalog';
+import {coverage} from '../data/catalog-version.mjs';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,cleanCatalogCaches} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
@@ -30,8 +31,8 @@ if(browserCatalog&&form){
  const fine=document.querySelector('.settings-panel .fine');if(fine)fine.textContent='Game records are loaded locally. Species data and rules are not version-specific unless explicitly noted.';
  const limit=document.querySelector('.guide-panel');if(limit){const para=Array.from(limit.querySelectorAll('p')).find(x=>x.textContent?.includes('Development fixture v0.1.0'));if(para){para.textContent='Local PokéAPI catalog; default and alternate varieties, no official artwork or audio. Calculation rules still require game-version validation. ';const a=document.createElement('a');a.href='/credits/';a.textContent='Data and credits';para.append(a);}}
 }
-if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=hostedPreviewCatalog()?'1,025 default species + 326 alternate varieties · external PokéAPI artwork references':'1,025 default species + 326 alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
-else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load 1,025 real species and 326 alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
+if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=hostedPreviewCatalog()?''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · external PokéAPI artwork references':''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
+else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
 const hosted=hostedPreviewCatalog()&&!staticPath;
@@ -57,7 +58,7 @@ async function activateCatalog(automatic=false){
   else{const {loadCatalog}=await import('../data/catalog-source.mjs');const snapshot=await loadCatalog((n,total)=>msg('Downloaded '+n+' of '+total+' source files…'));if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');text=JSON.stringify(snapshot);}
   if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
   const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
-  catalogRemove('atlas:demo-choice');
+  cleanCatalogCaches();catalogRemove('atlas:demo-choice');
   msg(storage==='sessionStorage'?'Game data ready for this tab only. Reloading…':'Game data ready. Reloading…');location.reload();
  }catch(e){load.textContent='Retry game data';msg('Could not load game data: '+(e instanceof Error?e.message:'Download or storage failed')+'. Retry or choose demo.');}
  finally{loadingCatalog=false;load.disabled=false;}
