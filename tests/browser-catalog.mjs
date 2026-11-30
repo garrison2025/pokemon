@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {startAstroTestServer} from './astro-test-server.mjs';
 import {chromium} from 'playwright';
 const host='http://127.0.0.1:4323';
-const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4323'],{stdio:'inherit'});
+const server=startAstroTestServer('preview',4323);
 let browser;
 try{for(let i=0;i<90;i++){try{if((await fetch(host)).ok)break}catch{}if(i===89)throw Error('Preview failed');await new Promise(r=>setTimeout(r,500));}
 browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1280,height:900}});const page=await context.newPage();const errors=[];let downloads=0;page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/'))downloads++});
@@ -19,4 +19,4 @@ await page.locator('#parentA').selectOption('Gardevoir');await page.locator('#pa
 await page.goto(host+'/compare-pokemon/');await page.locator('#creature-search').fill('Mewtwo');await page.locator('#creatures input[value="Mewtwo"]').check();await page.locator('#tool-form button[type="submit"]').click();await page.locator('.comparison-chart').waitFor();assert.equal(await page.locator('.compare-stat').count(),6);
 await page.locator('#clear-catalog').click();await page.locator('#load-catalog').waitFor();assert.equal(await page.locator('#creatures input').count(),12);assert.equal(downloads,26);assert.deepEqual(errors,[]);
 console.log('Browser-local catalog download, cache, cross-page hydration and removal passed. No catalog artifact uploaded.');
-}finally{await browser?.close();server.kill('SIGTERM');}
+}finally{try{await browser?.close();}finally{await server.stop();}}

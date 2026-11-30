@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {startAstroTestServer} from './astro-test-server.mjs';
 import {mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
 const host='http://127.0.0.1:4321';
-const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit'});
+const server=startAstroTestServer('preview',4321);
 let browser;
 try{
   for(let i=0;i<60;i++){try{if((await fetch(host)).ok)break}catch{}if(i===59)throw Error('Preview did not start');await new Promise(r=>setTimeout(r,500));}
@@ -87,4 +87,4 @@ try{
     await page.close();
   }
   console.log('39 route/viewport combinations and generator UI interactions passed.');
-}finally{await browser?.close();server.kill('SIGTERM');}
+}finally{try{await browser?.close();}finally{await server.stop();}}

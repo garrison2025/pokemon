@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {spawn} from 'node:child_process';
+import {startAstroTestServer} from './astro-test-server.mjs';
 import {chromium} from 'playwright';
 const data=JSON.parse(await readFile('src/data/local-catalog.json','utf8'));
 const host='http://127.0.0.1:4322';
-const server=spawn('npm',['run','dev:local','--','--port','4322'],{stdio:'inherit'});
+const server=startAstroTestServer('dev',4322);
 let browser;
 try{for(let i=0;i<90;i++){try{if((await fetch(host)).ok)break}catch{}if(i===89)throw Error('Local dev failed');await new Promise(r=>setTimeout(r,500));}
 browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
@@ -19,4 +19,4 @@ await page.goto(host+'/?count=1&forms=Regional&speciesSearch=Raichu');await page
 await page.goto(host+'/compare-pokemon/');await page.locator('#creature-search').fill('Mewtwo');assert.ok(await page.locator('#creatures label:visible').count()<=8);await page.locator('#creatures input[value="Mewtwo"]').check();await page.locator('#tool-form button[type="submit"]').click();await page.locator('.comparison-chart').waitFor();assert.equal(await page.locator('.compare-stat').count(),6);
 await page.goto(host+'/pokemon-breeding-calculator/');await page.locator('#parentA').selectOption('Bulbasaur');await page.locator('#parentB').selectOption('Bulbasaur');await page.locator('#tool-form button[type="submit"]').click();assert.match(await page.locator('#result').innerText(),/Potentially compatible/);
 assert.deepEqual(errors,[]);console.log('Local catalog browser checks passed; no screenshots or real-data artifact uploaded.');
-}finally{await browser?.close();server.kill('SIGTERM');}
+}finally{try{await browser?.close();}finally{await server.stop();}}
