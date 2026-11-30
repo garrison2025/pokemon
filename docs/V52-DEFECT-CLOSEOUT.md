@@ -1,3 +1,5 @@
 # V52 defect closeout
 
 V51 main repeat audit found G06 performance 89, CLS 0.167, LCP 2.25s, TBT 0ms. Server-render its lookup and initial hidden fields, defer attack buttons and full real-species suggestion population until use. Keep threshold 90. Shared ranking URL is consumed only after storage succeeds; resume parameter reloads the edited ranking. Blocked storage retains grid/ ranking source URL. Original ranking pool filters frozen in snapshots; top and batch size remain live. Unlimited quiz samples a complete unique deck per cycle. Comparison updates on every settled form, leaving pending forms visible. Add dynamic axe detail for manual follow-up; automated zero violations does not certify WCAG. No domain, indexing, media rights or ads changes.
+
+For G06 use three fresh Lighthouse navigations (record all raw scores and CLS) and judge the unchanged >=90 threshold against the median. Other routes retain their single-run gates. All three G06 accessibility scores must meet >=95. No SEO gate is relaxed or indexing enabled.
