@@ -1,0 +1,61 @@
+name: Maintenance bot preview deployment rehearsal
+on:
+  push:
+    branches: [qa/maintenance-token-check]
+permissions:
+  contents: read
+jobs:
+  preview-bot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      candidate: ${{ steps.push.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Push exact unchanged tree using workflow token to isolated preview branch
+        id: push
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          before=$(git rev-parse HEAD^{tree})
+          git commit --allow-empty -m 'QA only: maintenance token preview deploy'
+          test "$(git rev-parse HEAD^{tree})" = "$before"
+          sha=$(git rev-parse HEAD)
+          git push origin HEAD:"refs/heads/qa/maintenance-token-deploy-${GITHUB_RUN_ID}"
+          echo "candidate=$sha" >> "$GITHUB_OUTPUT"
+          echo "CANDIDATE=$sha" >> "$GITHUB_ENV"
+      - name: Verify Cloudflare preview actually deployed the bot commit
+        run: |
+          set -euo pipefail
+          mkdir -p qa-output
+          for i in $(seq 1 35); do
+            gh api "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE/check-runs" > qa-output/bot-preview-checks.json
+            if node --input-type=module -e "import fs from 'node:fs';const d=JSON.parse(fs.readFileSync('qa-output/bot-preview-checks.json'));const c=d.check_runs.find(x=>x.name==='Cloudflare Pages');if(!c||c.status!=='completed'||c.conclusion!=='success')process.exit(1);const url=c.output.summary.match(/https:\/\/[a-z0-9-]+\.pokemon-5nj\.pages\.dev/)?.[0];if(!url)process.exit(1);console.log(url);fs.writeFileSync('qa-output/bot-preview-url.txt',url);"; then break; fi
+            sleep 15
+          done
+          test -s qa-output/bot-preview-url.txt
+          node --input-type=module -e "import assert from 'node:assert/strict';import fs from 'node:fs';const url=fs.readFileSync('qa-output/bot-preview-url.txt','utf8');const r=await fetch(url+'/build-info.json',{signal:AbortSignal.timeout(20000)});assert.equal(r.status,200);const d=await r.json();assert.equal(d.commit,process.env.CANDIDATE);assert.equal(d.routeCount,13);assert.equal(d.ads,false);assert.equal(d.indexing,false);console.log(JSON.stringify({url,commit:d.commit,pass:true}));fs.writeFileSync('qa-output/bot-preview-result.json',JSON.stringify({url,commit:d.commit,pass:true}));"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maintenance-bot-preview
+          path: qa-output/
+          if-no-files-found: warn
+  reusable-ci:
+    needs: preview-bot
+    uses: ./.github/workflows/ci.yml
+    with:
+      candidate_ref: ${{ needs.preview-bot.outputs.candidate }}
+    permissions:
+      contents: read
