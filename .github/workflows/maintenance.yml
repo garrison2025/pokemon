@@ -1,4 +1,4 @@
-name: Semi-monthly free maintenance
+name: Monthly free maintenance
 on:
   pull_request:
     branches: [main]
@@ -21,7 +21,7 @@ on:
       - 'tests/go-maintenance.test.ts'
       - 'tests/catalog-upgrade-browser.mjs'
   schedule:
-    - cron: '23 1 1,15 * *'
+    - cron: '23 1 1 * *'
   workflow_dispatch:
     inputs:
       apply:

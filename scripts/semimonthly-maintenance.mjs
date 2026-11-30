@@ -52,6 +52,43 @@ export function previewOnly(manifest,rights){
  return manifest.approval==='pending'&&(manifest.productionOrigin===null||manifest.productionOrigin===siteBrand.confirmedOrigin)&&manifest.routes.length===13&&manifest.routes.every(r=>!r.publicApproval&&!r.commercialApproval&&!r.indexing)&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).length===2&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).every(r=>r.allowed_public==='false'&&r.allowed_commercial==='false'&&['pending','blocked'].includes(r.status));
 }
 export function additionsOnly(a,b,keys){return keys.every(k=>!a.has(k)||b.has(k));}
+// Audit precisely the fields used by egg-move-source.ts; unrelated sprite URLs,
+// other unused fields and ordering changes must not count as rule changes.
+export function projectApiForm(data,id){
+ assert.equal(data?.id,Number(id),'API form identity mismatch: '+id);
+ assert.ok(typeof data.name==='string'&&/^[a-z0-9-]+$/.test(data.name),'Invalid API form name: '+id);
+ assert.ok(Array.isArray(data.moves),'Invalid moves: '+id);
+ const rows=[];
+ for(const m of data.moves){
+  assert.ok(typeof m.move?.name==='string'&&m.move.name.length>0&&m.move.name.length<150&&Array.isArray(m.version_group_details),'Invalid source move: '+id);
+  for(const v of m.version_group_details){
+   const version=v.version_group?.name,method=v.move_learn_method?.name,level=v.level_learned_at;
+   assert.ok(typeof version==='string'&&/^[a-z0-9-]+$/.test(version)&&typeof method==='string'&&/^[a-z0-9-]+$/.test(method)&&Number.isInteger(level)&&level>=0&&level<=100,'Invalid source move detail: '+id);
+   rows.push(JSON.stringify([version,method,m.move.name,level]));assert.ok(rows.length<=50000,'Excessive learnset rows: '+id);
+  }
+ }
+ return {id:Number(id),name:data.name,rows:rows.sort()};
+}
+export function compareApiForm(oldData,newData,id){
+ const next=projectApiForm(newData,id);
+ if(!oldData)return 'added';
+ const prev=projectApiForm(oldData,id);
+ assert.equal(next.name,prev.name,'API form name changed: '+id);
+ return JSON.stringify(prev.rows)===JSON.stringify(next.rows)?'unchanged':'changed';
+}
+export async function auditApiFormChanges(ids,hasPrevious,load){
+ assert.ok(ids.length<=512,'Large raw API change exceeds audit budget; manual review');
+ const semantic=[],unchanged=[],added=[];
+ // Eight forms per batch; each raw file remains subject to its existing 4 MB cap.
+ for(let i=0;i<ids.length;i+=8){
+  const checked=await Promise.all(ids.slice(i,i+8).map(async id=>{
+   const [before,after]=await Promise.all([hasPrevious(id)?load(id,'old'):null,load(id,'next')]);
+   return {id,status:compareApiForm(before,after,id)};
+  }));
+  for(const {id,status} of checked){if(status==='unchanged')unchanged.push(id);else{semantic.push(id);if(status==='added')added.push(id);}}
+ }
+ return {semantic,unchanged,added};
+}
 export function coverageFrom(snapshot,evolutionRows,normal,shiny){
  const ids=snapshot.records.map(r=>r.id),defaults=snapshot.records.filter(r=>r.isDefault),forms=snapshot.records.filter(r=>!r.isDefault);
  assert.ok(defaults.every((r,i)=>r.id===i+1)&&forms.every((r,i)=>r.id===10001+i),'Non-contiguous identity ranges require manual review');
@@ -115,8 +152,15 @@ async function main(){
     // Form IDs and moves are used, not the API repository code.
     const [a,b]=await Promise.all([tree(repo,old,'data/api/v2/pokemon'),tree(repo,next,'data/api/v2/pokemon')]);const keys=[...new Set([...a.keys(),...b.keys()])].filter(k=>/^\d+$/.test(k));
     assert.ok(additionsOnly(a,b,keys),'API form removal; manual review');
-    const changed=changedEntries(a,b,keys);report.sources[kind].changed=changed;assert.ok(changed.length<=100,'Large API form change; manual review');
-    for(const id of changed){const b=JSON.parse(await raw(repo,next,'data/api/v2/pokemon/'+id+'/index.json',4000000));assert.equal(b.id,Number(id));assert.ok(typeof b.name==='string'&&Array.isArray(b.moves),'Invalid moves');if(a.has(id)){const oldData=JSON.parse(await raw(repo,old,'data/api/v2/pokemon/'+id+'/index.json',4000000));assert.equal(b.name,oldData.name);}}
+    const changed=changedEntries(a,b,keys);report.sources[kind].changed=changed;
+    let totalBytes=0;const diff=await auditApiFormChanges(changed,id=>a.has(id),async(id,side)=>{
+     const bytes=await raw(repo,side==='old'?old:next,'data/api/v2/pokemon/'+id+'/index.json',4000000);
+     totalBytes+=bytes.length;assert.ok(totalBytes<=512*1024*1024,'API form audit transfer budget exceeded');return JSON.parse(bytes);
+    });
+    report.sources[kind].audit={...diff,rawChanged:changed.length,bytes:totalBytes};
+    assert.ok(diff.semantic.length<=100,'Large API learnset or identity change; manual review');
+    // A fully audited revision can advance even when only unused fields changed.
+    // Full candidate CI and the unchanged live-base gate are still required.
     if(changed.length)candidate[kind]=next;
    }else{
     let changed=[];nextArtTrees=[];
