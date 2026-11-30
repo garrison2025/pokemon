@@ -78,7 +78,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: static-budget-report
-          path: qa-output/static-budget.json
+          path: |
+            qa-output/static-budget.json
+            qa-output/seo-geo-static.json
       - uses: actions/upload-artifact@v4
         with:
           name: preview-dist

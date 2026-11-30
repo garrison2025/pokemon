@@ -35,7 +35,7 @@ export const routes = [
     "id": "G05",
     "slug": "guess-the-pokemon",
     "title": "Guess the Pokémon",
-    "description": "Guess Pokémon from pictures or silhouettes when available, or play with text and visual stat clues.",
+    "description": "Guess Pokémon using text and visual stat clues. Optional picture or sound rounds require matching permitted media.",
     "group": "Play",
     "guide": "Choose available clue styles, answer, skip or reveal. Picture and silhouette require matching images; sound requires matching permitted audio."
   },
@@ -83,7 +83,7 @@ export const routes = [
     "id": "G11",
     "slug": "compare-pokemon",
     "title": "Compare Pokémon",
-    "description": "Compare two to six creatures by stats and weaknesses.",
+    "description": "Compare two to six Pokémon by base stats, types, weaknesses and recorded moves.",
     "group": "Calculate",
     "guide": "Select at least two creatures. Demo values are illustrative; use the loaded real catalog for game data."
   },

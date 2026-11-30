@@ -8,7 +8,7 @@ assert.equal(original.rows.length,264);assert.deepEqual(original.rows.map(r=>[r.
 assert.equal(ledger.rows.length,264);
 assert.equal(new Set(ledger.rows.map(r=>r.keyword.trim().toLowerCase())).size,264);
 const evidence={
- G01:{anchors:['id="tool-form"','id="count"','id="generation"','id="shinyMode"','id="originRegion"'],feature:'Draw one or a team of up to six; filters, simulated sex/nature/ability/shiny, lock/reroll, seeded results, shared weaknesses and same-type offensive coverage; real species require opt-in catalog.'},
+ G01:{anchors:['id="tool-form"','id="count"','id="generation"','id="shinyMode"','id="originRegion"'],feature:'Draw one or a team of up to six; filters, simulated sex/nature/ability/shiny, lock/reroll, seeded results, shared weaknesses and same-type offensive coverage; real species use the automatically loaded catalog on both confirmed hosts, with demo opt-out.'},
  G02:{anchors:['id="rankMode"','id="top"'],feature:'Personal shortlist and pairwise rank, bounded quick preference test, independent manual generation/type favorites grid, ties, per-type summary and CSV; not a personality quiz.'},
  G03:{anchors:['id="theme"','id="min"','id="max"','id="nicknameType"'],feature:'Original theme/type-inspired nickname ideas and local favorites; not a species or character creator.'},
  G04:{anchors:['id="wheelSource"','id="mode"','id="pool"'],feature:'Custom/catalog species wheel, remove/undo and an original six-stage adventure with recruit/explore/rest; not a clone.'},
