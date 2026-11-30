@@ -12,8 +12,6 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -32,11 +30,9 @@ jobs:
             package-lock.json
             qa-output/dependency-audit/
       - name: Commit generated lock only to this repair branch
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- package.json package-lock.json
           git commit -m "Resolve patched Astro 7.4.13 and checker lock [skip ci]"
-          git -c "http.extraHeader=AUTHORIZATION: bearer $GH_TOKEN" push origin HEAD:refs/heads/release/dependency-security-v55
+          git push origin HEAD:refs/heads/release/dependency-security-v55
