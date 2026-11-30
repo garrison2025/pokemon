@@ -16,9 +16,9 @@ export function publicSupportHtml(html,page,origin,email){
  const head='<link rel="canonical" href="'+origin+'/'+page+'/">';
  html=html.replace('</head>',head+'</head>');
  if(page==='contact'){
-  const old='A dedicated private rights-notice email is not yet configured; this page is a preview contact entry, not a verified private legal notice channel or a designated DMCA agent.';
-  assert.ok(html.includes(old));
-  html=html.replace(old,'Send rights notices to <a href="mailto:'+email+'">'+email+'</a>. Include the affected URL, work, claimed rights, evidence and a return contact. Do not post private evidence publicly.');
+  const old=/<p id="rights-contact">[\s\S]*?<\/p>/;
+  assert.match(html,old);
+  html=html.replace(old,()=>'<p id="rights-contact">Send rights notices to <a href="mailto:'+email+'">'+email+'</a>. Include the affected URL, work, claimed rights, evidence and a return contact. Do not post private evidence publicly.</p>');
  }
  if(page==='about')html=html.replace('Independent development preview of thirteen Pokémon reference and play tools. '+siteBrand.name+' is an independent brand. No endorsement or production release is claimed.','Independent reference website with thirteen creature tools. No affiliation or endorsement is claimed.');
  if(page==='credits')html=html.replace(/<p>The existing hosted preview directly displays reference images[\s\S]*?<\/p>/,'').replace('independent preview','independent reference website').replace('The hosted preview defaults to picture clues from external references when real data is loaded; other builds use text clues unless suitable images are available.','Text clues are the default unless suitable site or local images are available.').replace('No official Pokémon artwork, silhouettes, cries, logos or Pokédex descriptions are bundled with the site.','No official Pokémon artwork, silhouettes, cries, logos or Pokédex descriptions are included.').replace('No official media pack is supplied or hosted by the preview.','No official media pack is supplied or hosted.').replace('Optional browser-local review uses','The versioned static catalog uses').replace('<h2>Pokémon GO data</h2>','<p><a href="/data/provenance.json">Versioned dataset provenance and SHA-256 checksums</a>. PokéAPI describes its source history, including Veekun and later community data, on its <a href="https://pokeapi.co/about">About page</a>. These notices identify sources; they do not grant third-party character or trademark rights.</p><h2>Pokémon GO data</h2>');

@@ -6,7 +6,9 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 const sha=/^[a-f0-9]{40}$/;
 const repos={catalog:'PokeAPI/pokeapi',api:'PokeAPI/api-data',art:'PokeAPI/sprites'};
-const origin='https://pokemon-5nj.pages.dev';
+import {siteBrand} from '../src/config/site-brand.mjs';
+const origin=siteBrand.previewOrigin;
+const origins=[siteBrand.confirmedOrigin,siteBrand.previewOrigin];
 const out='qa-output/maintenance.json';
 const coverageFile='src/data/maintenance-coverage.json';
 const get=async(url,options={})=>{
@@ -47,7 +49,7 @@ export function compatibleCatalog(old,newer){
  return [...after.keys()].filter(id=>!before.has(id)||JSON.stringify(before.get(id))!==JSON.stringify(after.get(id)));
 }
 export function previewOnly(manifest,rights){
- return manifest.approval==='pending'&&manifest.productionOrigin===null&&manifest.routes.length===13&&manifest.routes.every(r=>!r.publicApproval&&!r.commercialApproval&&!r.indexing)&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).length===2&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).every(r=>r.allowed_public==='false'&&r.allowed_commercial==='false'&&['pending','blocked'].includes(r.status));
+ return manifest.approval==='pending'&&(manifest.productionOrigin===null||manifest.productionOrigin===siteBrand.confirmedOrigin)&&manifest.routes.length===13&&manifest.routes.every(r=>!r.publicApproval&&!r.commercialApproval&&!r.indexing)&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).length===2&&rights.filter(r=>['species','sprites'].includes(r.asset_id)).every(r=>r.allowed_public==='false'&&r.allowed_commercial==='false'&&['pending','blocked'].includes(r.status));
 }
 export function additionsOnly(a,b,keys){return keys.every(k=>!a.has(k)||b.has(k));}
 export function coverageFrom(snapshot,evolutionRows,normal,shiny){
@@ -71,11 +73,19 @@ async function main(){
  try{
   const manifest=JSON.parse(await txt('docs/route-release-manifest.json'));const {csv,files}=await import('../src/data/catalog-source.mjs');const rights=csv(await txt('docs/ASSET_RIGHTS_REGISTER.csv'));
   assert.ok(previewOnly(manifest,rights),'Formal release rights/domain require explicit maintenance approval; no automatic preview-to-public transition');
-  const info=await (await get(origin+'/build-info.json?maintenance='+Date.now())).json();
-  const expectedLive=process.env.MAINTENANCE_LIVE_BASE||report.base;assert.match(expectedLive,sha);if(mode==='prepare')assert.equal(expectedLive,report.base,'Cannot override deployment identity for preparation');assert.equal(info.commit,expectedLive,'Live deployment is not the expected main revision');report.liveCommit=info.commit;assert.equal(info.routeCount,13);assert.equal(info.indexing,false);assert.equal(info.ads,false);
-  for(const p of [...manifest.routes.map(r=>r.url),'/about/','/contact/','/credits/','/privacy/','/terms/']){
-   const response=await get(origin+p);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const html=await response.text();assert.match(html,/<h1\b/);assert.match(html,/noindex/);if(manifest.routes.some(r=>r.url===p)){assert.match(html,/application\/ld\+json/);assert.match(html,/meta name="description"/);assert.match(html,/Critter Slate/);}
-  }report.health.pages=18;
+  const expectedLive=process.env.MAINTENANCE_LIVE_BASE||report.base;assert.match(expectedLive,sha);if(mode==='prepare')assert.equal(expectedLive,report.base,'Cannot override deployment identity for preparation');
+  report.health.origins={};
+  for(const liveOrigin of origins){
+   const info=await (await get(liveOrigin+'/build-info.json?maintenance='+Date.now())).json();
+   assert.equal(info.commit,expectedLive,'Live deployment is not the expected main revision: '+liveOrigin);assert.equal(info.routeCount,13);assert.equal(info.indexing,false);assert.equal(info.ads,false);
+   const pages=[...manifest.routes.map(r=>r.url),'/about/','/contact/','/credits/','/privacy/','/terms/'];
+   for(const p of pages){
+    const response=await get(liveOrigin+p);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const html=await response.text();assert.match(html,/<h1\b/);assert.match(html,/noindex/);if(manifest.routes.some(r=>r.url===p)){assert.match(html,/application\/ld\+json/);assert.match(html,/meta name="description"/);assert.match(html,/Critter Slate/);}
+   }
+   report.health.origins[liveOrigin]={commit:info.commit,pages:pages.length,pass:true};
+  }
+  report.liveCommit=expectedLive;report.health.pages=18;
+
   const goRows=[];
   for(const name of ['pokemon_stats.json','pokemon_evolutions.json']){
    const response=await get('https://pogoapi.net/api/v1/'+name);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length<=4000000,'GO source too large');const data=JSON.parse(bytes);assert.ok(Array.isArray(data)&&data.length>0,'GO source empty');report.health[name]={rows:data.length,sha256:hash(bytes)};goRows.push(data);

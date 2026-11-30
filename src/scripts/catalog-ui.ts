@@ -1,5 +1,5 @@
 import {coverage} from '../data/catalog-version.mjs';
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,cleanCatalogCaches} from '../data/catalog';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,hostedAutoCatalog,cleanCatalogCaches} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
@@ -35,10 +35,14 @@ if(realCatalog){const label=document.querySelector('#eligible-label');if(label)l
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
-const hosted=hostedPreviewCatalog()&&!staticPath;
+const hosted=hostedAutoCatalog()&&!staticPath;
 const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen()&&!sharedDemo;
 const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo;
+if(hosted&&!hostedPreviewCatalog()){
+ const note=document.querySelector('.catalog-source-note p');if(note)note.textContent='The main domain automatically loads pinned game data into browser storage. Original stat profiles are used instead of official character artwork. Choose demo to opt out.';
+ const guide=document.querySelector('.guide-intro');if(guide)for(const p of guide.querySelectorAll('p'))if(p.textContent?.includes('The hosted preview defaults to pictures when the real catalog is loaded.'))p.textContent=p.textContent?.replace('The hosted preview defaults to pictures when the real catalog is loaded. In builds without reference images, use text clues or select local media you have permission to use.','On this domain, use text clues or original stat profiles. Picture and silhouette modes require local media you have permission to use.')??'';
+}
 if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':'Demo selected or shared demo link. Real data is available on request.';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
 if(staticPath){

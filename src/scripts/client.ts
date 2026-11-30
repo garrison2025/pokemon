@@ -13,7 +13,7 @@ import {favoritesByType,wheelPool,hatchEstimate,hatchGames,hatchBoostSupported,t
 import {regionalStarterIds,supportsSex,answerMatches,parseSharedIds} from '../lib/tool-gaps';
 import {startRanking,decide,rivalIndex,rankedRows,validRanking,moveRankGroup,type Ranking} from '../lib/favorite-ranking';
 import {allowedTypes,typeFactor,defenseFactor,teamCoverage,offenseCoverage,offenseFactor,specialMoves,type OffensiveAbility,type RuleSet,type Ability} from '../lib/type-rules';
-import {creatures,stats,realCatalog,catalogKey,staticCatalogPath,chooseDemo,demoChosen,catalogRead,catalogWrite,hostedPreviewCatalog,acceptsCatalog,knownRealCatalog,toolStorageKey,readToolStorage} from '../data/catalog';
+import {creatures,stats,realCatalog,catalogKey,staticCatalogPath,chooseDemo,demoChosen,catalogRead,catalogWrite,hostedPreviewCatalog,hostedAutoCatalog,acceptsCatalog,knownRealCatalog,toolStorageKey,readToolStorage} from '../data/catalog';
 import {types,multiplier,seeded,random,sample,natures,names,compatibility,ivCandidates,cp} from '../lib/engine';
 const main=document.querySelector<HTMLElement>('main[data-tool]')!;
 const id=main.dataset.tool!;
@@ -69,7 +69,7 @@ function applyLocalArt(art:HTMLElement,c:typeof creatures[number],shiny=false){
 function approvedResultArt(c:typeof creatures[number]){
  const art=node('div','','creature-art');elementColor(art,c.types[0]);art.dataset.localMediaId=String(c.id);art.append(node('span',c.isDefault?'Base stat profile':'Form · stat profile','fixture-mark'),statPortrait(c));applyLocalArt(art,c);return art;
 }
-function showResultVisuals(){return realCatalog&&(hostedPreviewCatalog()||!!document.querySelector('meta[name="atlas-default-media"]')||localMedia.count('image')>0);}
+function showResultVisuals(){return realCatalog&&(hostedAutoCatalog()||!!document.querySelector('meta[name="atlas-default-media"]')||localMedia.count('image')>0);}
 function refreshLocalArt(){for(const art of result.querySelectorAll<HTMLElement>('[data-local-media-id]')){const c=creatures.find(x=>x.id===Number(art.dataset.localMediaId));if(c)applyLocalArt(art,c,art.dataset.localShiny==='true');}}
 function setupLocalMedia(){
  if(!realCatalog||!['G01','G02','G04','G05','G11'].includes(id))return;
@@ -360,13 +360,13 @@ if(id==='G01'){const q=new URLSearchParams(location.search);for(const name of ['
    drawCatalog=required;drawn=members;traitSeeds=new Map(members.map((c,i)=>[c.id,q.has('traits')?shared[i]:newTraitSeed(c,'draw')]));drawSignature=settingsSignature();drawShiny=check('shiny');drawSex=val('sexFilter');drawNature=val('assignedNature');captureTraits();animatedSlot=-1;showDraw();msg(legacy?'Shared team loaded from an earlier catalog. Exact member IDs retained; current stats, filters and simulated traits may differ.':'Shared team loaded');
   }
  }else if(form.checkValidity()){
-  if(realCatalog||demoChosen()||q.has('seed')&&!staticCatalogPath()&&!hostedPreviewCatalog())generate(q.has('seed'));
+  if(realCatalog||demoChosen()||q.has('seed')&&!staticCatalogPath()&&!hostedAutoCatalog())generate(q.has('seed'));
   else{
    clear();const intro=node('section','','first-data-choice');intro.id='first-data-choice';
    intro.append(node('h3',staticCatalogPath()?'Real game catalog':'Choose your Pokémon data','match-title'),node('p','Load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once to generate real Pokémon. The preview can also use 12 fictional example creatures, which are not Pokémon.'));
    const actions=node('div','','result-actions');const real=button('Load real Pokémon data',()=>{const control=document.querySelector<HTMLButtonElement>('#load-catalog');if(control){control.click();document.querySelector('#catalog-status')?.scrollIntoView({block:'nearest'});}},actions);real.id='choose-real';real.className='primary';
    const demo=button('Try fictional demo',()=>{chooseDemo();generate();},actions);demo.id='choose-demo';
-   intro.append(actions,node('p',staticCatalogPath()?'This review loads a verified same-origin catalog automatically. Retry if loading fails, or choose the fictional demo.':hostedPreviewCatalog()?'This hosted preview loads pinned community data automatically. GitHub receives source requests; choose the fictional demo to opt out. Reference artwork is loaded from PokéAPI on this preview.':'The real catalog is downloaded from the pinned community source only on request and cached on this device. No official artwork is included.','fine'));result.append(intro);
+   intro.append(actions,node('p',staticCatalogPath()?'This review loads a verified same-origin catalog automatically. Retry if loading fails, or choose the fictional demo.':hostedPreviewCatalog()?'This hosted preview loads pinned community data automatically. GitHub receives source requests; choose the fictional demo to opt out. Reference artwork is loaded from PokéAPI on this preview.':hostedAutoCatalog()?'This site loads pinned community data automatically. GitHub receives source requests. Choose demo to opt out. Original stat visualizations are used; no official artwork is included.':'The real catalog is downloaded from the pinned community source only on request and cached on this device. No official artwork is included.','fine'));result.append(intro);
   }
  }
 }catch(e){msg(e instanceof Error?e.message:String(e));}}

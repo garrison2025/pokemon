@@ -1,3 +1,4 @@
+import {siteBrand} from '../config/site-brand.mjs';
 import {coverage,pin,catalogVersion,compatibleCatalogKeys} from './catalog-version.mjs';
 import {pruneCatalogCaches,readMigratedToolValue} from '../lib/catalog-continuity.mjs';
 import {creatures as fixtures,stats} from './fixtures';
@@ -12,7 +13,9 @@ export function staticCatalogPath(){
  return new RegExp('^/data/pokemon-catalog-v2-'+pin.slice(0,12)+'-[a-f0-9]{64}\\.json$').test(value)?value:null;
 }
 // The owner's existing noindex Pages preview uses the public source in the browser, never a redistributed media pack.
-export function hostedPreviewCatalog(){return typeof location!=='undefined'&&location.protocol==='https:'&&location.hostname==='pokemon-5nj.pages.dev';}
+export function hostedPreviewCatalog(){return typeof location!=='undefined'&&location.origin===siteBrand.previewOrigin;}
+// Main-domain preview can use factual browser-local data without extending external artwork permission.
+export function hostedAutoCatalog(){return typeof location!=='undefined'&&(location.origin===siteBrand.confirmedOrigin||location.origin===siteBrand.previewOrigin);}
 export function activeCatalogStorage(){const path=staticCatalogPath();return path?'atlas:static-catalog:'+path.split('-').at(-1)!.slice(0,-5):browserCatalogStorage;}
 let demoInPage=false;
 export function catalogRead(key:string){if(typeof window==='undefined')return null;for(const type of ['localStorage','sessionStorage'] as const){try{const value=window[type].getItem(key);if(value!==null)return value;}catch{}}return null;}
