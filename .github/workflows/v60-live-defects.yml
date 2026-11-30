@@ -1,0 +1,42 @@
+name: V60 live defect acceptance (isolated)
+on:
+  push:
+    branches: [qa/v60-live-acceptance]
+permissions:
+  contents: read
+jobs:
+  actual-live-defects:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright" node_modules
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Confirm exact accepted source tree on main
+        run: |
+          for i in $(seq 1 40); do
+            git fetch --no-tags --depth=1 origin main
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "7ff3ba6ca7bbe792adebea6aa059d0cf6b8a77e6" ]; then
+              echo "EXPECTED_LIVE_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Wait for Cloudflare production-branch deployment
+        run: GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+      - name: Run direct live defect cases, all routes and both widths
+        run: node tests/v60-live-defects.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v60-live-defect-evidence
+          path: qa-output/*.json
+          if-no-files-found: warn
