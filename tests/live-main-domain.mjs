@@ -8,7 +8,7 @@ assert.ok(source===origin||/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(source),'Use a
 const isolated=source!==origin,expected=process.env.EXPECTED_LIVE_SHA;
 assert.match(expected||'',/^[a-f0-9]{40}$/);
 const response=await fetch(source+'/build-info.json?check='+Date.now(),{signal:AbortSignal.timeout(20000)});
-assert.equal(response.status,200);assert.match(response.headers.get('x-robots-tag')||'',/noindex/);
+assert.equal(response.status,200);if(!isolated)assert.match(response.headers.get('x-robots-tag')||'',/noindex/);
 const info=await response.json();assert.equal(info.commit,expected);assert.equal(info.indexing,false);assert.equal(info.ads,false);
 const results=[],browser=await chromium.launch({headless:true});
 try{
@@ -29,7 +29,7 @@ try{
   assert.equal(await page.locator('.compare-stat').count(),6);
   await page.goto(origin+'/contact/');assert.equal(await page.locator('a[href="mailto:'+siteBrand.contactEmail+'"]').count(),1);
   for(const path of ['/','/favorite-pokemon-picker/','/pokemon-name-generator/','/pokemon-wheel/','/guess-the-pokemon/','/pokemon-type-calculator/','/random-pokemon-type-generator/','/pokemon-breeding-calculator/','/pokemon-nature-chart/','/pokemon-iv-calculator/','/compare-pokemon/','/pokemon-go-evolution-calculator/','/daily-pokemon-guess/']){
-   const res=await page.goto(origin+path);assert.equal(res.status(),200,path);await page.locator('#tool-form').waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,path+' overflow');
+   const res=await page.goto(origin+path);assert.equal(res.status(),200,path);if(!isolated)assert.match(res.headers()['x-robots-tag']||'',/noindex/);assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);await page.locator('#tool-form').waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,path+' overflow');
   }
   assert.equal(downloads,18);assert.deepEqual(art,[]);assert.deepEqual(errors,[]);
   results.push({width,routes:13,autoCatalog:true,records:coverage.records,catalogRequests:downloads,externalArtworkRequests:art.length,statVisuals:true,textQuiz:true,comparison:true,contact:true,pass:true});await ctx.close();
