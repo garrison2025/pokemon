@@ -26,3 +26,5 @@
 /* Numeric labels must not lose text contrast to translucent decorative layers. */
 .atlas .creature-art .number{opacity:1;background:var(--element-bg,#fff);color:var(--element-ink,#245e94);border-radius:3px;padding:1px 3px}
 .atlas .creature-art:has(.stat-portrait)::before,.atlas .creature-art:has(.stat-portrait)::after{display:none}
+
+.comparison-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;margin:0 0 12px}.comparison-media-card{min-width:0;text-align:center;overflow-wrap:anywhere}.comparison-media-card .creature-art,.wheel-media-result .creature-art{position:relative;height:126px;overflow:hidden;border-radius:12px}.wheel-media-result{max-width:210px;margin:8px auto}.comparison-media-card strong{display:block;margin:6px 0}.comparison-media-card .fixture-mark,.wheel-media-result .fixture-mark{z-index:1}
