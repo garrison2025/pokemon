@@ -7,7 +7,7 @@ test('single manifest supplies counts and source pins without rewriting business
  assert.equal(old.records,old.defaultSpecies+old.alternateVarieties);
  assert.match(old.pins.catalog,/^[a-f0-9]{40}$/);assert.match(old.pins.api,/^[a-f0-9]{40}$/);assert.match(old.pins.art,/^[a-f0-9]{40}$/);
  assert.ok(old.previousCatalogPins.every((p:string)=>/^[a-f0-9]{40}$/.test(p)&&p!==old.pins.catalog));
- const runtime=readFileSync('src/data/catalog.ts','utf8');assert.match(runtime,/coverage\.records/);assert.match(runtime,/coverage\.defaultSpecies/);
+ const runtime=readFileSync('src/data/catalog.ts','utf8'),validator=readFileSync('src/data/catalog-validation.ts','utf8');assert.match(runtime,/from ['"]\.\/catalog-validation['"]/);assert.match(validator,/coverage\.records/);assert.match(validator,/coverage\.defaultSpecies/);assert.match(validator,/from ['"]\.\/catalog-version\.mjs['"]/);
 });
 test('coverage is computed from actual identities and source rows; unsupported holes block',()=>{
  const base={records:[{id:1,isDefault:true,generation:9,abilities:['x']},{id:10001,isDefault:false,generation:9,abilities:[]}],manifest:Object.fromEntries(Object.keys(old.csvRows).map(k=>[k,{rows:1}]))};
