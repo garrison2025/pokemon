@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {sortGameVersions} from '../src/lib/egg-move-source.ts';test('pinned version group order and unknown fallback',()=>{assert.deepEqual(sortGameVersions(['champions','scarlet-violet','red-blue','red-green-japan','red-blue','unknown']),['red-green-japan','red-blue','scarlet-violet','champions','unknown']);});

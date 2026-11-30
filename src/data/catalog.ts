@@ -12,7 +12,7 @@ export function staticCatalogPath(){
 export function activeCatalogStorage(){const path=staticCatalogPath();return path?'atlas:static-catalog:'+path.split('-').at(-1)!.slice(0,-5):browserCatalogStorage;}
 let demoInPage=false;
 export function catalogRead(key:string){if(typeof window==='undefined')return null;for(const type of ['localStorage','sessionStorage'] as const){try{const value=window[type].getItem(key);if(value!==null)return value;}catch{}}return null;}
-export function catalogWrite(key:string,value:string){for(const type of ['localStorage','sessionStorage'] as const){try{window[type].setItem(key,value);return type;}catch{}}return null;}
+export function catalogWrite(key:string,value:string){for(const type of ['localStorage','sessionStorage'] as const){try{window[type].setItem(key,value);if(type==='localStorage'){try{sessionStorage.removeItem(key);}catch{}}else{try{localStorage.removeItem(key);}catch{}}return type;}catch{}}return null;}
 export function catalogRemove(key:string){for(const type of ['localStorage','sessionStorage'] as const)try{window[type].removeItem(key);}catch{}}
 export function chooseDemo(){demoInPage=true;catalogWrite('atlas:demo-choice','true');}
 export function demoChosen(){return demoInPage||catalogRead('atlas:demo-choice')==='true';}
