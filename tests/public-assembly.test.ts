@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {csv} from '../src/data/catalog-source.mjs';
 import {publicReleaseCheck} from '../scripts/public-release-check.mjs';
-import {publicToolHtml,publicHeaders,publicSupportHtml} from '../scripts/public-assembly.mjs';
+import {publicToolHtml,publicHeaders,publicSupportHtml,publicSeoGraph} from '../scripts/public-assembly.mjs';
 const ledger=JSON.parse(readFileSync('docs/keyword-ledger-v15.json','utf8'));
 const manifest=JSON.parse(readFileSync('docs/route-release-manifest.json','utf8'));
 Object.assign(manifest,{approval:'pending',productionOrigin:null,rightsContactEmail:null,rightsContactEvidence:null,releaseEvidence:null});for(const r of manifest.routes)Object.assign(r,{publicApproval:false,commercialApproval:false,indexing:false,approvalEvidence:null});
@@ -31,4 +31,13 @@ test('synthetic approval is explicit, never enables advertisements',()=>{
  assert.throws(()=>publicToolHtml(h.replace('atlas-static-evolution','missing'),result.plan!.routes[0]));
  const headers=publicHeaders('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n');assert.doesNotMatch(headers.split('/data/pokemon-*')[0],/X-Robots-Tag/);assert.match(headers,/X-Robots-Tag: noindex, nofollow/);assert.match(headers,/immutable/);assert.match(headers,/nosniff/);
  const contact=publicSupportHtml(readFileSync('src/pages/contact.astro','utf8'),'contact','https://example.test','contact@example.test');assert.match(contact,/mailto:contact@example.test/);assert.doesNotMatch(contact,/not yet configured/);
+});
+
+test('production schema uses canonical origin and visible two-item breadcrumb only off home',()=>{
+ const sample='<html><head><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:'Type calculator',description:'Calculate types',offers:{price:0}})+'</script></head><body><h2 id="guide-heading">Guide</h2></body></html>';
+ const path='https://example.test/pokemon-type-calculator/';const out=publicSeoGraph(sample,{canonical:path});
+ const data=JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+ assert.deepEqual(data['@graph'].map((x:any)=>x['@type']),['WebSite','WebPage','WebApplication','BreadcrumbList']);
+ assert.equal(data['@graph'][1].url,path);assert.equal(data['@graph'][3].itemListElement[1].item,path);assert.match(out,/aria-label="Breadcrumb"/);assert.match(out,/aria-current="page">Type calculator/);
+ assert.doesNotMatch(publicSeoGraph(sample,{canonical:'https://example.test/'}),/BreadcrumbList/);
 });

@@ -4,7 +4,7 @@ import {cp,readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {draftMetadata} from './launch-plan.mjs';
-import {publicToolHtml,publicHeaders,publicSupportHtml} from './public-assembly.mjs';
+import {publicToolHtml,publicHeaders,publicSupportHtml,publicSeoGraph} from './public-assembly.mjs';
 export async function assemblePublicCandidate({decision,review,stage}){
  assert.equal(decision.ready,true);
  const data=JSON.parse(await readFile(join(review,'manifest.json'),'utf8'));
@@ -17,7 +17,7 @@ export async function assemblePublicCandidate({decision,review,stage}){
  await writeFile(join(stage,'data','provenance.json'),JSON.stringify({schema:1,source:data.source,pin:data.pin,catalog:{url:data.url,sha256:data.sha256,records:data.records,defaultSpecies:data.defaultSpecies,alternateVarieties:data.alternateVarieties,sourceManifest:data.sourceManifest,quality:data.quality},evolution:data.evolution,eggMoves:data.eggMoves,learnsets:data.learnsets,notice:'/notices/pokeapi-license.txt',scope:'Normalized game-rule reference fields only; no official art, audio or flavor text; no claim of trademark license.'},null,2)+'\n');
  for(const route of decision.plan.routes){
   const file=join(stage,route.url,'index.html');
-  const html=publicToolHtml(await readFile(file,'utf8'),route);
+  const html=publicSeoGraph(publicToolHtml(await readFile(file,'utf8'),route),route);
   assert.ok(html.includes('href="'+route.canonical+'"'));assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics\.com|PokeAPI\/sprites/i);
   await writeFile(file,html);
  }

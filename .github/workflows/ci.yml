@@ -119,6 +119,18 @@ jobs:
           name: final-mobile-lab
           path: qa-output/final-mobile-lab.json
           if-no-files-found: warn
+      - name: Verify domain-deferred production SEO candidate
+        run: |
+          ATLAS_AUDIT_ROOT="$RUNNER_TEMP/atlas-audit" node tests/public-seo-lab.mjs
+          npm run release:commercial-readiness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domain-deferred-release-readiness
+          path: |
+            qa-output/public-seo-lab.json
+            qa-output/commercial-readiness.json
+          if-no-files-found: warn
       - name: Remove isolated static review (never upload)
         if: always()
         run: rm -rf .private-static-review
