@@ -123,6 +123,8 @@ async function main(){
    const [normal,shiny]=nextArtTrees||await Promise.all(['sprites/pokemon/other/official-artwork','sprites/pokemon/other/official-artwork/shiny'].map(dir=>tree(repos.art,candidate.art,dir)));
    const nextCoverage=coverageFrom(after,evolutionRows,normal,shiny);assert.ok(nextCoverage.defaultSpecies>=coverage.defaultSpecies&&nextCoverage.alternateVarieties>=coverage.alternateVarieties,'Catalog removal');
    assert.ok(nextCoverage.missingAbilityIds.every(id=>coverage.missingAbilityIds.includes(id)),'New missing abilities require review');
+   assert.ok(nextCoverage.normalMissing.every(id=>id>nextCoverage.defaultSpecies),'Default species artwork incomplete; manual review');
+   assert.ok(nextCoverage.shinyMissing.every(id=>id>nextCoverage.defaultSpecies),'Default shiny artwork incomplete; manual review');
    // New records need API data before they can become a supported tool record.
    const apiForms=await tree(repos.api,candidate.api,'data/api/v2/pokemon');const oldIds=new Set(baseline.records.map(r=>r.id));for(const record of after.records.filter(r=>!oldIds.has(r.id))){assert.ok(apiForms.has(String(record.id)),'Missing API form '+record.id);const form=JSON.parse(await raw(repos.api,candidate.api,'data/api/v2/pokemon/'+record.id+'/index.json',4000000));assert.equal(form.id,record.id);assert.equal(form.name,record.identifier);assert.ok(Array.isArray(form.moves),'Missing learnset');}
    const {updateCoverageFiles}=await import('./maintenance-coverage.mjs');await updateCoverageFiles(coverage,nextCoverage);await writeFile(coverageFile,JSON.stringify(nextCoverage,null,2)+'\\n');report.coverage=nextCoverage;
