@@ -6,7 +6,7 @@ const host='http://127.0.0.1:4323';
 const server=startAstroTestServer('preview',4323);
 let browser;
 try{for(let i=0;i<90;i++){try{if((await fetch(host)).ok)break}catch{}if(i===89)throw Error('Preview failed');await new Promise(r=>setTimeout(r,500));}
-browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1280,height:900}});const page=await context.newPage();const errors=[];let downloads=0;page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/'))downloads++});
+browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1280,height:900}});const page=await context.newPage();const errors=[];let downloads=0;page.on('pageerror',e=>errors.push(e.message));context.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/'))downloads++});
 await page.goto(host+'/');await page.locator('#choose-real').waitFor();assert.equal(downloads,0);assert.equal(await page.locator('#result .result-card').count(),0);
 await page.goto(host+'/?count=3&team=1,25,150&catalog='+catalogVersion+'&traits=00000001,00000002,00000003');await page.locator('#load-catalog').waitFor();assert.equal(downloads,0);assert.match(await page.locator('#message').innerText(),/requires the matching game catalog/);assert.equal(await page.locator('#result .result-card').count(),0);
 await page.locator('#load-catalog').click();await page.locator('#catalog-mode').filter({hasText:coverage.records.toLocaleString('en-US')}).waitFor({timeout:180000}).catch(async e=>{throw Error('Catalog hydration failed: '+await page.locator('#catalog-status').innerText(),{cause:e});});
@@ -27,15 +27,22 @@ await hosted.route('https://pokemon-5nj.pages.dev/**',async route=>{
  const response=await route.fetch({url:host+u.pathname+u.search});
  await route.fulfill({response});
 });
-const h=await hosted.newPage();let hostedRequests=0,artRequests=0;
-h.on('request',req=>{if(req.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))hostedRequests++;if(req.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))artRequests++});
+const h=await hosted.newPage();let hostedRequests=0,artRequests=0,workerStarts=0;
+h.on('worker',()=>workerStarts++);
+hosted.on('request',req=>{if(req.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))hostedRequests++;if(req.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))artRequests++});
+for(const path of ['/pokemon-name-generator/','/pokemon-wheel/','/pokemon-type-calculator/','/random-pokemon-type-generator/','/pokemon-breeding-calculator/','/pokemon-nature-chart/','/pokemon-iv-calculator/','/pokemon-go-evolution-calculator/']){
+ await h.goto('https://pokemon-5nj.pages.dev'+path);await h.locator('#catalog-mode').filter({hasText:'Ready · optional Pokémon catalog'}).waitFor();
+ assert.equal(hostedRequests,0,path+' unexpectedly downloaded catalog');
+ await h.locator('#tool-form button[type=submit]').click();
+ assert.equal(hostedRequests,0,path+' basic calculation unexpectedly downloaded catalog');
+}
 await h.goto('https://pokemon-5nj.pages.dev/?count=3&team=1,25,150&catalog='+catalogVersion+'');
 await h.locator('#result .result-card').first().waitFor({timeout:180000});
 assert.deepEqual(await h.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
 assert.equal(await h.locator('#result .stat-portrait').count(),3);
 assert.equal(await h.locator('#result .local-character-image').count(),0);
 assert.equal(await h.locator('#legacy-domain-link').getAttribute('href'),'https://critterslate.com/?count=3&team=1,25,150&catalog='+catalogVersion);
-assert.equal(hostedRequests,17);
+assert.equal(hostedRequests,17);assert.ok(workerStarts>0,'Dedicated catalog worker did not start');
 await h.goto('https://pokemon-5nj.pages.dev/guess-the-pokemon/');
 assert.equal(await h.getByLabel('Quiz clue style').inputValue(),'Text clues');assert.match(await h.title(),/Text & Visual Stats Quiz/);
 await h.locator('#tool-form button[type=submit]').click();await h.getByRole('button',{name:'Skip / reveal'}).click();

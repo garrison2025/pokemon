@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {needsAutoCatalog,requiresCatalogForMode} from '../src/config/catalog-load-policy.mjs';
+test('only five species-dependent default tasks auto-load the catalog',()=>{const ids=Array.from({length:13},(_,i)=>'G'+String(i+1).padStart(2,'0'));assert.deepEqual(ids.filter(id=>needsAutoCatalog(id)),['G01','G02','G05','G11','G13']);assert.ok(ids.every(id=>needsAutoCatalog(id,true)));});
+test('optional wheel and dual-type modes explicitly require real data; basic modes do not',()=>{assert.equal(requiresCatalogForMode('G04','Wheel','Custom list'),false);assert.equal(requiresCatalogForMode('G04','Wheel','Catalog pool'),true);assert.equal(requiresCatalogForMode('G04','Adventure','Custom list'),true);assert.equal(requiresCatalogForMode('G07','Picker',''),false);assert.equal(requiresCatalogForMode('G07','Existing dual types',''),true);});

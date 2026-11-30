@@ -17,7 +17,7 @@ try{
   const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
   if(isolated)await ctx.route(origin+'/**',async route=>{const u=new URL(route.request().url());await route.fulfill({response:await route.fetch({url:source+u.pathname+u.search})});});
   const page=await ctx.newPage(),errors=[],art=[];let downloads=0;
-  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))downloads++;if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))art.push(r.url());});
+  page.on('pageerror',e=>errors.push(e.message));ctx.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))downloads++;if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))art.push(r.url());});
   await page.goto(origin+'/?count=3&team=1,25,150&catalog='+catalogVersion);
   await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3,null,{timeout:180000});
   assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
