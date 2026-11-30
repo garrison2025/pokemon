@@ -1,0 +1,54 @@
+name: V73 production performance acceptance and bottleneck report
+on:
+  push:
+    branches: [qa/v73-production-performance-budget]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: v73-production-performance-budget
+  cancel-in-progress: false
+jobs:
+  performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CANDIDATE_HEAD: 073fb0031e777d242068c10f9589cc4a03211820
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Install pinned isolated performance tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-performance" node_modules qa-output
+          npm install --prefix "$RUNNER_TEMP/atlas-performance" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0 lighthouse@12.8.2
+          ln -s "$RUNNER_TEMP/atlas-performance/node_modules/playwright" node_modules/playwright
+          node node_modules/playwright/cli.js install --with-deps chromium
+          echo "ATLAS_AUDIT_ROOT=$RUNNER_TEMP/atlas-performance" >> "$GITHUB_ENV"
+      - name: Require exact merged release and actual hosted version
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 100); do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/79" > qa-output/performance-pr.json
+            test "$(jq -r .head.sha qa-output/performance-pr.json)" = "$CANDIDATE_HEAD"
+            if [ "$(jq -r .merged qa-output/performance-pr.json)" = true ]; then break; fi
+            test "$(jq -r .state qa-output/performance-pr.json)" = open
+            if [ "$i" = 100 ]; then exit 1; fi
+            sleep 15
+          done
+          sha=$(jq -er '.merge_commit_sha' qa-output/performance-pr.json)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$sha" --jq .tree.sha)" = "5f1acfdeb0573eb5b93dadc5c64f0685ac8acf3a"
+          echo "EXPECTED_LIVE_SHA=$sha" >> "$GITHUB_ENV"
+          LIVE_ORIGIN=https://critterslate.com GITHUB_SHA="$sha" node scripts/wait-preview.mjs
+      - name: Test all 13 live routes against explicit performance budgets
+        run: node tests/qa-production-performance-budget.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-performance-budget
+          path: qa-output/
+          if-no-files-found: warn
