@@ -1,0 +1,98 @@
+name: V67 one-time gated merge and live acceptance
+on:
+  push:
+    branches: [qa/v67-final-acceptance]
+permissions:
+  contents: read
+concurrency:
+  group: v67-final-acceptance
+  cancel-in-progress: false
+jobs:
+  gated-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_HEAD: 8afc5f31296d6e27b4eae1c53a187d7867b6864b
+      PREREQUISITE_TREE: 331c74d7dcc3808e4701902a2f7d13ff3c77a151
+      EXPECTED_TREE: 5012eb0ad4477a882739d17283f07ad63fe91095
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Prepare isolated pinned browser runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright" node_modules
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Require the preceding V66 release and exact live acceptance
+        run: |
+          set -euo pipefail
+          mkdir -p qa-output
+          for i in $(seq 1 60); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/46390377012" > qa-output/v66-prerequisite.json
+            status=$(jq -r .status qa-output/v66-prerequisite.json)
+            if [ "$status" = completed ]; then
+              jq -e '.conclusion == "success"' qa-output/v66-prerequisite.json
+              break
+            fi
+            if [ "$i" = 60 ]; then exit 1; fi
+            sleep 15
+          done
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/pulls/71" --jq 'select(.merged==true) | .merge_commit_sha')
+          test -n "$prior"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$prior"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$prior" --jq .tree.sha)" = "$PREREQUISITE_TREE"
+          echo "EXPECTED_BASE=$prior" >> "$GITHUB_ENV"
+      - name: Require exact PR head, main base and all applicable checks before merge
+        run: |
+          set -euo pipefail
+          mkdir -p qa-output
+          for i in $(seq 1 60); do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/72" > qa-output/v67-pr.json
+            gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_HEAD/check-runs?per_page=100" > qa-output/v67-checks.json
+            set +e
+            node scripts/qa-v67-release-gate.mjs
+            rc=$?
+            set -e
+            if [ "$rc" = 0 ]; then break; fi
+            if [ "$rc" != 75 ]; then exit "$rc"; fi
+            if [ "$i" = 60 ]; then exit 1; fi
+            sleep 15
+          done
+          merged=$(jq -r .merged qa-output/v67-pr.json)
+          if [ "$merged" != true ]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_BASE"
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/72/merge" -f sha="$EXPECTED_HEAD" -f merge_method=squash -f commit_title='V67: Safe legacy origin transition without external artwork (#72)' -f commit_message='Exact candidate passed all required CI and hosted preview checks.' > qa-output/v67-merge.json
+            jq -e '.merged == true' qa-output/v67-merge.json
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/72" > qa-output/v67-pr.json
+          merged_sha=$(jq -er 'select(.merged == true) | .merge_commit_sha' qa-output/v67-pr.json)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$merged_sha"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merged_sha" --jq .tree.sha)" = "$EXPECTED_TREE"
+          echo "EXPECTED_LIVE_SHA=$merged_sha" >> "$GITHUB_ENV"
+      - name: Verify actual Cloudflare deployment and exact source
+        run: |
+          GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+          node scripts/deployment-evidence.mjs verify https://pokemon-5nj.pages.dev "$EXPECTED_LIVE_SHA"
+          EXPECTED_LIVE_SHA="$EXPECTED_LIVE_SHA" node tests/live-artwork.mjs
+          LIVE_ORIGIN=https://critterslate.com GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+          node scripts/deployment-evidence.mjs verify https://critterslate.com "$EXPECTED_LIVE_SHA"
+          EXPECTED_LIVE_SHA="$EXPECTED_LIVE_SHA" node tests/live-main-domain.mjs
+          MAINTENANCE_LIVE_BASE="$EXPECTED_LIVE_SHA" node scripts/semimonthly-maintenance.mjs scan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v67-final-acceptance
+          path: qa-output/
+          if-no-files-found: warn
