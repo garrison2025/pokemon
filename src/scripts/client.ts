@@ -75,18 +75,18 @@ function setupLocalMedia(){
  const describe=(skipped=0)=>localMedia.count('image')+' images · '+localMedia.count('shiny')+' shiny images · '+localMedia.count('cry')+' sounds · '+skipped+' skipped'+(saved?' · saved on this device':' · this page only');
  const stopQuiz=()=>{if(id==='G05'){cancelQuiz();clear();}};
  const lock=(value:boolean)=>{busy=value;input.disabled=value;folder.disabled=value;remove.disabled=value;save.disabled=value;if(!value)syncMediaOptions();};
- const remove=button('Clear local media',async()=>{if(busy)return;lock(true);stopQuiz();select.value='Text clues';clueKind='Text clues';localMedia.clear();input.value='';folder.value='';refreshLocalArt();try{await localMedia.forget();saved=false;status.textContent='No local media selected.';}catch(e){status.textContent='Local files removed from this page, but saved storage could not be deleted. Clear browser site data.';}finally{lock(false);}},panel);
+ const remove=button('Clear local media',async()=>{if(busy)return;lock(true);stopQuiz();select.value='Text clues';clueKind='Text clues';localMedia.clear();input.value='';folder.value='';refreshLocalArt();syncMediaOptions();try{await localMedia.forget();saved=false;status.textContent='No local media selected.';}catch(e){status.textContent='Local files removed from this page, but saved storage could not be deleted. Clear browser site data.';}finally{lock(false);}},panel);
  const save=button('Remember media on this device',async()=>{if(busy)return;lock(true);try{await localMedia.save();saved=true;status.textContent=describe();}catch(e){status.textContent='Could not save local media: '+(e instanceof Error?e.message:String(e));}finally{lock(false);}},panel);
  panel.append(node('p','Remember is optional. Saved files are stored in browser IndexedDB and reused on supported tools; clear local media deletes the saved pack. This does not send files to the website.','fine'));
  const importFiles=async(files:File[])=>{if(busy||!files.length)return;lock(true);status.textContent='Checking local files…';try{stopQuiz();
- const skipped=await localMedia.replace(files,ids,identifiers);saved=false;let storageWarning='';try{await localMedia.forget();}catch{storageWarning=' · Could not remove older saved pack; clear browser site data if needed.';}status.textContent=describe(skipped)+storageWarning;refreshLocalArt();
+ const skipped=await localMedia.replace(files,ids,identifiers);saved=false;let storageWarning='';try{await localMedia.forget();}catch{storageWarning=' · Could not remove older saved pack; clear browser site data if needed.';}refreshLocalArt();syncMediaOptions();status.textContent=describe(skipped)+storageWarning;
  }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{input.value='';folder.value='';lock(false);}};
  input.addEventListener('change',()=>void importFiles(Array.from(input.files||[])));
  folder.addEventListener('change',()=>void importFiles(Array.from(folder.files||[])));
  form.append(panel);
  // Tool reset does not delete an explicitly saved pack; clearing media is a separate action.
  form.addEventListener('reset',()=>{select.value='Text clues';clueKind='Text clues';queueMicrotask(syncMediaOptions);});
- lock(true);void localMedia.restore(ids).then(restored=>{saved=restored;if(restored){status.textContent=describe();refreshLocalArt();}}).catch(()=>{status.textContent='Saved media could not be restored. Choose files or clear local media.';}).finally(()=>lock(false));
+ lock(true);void localMedia.restore(ids).then(restored=>{saved=restored;if(restored){refreshLocalArt();syncMediaOptions();status.textContent=describe();}}).catch(()=>{status.textContent='Saved media could not be restored. Choose files or clear local media.';}).finally(()=>lock(false));
 }
 function fixturePortrait(creature:typeof creatures[number]){
  const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 144 132');s.setAttribute('aria-hidden','true');s.classList.add('fixture-portrait');
