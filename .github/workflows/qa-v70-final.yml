@@ -1,0 +1,77 @@
+name: V70 one-time gated merge and live acceptance
+on:
+  push:
+    branches: [qa/v70-index-acceptance]
+permissions:
+  contents: read
+concurrency:
+  group: v70-index-acceptance
+  cancel-in-progress: false
+jobs:
+  gated-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_HEAD: 9d4382b1ae131b6e31d5d569517b0de1ef97fa62
+      EXPECTED_BASE: d1334ac642ee972c864e778cf7aecdf087fc7550
+      EXPECTED_TREE: 51785a4a4ccfd80c437517c492b9a5d95a174cde
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.node-version'
+      - name: Prepare isolated pinned browser runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-playwright" node_modules
+          npm install --prefix "$RUNNER_TEMP/atlas-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+          ln -s "$RUNNER_TEMP/atlas-playwright/node_modules/playwright" node_modules/playwright
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Require exact PR head, main base and all applicable checks before merge
+        run: |
+          set -euo pipefail
+          mkdir -p qa-output
+          for i in $(seq 1 100); do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/76" > qa-output/v70-pr.json
+            gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_HEAD/check-runs?per_page=100" > qa-output/v70-checks.json
+            set +e
+            node scripts/qa-v70-release-gate.mjs
+            rc=$?
+            set -e
+            if [ "$rc" = 0 ]; then break; fi
+            if [ "$rc" != 75 ]; then exit "$rc"; fi
+            if [ "$i" = 100 ]; then exit 1; fi
+            sleep 15
+          done
+          merged=$(jq -r .merged qa-output/v70-pr.json)
+          if [ "$merged" != true ]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_BASE"
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/76/merge" -f sha="$EXPECTED_HEAD" -f merge_method=squash -f commit_title='V70: Enable main-domain indexing (#76)' -f commit_message='Exact candidate passed all required CI and hosted preview checks.' > qa-output/v70-merge.json
+            jq -e '.merged == true' qa-output/v70-merge.json
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/76" > qa-output/v70-pr.json
+          merged_sha=$(jq -er 'select(.merged == true) | .merge_commit_sha' qa-output/v70-pr.json)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$merged_sha"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merged_sha" --jq .tree.sha)" = "$EXPECTED_TREE"
+          echo "EXPECTED_LIVE_SHA=$merged_sha" >> "$GITHUB_ENV"
+      - name: Verify actual Cloudflare deployment and exact source
+        run: |
+          GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+          node scripts/deployment-evidence.mjs verify https://pokemon-5nj.pages.dev "$EXPECTED_LIVE_SHA" --expect-index
+          EXPECTED_LIVE_SHA="$EXPECTED_LIVE_SHA" node tests/live-artwork.mjs
+          LIVE_ORIGIN=https://critterslate.com GITHUB_SHA="$EXPECTED_LIVE_SHA" node scripts/wait-preview.mjs
+          node scripts/deployment-evidence.mjs verify https://critterslate.com "$EXPECTED_LIVE_SHA" --expect-index
+          EXPECTED_LIVE_SHA="$EXPECTED_LIVE_SHA" node tests/live-main-domain.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v70-final-acceptance
+          path: qa-output/
+          if-no-files-found: warn

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const p=JSON.parse(readFileSync('qa-output/v70-pr.json','utf8'));
+const c=JSON.parse(readFileSync('qa-output/v70-checks.json','utf8'));
+assert.equal(p.number,76);
+assert.equal(p.head.sha,process.env.EXPECTED_HEAD);
+assert.equal(p.base.ref,'main');
+assert.ok(p.merged||p.state==='open'&&p.base.sha===process.env.EXPECTED_BASE,'PR closed or base changed');
+const names=['verify','browser','cross-browser','live-base-evidence','smoke','Cloudflare Pages'];
+const rows=names.map(name=>{const found=c.check_runs.filter(x=>x.name===name).sort((a,b)=>b.id-a.id)[0];return {name,status:found?.status,conclusion:found?.conclusion};});
+console.log(JSON.stringify(rows));
+if(rows.some(r=>r.status==='completed'&&r.conclusion!=='success'))throw Error('A required check did not pass; refusing merge');
+if(rows.some(r=>r.status!=='completed'))process.exit(75);
