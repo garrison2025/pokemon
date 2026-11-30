@@ -5,16 +5,16 @@ const countFiles=['src/data/catalog.ts','src/lib/evolution-source.ts','src/lib/e
 export function migrateCounts(text,old,next){
  const pairs=new Map();
  for(const k of ['records','defaultSpecies','alternateVarieties','evolutionRules']){
-  for(const fmt of [n=>String(n),n=>n.toLocaleString('en-US')])pairs.set(fmt(old[k]),fmt(next[k]));
+  for(const fmt of [n=>String(n),n=>n.toLocaleString('en-US')]){const key=fmt(old[k]),value=fmt(next[k]);assert.ok(!pairs.has(key)||pairs.get(key)===value,'Ambiguous count migration');pairs.set(key,value);}
  }
  const keys=[...pairs.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replaceAll(',','[,]'));
- return text.replace(new RegExp('(?<![0-9])(?:'+keys.join('|')+')(?![0-9])','g'),v=>pairs.get(v));
+ return text.replace(new RegExp('(?<![A-Za-z0-9])(?:'+keys.join('|')+')(?![A-Za-z0-9])','g'),v=>pairs.get(v));
 }
 export function updateArtwork(text,old,next){
  assert.ok(text.includes('id<='+old.defaultSpecies)&&text.includes('id<='+(10000+old.alternateVarieties)),'Unexpected artwork range');
  return text.replace('id<='+old.defaultSpecies,'id<='+next.defaultSpecies).replace('id<='+(10000+old.alternateVarieties),'id<='+(10000+next.alternateVarieties))
- .replace(/const normalMissing=new Set\([^;]+;/,'const normalMissing=new Set('+JSON.stringify(next.normalMissing)+');')
- .replace(/const shinyMissing=new Set\([^;]+;/,'const shinyMissing=new Set('+JSON.stringify(next.shinyMissing)+');');
+ .replace(/const normalMissing=new Set(?:<number>)?\([^;]+;/,'const normalMissing=new Set<number>('+JSON.stringify(next.normalMissing)+');')
+ .replace(/const shinyMissing=new Set(?:<number>)?\([^;]+;/,'const shinyMissing=new Set<number>('+JSON.stringify(next.shinyMissing)+');');
 }
 export async function updateCoverageFiles(old,next){
  assert.ok(next.records===next.defaultSpecies+next.alternateVarieties&&next.defaultSpecies<10000,'Invalid coverage counts');

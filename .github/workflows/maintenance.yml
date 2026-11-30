@@ -9,6 +9,7 @@ on:
       - 'scripts/maintenance-coverage.mjs'
       - 'src/data/maintenance-coverage.json'
       - 'tests/maintenance-coverage.test.ts'
+      - 'scripts/maintenance-alert.sh'
   schedule:
     - cron: '23 1 1,15 * *'
   workflow_dispatch:
@@ -176,12 +177,13 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Record actionable failure without exposing credentials
         run: |
-          title='[Maintenance] Semi-monthly review required'
-          body="Automatic maintenance did not complete safely. Review https://github.com/$REPO/actions/runs/$GITHUB_RUN_ID and its artifacts. No untested candidate may be promoted; if deployment failed, inspect rollback status."
-          existing=$(gh issue list --repo "$REPO" --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "[Maintenance] Semi-monthly review required") | .number' | head -n1)
-          if [ -n "$existing" ]; then gh issue comment "$existing" --repo "$REPO" --body "$body"; else gh issue create --repo "$REPO" --title "$title" --body "$body"; fi
+          bash scripts/maintenance-alert.sh fail
+
 
   recover-alert:
     needs: [inspect, validate, promote]
@@ -193,10 +195,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Close exact outstanding maintenance incident after verified recovery
         run: |
-          set -euo pipefail
-          existing=$(gh issue list --repo "$REPO" --state open --search '[Maintenance] Semi-monthly review required in:title' --json number,title --jq '.[] | select(.title == "[Maintenance] Semi-monthly review required") | .number')
-          for issue in $existing; do
-            gh issue close "$issue" --repo "$REPO" --comment "Recovered in successful maintenance run https://github.com/$REPO/actions/runs/$GITHUB_RUN_ID"
-          done
+          bash scripts/maintenance-alert.sh recover

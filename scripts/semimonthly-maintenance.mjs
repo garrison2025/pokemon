@@ -45,7 +45,7 @@ export function compatibleCatalog(old,newer){
  const before=new Map(old.records.map(r=>[r.id,r])),after=new Map(newer.records.map(r=>[r.id,r]));
  assert.equal(before.size,old.records.length,'Duplicate baseline IDs');assert.equal(after.size,newer.records.length,'Duplicate candidate IDs');assert.ok(after.size>=before.size&&after.size-before.size<=100,'Removal or oversized catalog change');
  for(const [id,a] of before){const b=after.get(id);assert.ok(b,'Removed catalog ID '+id);for(const k of ['id','speciesId','identifier','isDefault','generation'])assert.equal(b[k],a[k],'Catalog identity or generation changed: '+id+' '+k);}
- for(const [id,b] of after){if(before.has(id))continue;assert.ok(Number.isSafeInteger(id)&&id>0&&b.generation>=1&&b.generation<=9,'Unsupported new catalog identity/generation');assert.ok(b.isDefault?b.generation===9:after.has(b.speciesId),'New species outside supported generation or orphan form');assert.ok(Array.isArray(b.types)&&b.types.length>0&&Array.isArray(b.stats)&&b.stats.length===6,'Incomplete new record');}
+ for(const [id,b] of after){if(before.has(id))continue;assert.ok(Number.isSafeInteger(id)&&id>0&&b.generation>=1&&b.generation<=9,'Unsupported new catalog identity/generation');assert.ok(b.isDefault?(b.generation===9&&b.id===b.speciesId):after.get(b.speciesId)?.isDefault===true,'New species outside supported generation or orphan form');assert.ok(Array.isArray(b.types)&&b.types.length>0&&Array.isArray(b.stats)&&b.stats.length===6,'Incomplete new record');}
  return [...after.keys()].filter(id=>!before.has(id)||JSON.stringify(before.get(id))!==JSON.stringify(after.get(id)));
 }
 export function previewOnly(manifest,rights){
@@ -87,7 +87,7 @@ async function main(){
    if(kind==='catalog'){
     const keys=[...new Set([...files,'pokemon_evolution','evolution_triggers','items','locations','moves','pokemon_moves','move_names','pokemon_move_methods','generations','regions'])].map(k=>k+'.csv');
     const [a,b]=await Promise.all([tree(repo,old,'data/v2/csv'),tree(repo,next,'data/v2/csv')]);assert.ok(sameCoverage(a,b,keys),'Data source file coverage changed');
-    report.sources[kind].changed=changedEntries(a,b,keys);if(report.sources[kind].changed.length)candidate[kind]=next;
+    report.sources[kind].changed=changedEntries(a,b,keys);if(report.sources[kind].changed.length){for(const name of report.sources[kind].changed){const [oldBytes,newBytes]=await Promise.all([raw(repo,old,'data/v2/csv/'+name),raw(repo,next,'data/v2/csv/'+name)]);assert.equal(newBytes.toString('utf8').split(/\r?\n/,1)[0],oldBytes.toString('utf8').split(/\r?\n/,1)[0],'Changed CSV schema: '+name);}candidate[kind]=next;}
    }else if(kind==='api'){
     // Form IDs and moves are used, not the API repository code.
     const [a,b]=await Promise.all([tree(repo,old,'data/api/v2/pokemon'),tree(repo,next,'data/api/v2/pokemon')]);const keys=[...new Set([...a.keys(),...b.keys()])].filter(k=>/^\d+$/.test(k));
@@ -127,7 +127,7 @@ async function main(){
    assert.ok(nextCoverage.shinyMissing.every(id=>id>nextCoverage.defaultSpecies),'Default shiny artwork incomplete; manual review');
    // New records need API data before they can become a supported tool record.
    const apiForms=await tree(repos.api,candidate.api,'data/api/v2/pokemon');const oldIds=new Set(baseline.records.map(r=>r.id));for(const record of after.records.filter(r=>!oldIds.has(r.id))){assert.ok(apiForms.has(String(record.id)),'Missing API form '+record.id);const form=JSON.parse(await raw(repos.api,candidate.api,'data/api/v2/pokemon/'+record.id+'/index.json',4000000));assert.equal(form.id,record.id);assert.equal(form.name,record.identifier);assert.ok(Array.isArray(form.moves),'Missing learnset');}
-   const {updateCoverageFiles}=await import('./maintenance-coverage.mjs');await updateCoverageFiles(coverage,nextCoverage);await writeFile(coverageFile,JSON.stringify(nextCoverage,null,2)+'\\n');report.coverage=nextCoverage;
+   const {updateCoverageFiles}=await import('./maintenance-coverage.mjs');await updateCoverageFiles(coverage,nextCoverage);await writeFile(coverageFile,JSON.stringify(nextCoverage,null,2)+'\n');report.coverage=nextCoverage;
    const p='docs/ASSET_RIGHTS_REGISTER.csv',before=await txt(p);await writeFile(p,replacePins(before,updates));}
   report.status='candidate-prepared';
  }catch(e){report.status='blocked';report.blocked.push(String(e.message||e));process.exitCode=1;}
