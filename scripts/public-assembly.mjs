@@ -29,3 +29,21 @@ export function publicSupportHtml(html,page,origin,email){
  }
  return html;
 }
+
+/** Generate domain-dependent structured data only in an approved production assembly. */
+export function publicSeoGraph(html,route){
+ const canonical=new URL(route.canonical),home=canonical.origin+'/',script=/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i;
+ const old=html.match(script);assert.ok(old,'WebApplication structured data missing');
+ const app=JSON.parse(old[1]);assert.equal(app['@type'],'WebApplication');assert.ok(app.name&&app.description);
+ const website={'@type':'WebSite','@id':home+'#website',url:home,name:'Creature Atlas',inLanguage:'en'};
+ const application={...app,'@id':canonical.href+'#application',url:canonical.href};delete application['@context'];
+ const page={'@type':'WebPage','@id':canonical.href+'#webpage',url:canonical.href,name:app.name,description:app.description,inLanguage:'en',isPartOf:{'@id':website['@id']},mainEntity:{'@id':application['@id']}};
+ const graph=[website,page,application];
+ if(canonical.pathname!=='/'){
+  const crumb={'@type':'BreadcrumbList','@id':canonical.href+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:home},{'@type':'ListItem',position:2,name:app.name,item:canonical.href}]};page.breadcrumb={'@id':crumb['@id']};graph.push(crumb);
+  const esc=v=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const heading='<h2 id="guide-heading">';assert.ok(html.includes(heading),'Guide heading missing');
+  html=html.replace(heading,()=>'<nav aria-label="Breadcrumb" class="fine"><a href="/">Home</a> / <span aria-current="page">'+esc(app.name)+'</span></nav>'+heading);
+ }
+ return html.replace(script,()=>'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')+'</script>');
+}

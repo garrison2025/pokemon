@@ -37,7 +37,7 @@ try{
  for(const route of decision.plan.routes){
   const html=await readFile(join(stage,route.url,'index.html'),'utf8');
   assert.ok(html.includes('rel="canonical" href="'+route.canonical+'"'));
-  assert.ok(html.includes('property="og:url" content="'+route.canonical+'"'));
+  assert.ok(html.includes('property="og:url" content="'+route.canonical+'"'));const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];assert.equal(graph.find(x=>x['@type']==='WebPage').url,route.canonical);assert.equal(graph.find(x=>x['@type']==='WebSite').url,decision.origin+'/');assert.equal(graph.find(x=>x['@type']==='WebApplication').url,route.canonical);if(route.url!=='/')assert.equal(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement[1].item,route.canonical);
   assert.ok(html.includes('name="robots" content="'+(route.indexReady?'index,follow':'noindex,follow')+'"'));
   assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics\.com/);
  }
