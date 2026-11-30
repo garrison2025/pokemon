@@ -15,3 +15,8 @@
 .attack-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.attack-chips button{min-height:44px;color:var(--element-ink,inherit);background:var(--element-bg,transparent)}.attack-chips button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px;font-weight:800}.offense-quick select{max-width:100%;margin-top:8px}.table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ranking-adjust button{min-height:44px}
 
 .compare-move-controls{display:grid;gap:8px}.compare-move-controls[hidden]{display:none}.compare-move-controls select,.compare-move-controls input{max-width:100%;min-width:0}.compare-learn-results li{overflow-wrap:anywhere}.compare-learn-results ul:focus-visible{outline:2px solid currentColor}
+
+/* Inline source links must remain recognizable without color perception. */
+.atlas p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:.08em}.atlas p a:hover{text-decoration-thickness:.14em}
+/* The fixed mobile header could obscure a settings control during touch scroll. */
+@media(max-width:660px){.player-header{position:relative;top:auto}.atlas #tool-form select,.atlas #tool-form input:not([type=checkbox]):not([type=radio]),.atlas .quiz-tools button,.atlas .quiz-entry button{min-height:44px}.atlas #tool-form select,.atlas #result button{scroll-margin-block:12px}}
