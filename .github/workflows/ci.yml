@@ -14,6 +14,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Audit locked dependencies (high and critical gate)
+        run: node scripts/dependency-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-security-audit
+          path: qa-output/dependency-audit/
+          if-no-files-found: warn
       - name: Unit tests and actual coverage report
         run: |
           mkdir -p qa-output

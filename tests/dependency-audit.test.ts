@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {summarizeAudit} from '../scripts/dependency-audit.mjs';
+const audit=(high=0,critical=0,moderate=0)=>({auditReportVersion:2,vulnerabilities:{},metadata:{vulnerabilities:{info:0,low:0,moderate,high,critical,total:high+critical+moderate}}});
+test('audit gate rejects high and critical and reports lower severity findings',()=>{assert.equal(summarizeAudit(audit()).pass,true);assert.equal(summarizeAudit(audit(1)).pass,false);assert.equal(summarizeAudit(audit(0,1)).pass,false);assert.equal(summarizeAudit(audit(0,0,2)).counts.moderate,2);});
+test('registry or invalid reports cannot be mistaken for clean audit',()=>{assert.throws(()=>summarizeAudit({error:{code:'E503'}}));assert.throws(()=>summarizeAudit({}));const bad=audit();bad.metadata.vulnerabilities.total=2;assert.throws(()=>summarizeAudit(bad));});
