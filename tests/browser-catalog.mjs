@@ -18,5 +18,46 @@ await page.goto(host+'/pokemon-wheel/');await page.locator('#wheelSource').selec
 await page.locator('#parentA').selectOption('Gardevoir');await page.locator('#parentB').selectOption('Machamp');await page.locator('#sexB').selectOption('Male');await page.locator('#breedingGen').selectOption('7');await page.locator('#tool-form button[type=submit]').click();assert.match(await page.locator('#result').innerText(),/Incompatible: different egg groups/);await page.locator('#breedingGen').selectOption('8');await page.locator('#tool-form button[type=submit]').click();assert.match(await page.locator('#result').innerText(),/Potentially compatible/);await page.goto(host+'/pokemon-iv-calculator/');await page.locator('#ivSpecies').selectOption('Pikachu');await page.locator('#ivStat').selectOption('Defense');await page.locator('#ivGeneration').selectOption('5');assert.equal(await page.locator('#base').inputValue(),'30');await page.locator('#ivGeneration').selectOption('Current');await page.locator('#ivSpecies').selectOption('Bulbasaur');await page.locator('#ivStat').selectOption('Attack');assert.equal(await page.locator('#base').inputValue(),'49');await page.locator('#observations').fill('100, 134, 0');await page.locator('#nature').selectOption('1');await page.locator('#tool-form button[type="submit"]').click();assert.equal(await page.locator('.iv-grid .possible').count(),1);assert.equal(await page.locator('.iv-grid .possible').textContent(),'31');await page.locator('#ivRule').selectOption('Gen III–V');await page.locator('#ivEVMode').selectOption('Separate EV per observation');await page.locator('#observations').fill('100, 134, 0\n100, 197, 255');await page.locator('#tool-form button[type="submit"]').click();assert.equal(await page.locator('.iv-grid .possible').textContent(),'31');
 await page.goto(host+'/compare-pokemon/');await page.locator('#creature-search').fill('Mewtwo');await page.locator('#creatures input[value="Mewtwo"]').check();await page.locator('#tool-form button[type="submit"]').click();await page.locator('.comparison-chart').waitFor();assert.equal(await page.locator('.compare-stat').count(),6);
 await page.locator('#clear-catalog').click();await page.locator('#load-catalog').waitFor();assert.equal(await page.locator('#creatures input').count(),12);assert.equal(downloads,26);assert.deepEqual(errors,[]);
+// Exercise the real hosted-preview hostname against the exact locally built files.
+// Only the source CSV requests leave the test origin, as in the hosted preview.
+const hosted=await browser.newContext({viewport:{width:390,height:844}});
+await hosted.route('https://pokemon-5nj.pages.dev/**',async route=>{
+ const u=new URL(route.request().url());
+ const response=await route.fetch({url:host+u.pathname+u.search});
+ await route.fulfill({response});
+});
+const h=await hosted.newPage();let hostedRequests=0;
+h.on('request',req=>{if(req.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))hostedRequests++});
+await h.goto('https://pokemon-5nj.pages.dev/?count=3&team=1,25,150&catalog=local-v2-de6760be38b6');
+await h.locator('#result .result-card').first().waitFor({timeout:180000});
+assert.deepEqual(await h.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
+await h.waitForFunction(()=>[...document.querySelectorAll('#result .local-character-image')].filter(i=>i.complete&&i.naturalWidth>0).length===3);
+assert.match(await h.locator('#result .local-character-image').first().getAttribute('src'),/official-artwork\/1\.png$/);
+assert.equal(hostedRequests,18);
+await h.goto('https://pokemon-5nj.pages.dev/guess-the-pokemon/');
+assert.equal(await h.getByLabel('Quiz clue style').inputValue(),'Picture');
+await h.locator('#tool-form button[type=submit]').click();
+await h.locator('.quiz-local-image').waitFor();await h.waitForFunction(()=>{const im=document.querySelector('.quiz-local-image');return im?.complete&&im.naturalWidth>0});
+await h.getByRole('button',{name:'Skip / reveal'}).click();
+assert.match(await h.locator('.quiz-feedback').innerText(),/Answer:/);
+assert.equal(hostedRequests,18);
+await h.goto('https://pokemon-5nj.pages.dev/compare-pokemon/?catalog=local-v2-de6760be38b6&compare=1,25,150');
+await h.waitForFunction(()=>[...document.querySelectorAll('.comparison-media-grid .local-character-image')].filter(i=>i.complete&&i.naturalWidth>0).length===3);
+await h.goto('https://pokemon-5nj.pages.dev/pokemon-wheel/');
+await h.locator('#wheelSource').selectOption('Catalog pool');
+await h.locator('#tool-form button[type=submit]').click();
+await h.getByRole('button',{name:'Skip animation'}).click();
+await h.waitForFunction(()=>{const i=document.querySelector('.wheel-media-result .local-character-image');return i?.complete&&i.naturalWidth>0});
+assert.equal(hostedRequests,18);
+await hosted.route('https://raw.githubusercontent.com/PokeAPI/sprites/**',route=>route.abort());
+await h.goto('https://pokemon-5nj.pages.dev/?count=3&team=1,25,150&catalog=local-v2-de6760be38b6');
+await h.waitForFunction(()=>document.querySelectorAll('#result .creature-art .stat-portrait').length===3&&document.querySelectorAll('#result .local-character-image').length===0);
+await h.locator('#clear-catalog').click();
+await h.locator('#catalog-mode').filter({hasText:'Demo'}).waitFor();
+await h.goto('https://pokemon-5nj.pages.dev/');
+assert.match(await h.locator('#catalog-mode').innerText(),/Demo/);
+assert.equal(hostedRequests,18);
+await hosted.close();
+console.log('Hosted preview automatic real data, external picture quiz, cached navigation and explicit demo opt-out passed.');
 console.log('Browser-local catalog download, cache, cross-page hydration and removal passed. No catalog artifact uploaded.');
 }finally{try{await browser?.close();}finally{await server.stop();}}

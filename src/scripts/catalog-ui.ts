@@ -1,4 +1,4 @@
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo} from '../data/catalog';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
@@ -26,15 +26,19 @@ if(browserCatalog&&form){
   else if(f.name==='creatures'&&el&&f.options){const legend=el.querySelector('legend');el.replaceChildren();if(legend)el.append(legend);for(const value of f.options){const label=document.createElement('label');label.className='option-chip';const input=document.createElement('input');input.type='checkbox';input.name=f.name;input.value=value;input.defaultChecked=f.value?.split('|').includes(value)||false;const span=document.createElement('span');span.textContent=value;label.append(input,span);el.append(label);}}
  }
  const disclosure=document.querySelector('#catalog-disclosure');
- if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent='Local game data · No official artwork · Review mode';const sourceLink=document.createElement('a');sourceLink.href='/credits/';sourceLink.textContent='Data sources & license ↗';disclosure.append(span,sourceLink);}
+ if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent=hostedPreviewCatalog()?'Local game data · External reference artwork · Review mode':'Local game data · No official artwork · Review mode';const sourceLink=document.createElement('a');sourceLink.href='/credits/';sourceLink.textContent='Data sources & license ↗';disclosure.append(span,sourceLink);}
  const fine=document.querySelector('.settings-panel .fine');if(fine)fine.textContent='Game records are loaded locally. Species data and rules are not version-specific unless explicitly noted.';
  const limit=document.querySelector('.guide-panel');if(limit){const para=Array.from(limit.querySelectorAll('p')).find(x=>x.textContent?.includes('Development fixture v0.1.0'));if(para){para.textContent='Local PokéAPI catalog; default and alternate varieties, no official artwork or audio. Calculation rules still require game-version validation. ';const a=document.createElement('a');a.href='/credits/';a.textContent='Data and credits';para.append(a);}}
 }
-if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent='1,025 default species + 326 alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
+if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=hostedPreviewCatalog()?'1,025 default species + 326 alternate varieties · external PokéAPI artwork references':'1,025 default species + 326 alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load 1,025 real species and 326 alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
+const hosted=hostedPreviewCatalog()&&!staticPath;
+const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen();
+const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo;
+if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':'Demo selected or shared demo link. Real data is available on request.';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
 if(staticPath){
  if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
@@ -60,8 +64,8 @@ async function activateCatalog(automatic=false){
 }
 load?.addEventListener('click',()=>void activateCatalog());
 clear?.addEventListener('click',()=>{catalogRemove(activeCatalogStorage());if(!staticPath)catalogRemove(browserCatalogStorage);chooseDemo();location.reload();});
-if(autoStatic){
- form?.addEventListener('submit',e=>{if(loadingCatalog&&!demoChosen()){e.preventDefault();e.stopImmediatePropagation();msg('Real game data is loading. Please choose demo or retry if loading fails.');}},true);
+if(autoStatic||autoHosted){
+ form?.addEventListener('submit',e=>{if(loadingCatalog&&!demoChosen()){e.preventDefault();e.stopImmediatePropagation();msg('Real game data is loading. Choose demo to use the manual preview, or retry if loading fails.');}},true);
  void activateCatalog(true);
 }
 
