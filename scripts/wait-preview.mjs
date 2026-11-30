@@ -4,6 +4,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 const expected=process.env.GITHUB_SHA?.toLowerCase();
 if(!expected||!/^([a-f0-9]{40})$/.test(expected))throw Error('A full GitHub commit SHA is required');
 import {siteBrand} from '../src/config/site-brand.mjs';
+import {assertHostedIndexInfo} from './hosted-index-policy.mjs';
 const origin=process.env.LIVE_ORIGIN||siteBrand.previewOrigin;
 if(![siteBrand.confirmedOrigin,siteBrand.previewOrigin].includes(origin))throw Error('Unknown live origin');
 const attempts=[];
@@ -17,7 +18,7 @@ for(let n=0;n<12;n++){
   if(res.status===200){
    const info=await res.json();
    entry.commit=typeof info.commit==='string'?info.commit.slice(0,40):null;
-   matched=info.commit===expected&&info.schema===1&&info.profile==='private-preview'&&info.routeCount===13&&info.indexing===false&&info.ads===false;
+   assertHostedIndexInfo(info);matched=info.commit===expected;
   }
  }catch(error){entry.error=String(error.message||error);}
  attempts.push(entry);console.log(JSON.stringify(entry));

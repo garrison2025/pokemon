@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs && node scripts/static-budget.mjs && node scripts/deployment-evidence.mjs stamp",
+    "build": "node scripts/gate.mjs && astro build && node scripts/audit.mjs && node scripts/static-budget.mjs && node scripts/deployment-evidence.mjs stamp && node scripts/assemble-hosted-index.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "astro preview",
     "check": "astro check",

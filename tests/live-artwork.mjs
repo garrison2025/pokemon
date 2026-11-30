@@ -2,12 +2,13 @@ import {coverage,catalogVersion} from '../src/data/catalog-version.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
+import {assertHostedIndexInfo} from '../scripts/hosted-index-policy.mjs';
 const origin='https://pokemon-5nj.pages.dev';
 const expected=process.env.EXPECTED_LIVE_SHA;
 assert.match(expected||'',/^[a-f0-9]{40}$/);
 const url=origin+'/build-info.json';
 const r=await fetch(url+'?evidence='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
-assert.equal(r.status,200);const info=await r.json();assert.equal(info.commit,expected);assert.equal(info.ads,false);assert.equal(info.indexing,false);assert.equal(info.routeCount,13);
+assert.equal(r.status,200);const info=await r.json();assert.equal(info.commit,expected);assertHostedIndexInfo(info);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);
 const output={commit:expected,origin,checkedAt:new Date().toISOString(),devices:[]};
 const browser=await chromium.launch({headless:true});
 try{
@@ -15,7 +16,7 @@ try{
   const ctx=await browser.newContext({viewport});const page=await ctx.newPage();const errors=[],art=[];let catalogRequests=0;
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))catalogRequests++;if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))art.push(r.url());});
-  await page.goto(origin+'/?count=3&team=1,25,150&catalog='+catalogVersion,{waitUntil:'domcontentloaded'});
+  const initial=await page.goto(origin+'/?count=3&team=1,25,150&catalog='+catalogVersion,{waitUntil:'domcontentloaded'});assert.match(initial.headers()['x-robots-tag']||'',/noindex/i);
   await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3,null,{timeout:180000});
   assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);
   assert.equal(await page.locator('#result .stat-portrait').count(),3);assert.equal(catalogRequests,18);
