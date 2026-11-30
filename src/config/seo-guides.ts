@@ -2,7 +2,7 @@ export type Guide={title:string;desc:string;intro:string;steps:string[];example:
 export const guides:Record<string,Guide>={
   "G01": {
     "title": "Random Pokémon Generator & Picker",
-    "desc": "Generate one to six unique Pokémon with generation, type and ability filters. Lock favorites, reroll slots, review team weaknesses and share a lineup. Real game data with demo mode.",
+    "desc": "Free random Pokémon generator: pick 1–6 unique Pokémon by generation, type or ability. Lock favorites, reroll slots, check team weaknesses and share.",
     "intro": "A random Pokémon picker draws a creature or a team from your chosen pool. Use it for casual challenges, inspiration or a random team, not for competitive team optimization.",
     "steps": [
       "Wait for the real catalog (default species and alternate varieties) to load, or choose demo mode. If automatic loading is unavailable, use Load game data. The cached catalog is reused on subsequent visits.",
@@ -32,7 +32,7 @@ export const guides:Record<string,Guide>={
   },
   "G02": {
     "title": "Favorite Pokémon Picker – Shortlist and Rank Favorites",
-    "desc": "Choose and rank favorites, take a quick preference test or pick favorites by generation and type. Export CSV and resume locally with real game data or demo mode.",
+    "desc": "Find your favorite Pokémon with head-to-head picks, generation and type filters, or a quick preference test. Save your ranking and export CSV.",
     "intro": "Find your favorite Pokémon by reviewing small groups and comparing the ones you like. This is a personal preference sorter, not a popularity poll or an official ranking. A quick preference test ranks a sample of up to 12 eligible creatures. The separate generation/type grid records one manually chosen default species per cell.",
     "steps": [
       "Once the real catalog is ready, choose a generation or type, and select Shortlist then rank, Rank all, or Quick preference test. Alternatively, choose Generation / type grid for independent manual picks.",
@@ -152,7 +152,7 @@ export const guides:Record<string,Guide>={
   },
   "G06": {
     "title": "Pokémon Type Calculator – Weakness Chart and Coverage",
-    "desc": "Calculate type effectiveness, weaknesses, resistances and team coverage across historical generations. Explore inverse battles, defensive Tera and selected abilities.",
+    "desc": "Calculate Pokémon type weaknesses, resistances and team coverage by generation. Explore inverse battles, defensive Tera types and selected abilities.",
     "intro": "A Pokémon type calculator multiplies each attacking-versus-defending type factor. Use Defense for weaknesses, Offense for the best of selected attack types, or Team coverage to review up to six members.",
     "steps": [
       "Choose Gen I, II–V, VI–VIII, IX or Gen VI inverse.",
