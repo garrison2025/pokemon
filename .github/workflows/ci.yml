@@ -125,6 +125,7 @@ jobs:
         run: |
           npm run data:static-review
           node tests/static-catalog-browser.mjs
+          node tests/catalog-upgrade-browser.mjs
           node tests/public-candidate-browser.mjs
           test ! -d dist/data
       - name: Mobile Lighthouse and dynamic accessibility lab
