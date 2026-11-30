@@ -8,6 +8,8 @@ const sha=/^[a-f0-9]{40}$/;
 // Only sources used by the running tools are eligible for automatic maintenance.
 export const repos=Object.freeze({catalog:'PokeAPI/pokeapi',api:'PokeAPI/api-data'});
 import {siteBrand} from '../src/config/site-brand.mjs';
+import {indexPolicy} from '../src/config/index-policy.mjs';
+import {assertHostedIndexInfo,assertHostedIndexPage,assertHostedSitemap} from './hosted-index-policy.mjs';
 const origin=siteBrand.previewOrigin;
 const origins=[siteBrand.confirmedOrigin,siteBrand.previewOrigin];
 const out='qa-output/maintenance.json';
@@ -115,12 +117,13 @@ async function main(){
   report.health.origins={};
   for(const liveOrigin of origins){
    const info=await (await get(liveOrigin+'/build-info.json?maintenance='+Date.now())).json();
-   assert.equal(info.commit,expectedLive,'Live deployment is not the expected main revision: '+liveOrigin);assert.equal(info.routeCount,13);assert.equal(info.indexing,false);assert.equal(info.ads,false);
+   assert.equal(info.commit,expectedLive,'Live deployment is not the expected main revision: '+liveOrigin);assertHostedIndexInfo(info);if(mode==='prepare'&&indexPolicy.enabled)assert.equal(info.indexing,true,'Production indexing unexpectedly disabled');
    const pages=[...manifest.routes.map(r=>r.url),'/about/','/contact/','/credits/','/privacy/','/terms/'];
    for(const p of pages){
-    const response=await get(liveOrigin+p);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const csp=response.headers.get('content-security-policy')||'';assert.ok(csp,'Missing CSP: '+p);assert.doesNotMatch(csp,/PokeAPI\/sprites/i,'External artwork CSP exception: '+p);const html=await response.text();assert.match(html,/<h1\b/);assert.match(html,/noindex/);if(manifest.routes.some(r=>r.url===p)){assert.match(html,/application\/ld\+json/);assert.match(html,/meta name="description"/);assert.match(html,/Critter Slate/);}
+    const response=await get(liveOrigin+p);const csp=response.headers.get('content-security-policy')||'';assert.ok(csp,'Missing CSP: '+p);assert.doesNotMatch(csp,/PokeAPI\/sprites/i,'External artwork CSP exception: '+p);const html=await response.text();assert.match(html,/<h1\b/);assertHostedIndexPage(info,liveOrigin,p,response.headers.get('x-robots-tag'),html);if(manifest.routes.some(r=>r.url===p)){assert.match(html,/application\/ld\+json/);assert.match(html,/meta name="description"/);assert.match(html,/Critter Slate/);}
    }
-   report.health.origins[liveOrigin]={commit:info.commit,pages:pages.length,pass:true};
+   if(info.indexing)assertHostedSitemap(await (await get(liveOrigin+'/sitemap.xml')).text(),pages);
+   report.health.origins[liveOrigin]={commit:info.commit,pages:pages.length,indexing:info.indexing&&liveOrigin===siteBrand.confirmedOrigin,pass:true};
   }
   report.liveCommit=expectedLive;report.health.pages=18;
 

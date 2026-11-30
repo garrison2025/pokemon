@@ -3,6 +3,8 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {siteBrand} from '../src/config/site-brand.mjs';
+import {indexPolicy,supportPaths} from '../src/config/index-policy.mjs';
+import {assertHostedIndexInfo,assertHostedIndexPage,assertHostedSitemap} from './hosted-index-policy.mjs';
 const ledger=JSON.parse(await readFile(new URL('../docs/keyword-ledger-v15.json',import.meta.url),'utf8'));
 const paths=[...new Set(ledger.rows.map(row=>row.url))];
 assert.equal(paths.length,13,'Expected exactly 13 tool routes');
@@ -26,25 +28,27 @@ if(mode==='stamp'){
     return fetch(u,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache'}});
   }
   function protectedResponse(r){assert.match(r.headers.get('x-robots-tag')||'',/\bnoindex\b/i,'Missing HTTP noindex');}
-  const rows=[];
+  const rows=[];let info;
+  const requireIndex=process.argv.includes('--expect-index');
   async function check(path,fn){
     try{const response=await get(path);await fn(response);rows.push({path,status:response.status,pass:true});}
     catch(e){rows.push({path,pass:false,error:String(e.message||e)});}
   }
   await check('/build-info.json',async r=>{
     assert.equal(r.status,200);protectedResponse(r);
-    const info=await r.json();assert.equal(info.schema,1);assert.equal(info.commit,expected.toLowerCase(),'Deployed commit differs');
-    assert.equal(info.profile,'private-preview');assert.equal(info.routeCount,13);assert.equal(info.indexing,false);assert.equal(info.ads,false);
+    info=await r.json();assertHostedIndexInfo(info);assert.equal(info.commit,expected.toLowerCase(),'Deployed commit differs');if(requireIndex)assert.equal(info.indexing,true,'Main deployment still uses noindex build');
   });
   for(const path of paths)await check(path,async r=>{
-    assert.equal(r.status,200);protectedResponse(r);
+    assert.equal(r.status,200);assert.ok(info,'Build info not verified');
     assert.ok(r.headers.get('content-security-policy'),'Missing CSP');
-    const html=await r.text();assert.match(html,/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i);
+    const html=await r.text();assertHostedIndexPage(info,origin.origin,path,r.headers.get('x-robots-tag'),html);
     assert.equal([...html.matchAll(/<h1\b/gi)].length,1);
     assert.match(html,/\bid=["']tool-form["']/);
     assert.doesNotMatch(html,/googlesyndication|adsterra|google-analytics\.com|raw\.githubusercontent\.com\/PokeAPI\/sprites/i);
   });
-  await check('/robots.txt',async r=>{assert.equal(r.status,200);assert.match(await r.text(),/User-agent:\s*\*/i);});
+  if(info?.indexing){for(const path of supportPaths)await check(path,async r=>{assert.equal(r.status,200);assertHostedIndexPage(info,origin.origin,path,r.headers.get('x-robots-tag'),await r.text());});
+   await check('/sitemap.xml',async r=>{assert.equal(r.status,200);assertHostedSitemap(await r.text(),[...paths,...supportPaths]);if(origin.origin!==indexPolicy.origin)protectedResponse(r);});}
+  await check('/robots.txt',async r=>{assert.equal(r.status,200);const robots=await r.text();assert.match(robots,/User-agent:\s*\*/i);if(info?.indexing){assert.ok(robots.includes('Sitemap: '+indexPolicy.origin+'/sitemap.xml'));assert.doesNotMatch(robots,/^Disallow:\s*\/\s*$/m);}else assert.doesNotMatch(robots,/Sitemap:/i);});
   await check('/__deployment-check-missing-page__/',async r=>{assert.equal(r.status,404,'Expected real HTTP 404');});
   const report={origin:origin.origin,expectedCommit:expected.toLowerCase(),checkedAt:new Date().toISOString(),rows,pass:rows.every(r=>r.pass)};
   await mkdir('qa-output',{recursive:true});await writeFile(origin.origin===siteBrand.confirmedOrigin?'qa-output/deployment-verification-main.json':'qa-output/deployment-verification.json',JSON.stringify(report,null,2)+'\n');

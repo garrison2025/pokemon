@@ -43,6 +43,8 @@ jobs:
           path: qa-output/unit-coverage.txt
       - run: npm run check
       - run: npm run build
+      - name: Verify isolated production indexing metadata and legacy header policy
+        run: node tests/hosted-index-build.mjs
       - name: Review keyword feature scope against built pages
         run: node scripts/keyword-coverage.mjs
       - uses: actions/upload-artifact@v4
@@ -81,6 +83,7 @@ jobs:
           path: |
             qa-output/static-budget.json
             qa-output/seo-geo-static.json
+            qa-output/hosted-index-build.json
       - uses: actions/upload-artifact@v4
         with:
           name: preview-dist

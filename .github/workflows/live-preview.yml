@@ -22,7 +22,10 @@ jobs:
         run: node scripts/wait-preview.mjs
       - name: Verify actual public HTTPS responses
         if: always()
-        run: npm run release:verify -- https://pokemon-5nj.pages.dev "$GITHUB_SHA"
+        run: |
+          npm run release:verify -- https://pokemon-5nj.pages.dev "$GITHUB_SHA" --expect-index
+          LIVE_ORIGIN=https://critterslate.com node scripts/wait-preview.mjs
+          npm run release:verify -- https://critterslate.com "$GITHUB_SHA" --expect-index
       - uses: actions/upload-artifact@v4
         if: always()
         with:
