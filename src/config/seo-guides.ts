@@ -17,7 +17,7 @@ export const guides:Record<string,Guide>={
       ],
       [
         "Can I get a shiny or a starter?",
-        "Choose Off, Force or Random shiny with your chosen simulated 1-in-N rate; shiny is a simulated flag, not an in-game encounter. Matching shiny reference artwork is shown when available; otherwise a stat profile is used. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data. Random sex uses the source gender ratio; random nature and assigned abilities are simulated from the source rules and slots. Species debut region is grouped by generation, not a game roster."
+        "Choose Off, Force or Random shiny with your chosen simulated 1-in-N rate; shiny is a simulated flag, not an in-game encounter. Matching reviewed or local shiny media is shown when available; otherwise a stat profile is used. In loaded game data, Regional starter trios selects the 27 traditional Grass/Fire/Water starters from generations I–IX; special game-specific starters are outside this filter. Eligible sex uses species gender data. Random sex uses the source gender ratio; random nature and assigned abilities are simulated from the source rules and slots. Species debut region is grouped by generation, not a game roster."
       ],
       [
         "Does the seed reproduce a team?",
@@ -121,9 +121,9 @@ export const guides:Record<string,Guide>={
     ]
   },
   "G05": {
-    "title": "Guess the Pokémon – Picture, Silhouette & Text Quiz",
-    "desc": "Guess Pokémon from pictures or silhouettes when images are available, or use text and visual stat clues. Play ten questions, timed or unlimited rounds.",
-    "intro": "Test your Pokémon knowledge with picture, silhouette, text or visual stat clues. The hosted preview defaults to pictures when the real catalog is loaded. In builds without reference images, use text clues or select local media you have permission to use.",
+    "title": "Guess the Pokémon – Text & Visual Stats Quiz",
+    "desc": "Guess Pokémon using text or visual stat clues. Play ten questions, timed or unlimited rounds. Picture and sound modes require permitted media.",
+    "intro": "Test your Pokémon knowledge using text clues and original visual stat profiles. Picture, silhouette and sound rounds require matching permitted local files or reviewed site media when supplied.",
     "steps": [
       "Wait for the real catalog or choose demo mode. Select a quiz mode, generation, type and difficulty.",
       "Choose the available clue style: Picture, Silhouette, Text clues or Visual stats. Sound requires matching permitted local or reviewed audio files. Demo mode uses text clues.",
@@ -133,7 +133,7 @@ export const guides:Record<string,Guide>={
     "qa": [
       [
         "Can I play a picture or silhouette quiz?",
-        "Yes, when matching images are available. The hosted preview uses pinned PokéAPI artwork references; other builds can use reviewed site media or files you select locally. Sound needs matching permitted audio files. Missing images fall back to stat clues."
+        "Yes, when matching permitted local images or reviewed site media are available. Sound requires matching permitted audio files. Missing images fall back to stat clues. No official artwork is supplied by default."
       ],
       [
         "Can I play a timed quiz?",

@@ -1,0 +1,6 @@
+# V67 legacy origin transition
+- Both origins continue to expose the same 13 noindex, ad-free tools pending public release. The old origin is not redirected, so existing browser-local state and local media remain accessible.
+- Both origins no longer request external official character artwork. The built client removes its reference artwork provider, and CSP removes the external image source. Original stat profiles remain the default. Picture/silhouette/sound still work with permitted visitor-selected files or reviewed site media.
+- Legacy pages offer an explicit link to the identical path/query/fragment on the confirmed domain, with an origin-specific storage warning. No hidden local data transfer, deletion, blanket redirect, paid service or new tool. Existing tool export/share controls remain available.
+- Actual main and legacy domain browser tests and zero external image request checks are required. The legacy live-only workflow runs after merge (candidate behavior is covered by browser-catalog; PR base health is covered by live-base-evidence).
+- This is not a data rights or commercial approval; all index/ads gates remain closed.

@@ -1,4 +1,5 @@
 import {coverage} from '../data/catalog-version.mjs';
+import {siteBrand} from '../config/site-brand.mjs';
 import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,hostedAutoCatalog,cleanCatalogCaches} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
@@ -27,11 +28,11 @@ if(browserCatalog&&form){
   else if(f.name==='creatures'&&el&&f.options){const legend=el.querySelector('legend');el.replaceChildren();if(legend)el.append(legend);for(const value of f.options){const label=document.createElement('label');label.className='option-chip';const input=document.createElement('input');input.type='checkbox';input.name=f.name;input.value=value;input.defaultChecked=f.value?.split('|').includes(value)||false;const span=document.createElement('span');span.textContent=value;label.append(input,span);el.append(label);}}
  }
  const disclosure=document.querySelector('#catalog-disclosure');
- if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent=hostedPreviewCatalog()?'Local game data · External reference artwork · Review mode':'Local game data · No official artwork · Review mode';const sourceLink=document.createElement('a');sourceLink.href='/credits/';sourceLink.textContent='Data sources & license ↗';disclosure.append(span,sourceLink);}
+ if(disclosure){disclosure.replaceChildren();const span=document.createElement('span');span.textContent='Local game data · No official artwork · Review mode';const sourceLink=document.createElement('a');sourceLink.href='/credits/';sourceLink.textContent='Data sources & license ↗';disclosure.append(span,sourceLink);}
  const fine=document.querySelector('.settings-panel .fine');if(fine)fine.textContent='Game records are loaded locally. Species data and rules are not version-specific unless explicitly noted.';
  const limit=document.querySelector('.guide-panel');if(limit){const para=Array.from(limit.querySelectorAll('p')).find(x=>x.textContent?.includes('Development fixture v0.1.0'));if(para){para.textContent='Local PokéAPI catalog; default and alternate varieties, no official artwork or audio. Calculation rules still require game-version validation. ';const a=document.createElement('a');a.href='/credits/';a.textContent='Data and credits';para.append(a);}}
 }
-if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=hostedPreviewCatalog()?''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · external PokéAPI artwork references':''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
+if(realCatalog){const label=document.querySelector('#eligible-label');if(label)label.textContent='local varieties';if(mode)mode.textContent=creatures.length.toLocaleString('en-US')+' local game records';if(help)help.textContent=''+coverage.defaultSpecies.toLocaleString('en-US')+' default species + '+coverage.alternateVarieties+' alternate varieties · pinned PokéAPI source · no official artwork';if(load)load.hidden=true;if(clear)clear.hidden=!browserCatalog;}
 else{if(mode)mode.textContent='Demo · 12 fictional creatures (not Pokémon)';if(help)help.textContent='Recommended: load '+coverage.defaultSpecies.toLocaleString('en-US')+' real species and '+coverage.alternateVarieties+' alternate varieties once. The game catalog becomes the default on this browser until you switch back to demo.';if(clear)clear.hidden=true;}
 const staticPath=staticCatalogPath();
 const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-release-profile"]')?.content==='public';
@@ -39,9 +40,17 @@ const hosted=hostedAutoCatalog()&&!staticPath;
 const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen()&&!sharedDemo;
 const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo;
-if(hosted&&!hostedPreviewCatalog()){
- const note=document.querySelector('.catalog-source-note p');if(note)note.textContent='The main domain automatically loads pinned game data into browser storage. Original stat profiles are used instead of official character artwork. Choose demo to opt out.';
- const guide=document.querySelector('.guide-intro');if(guide)for(const p of guide.querySelectorAll('p'))if(p.textContent?.includes('The hosted preview defaults to pictures when the real catalog is loaded.'))p.textContent=p.textContent?.replace('The hosted preview defaults to pictures when the real catalog is loaded. In builds without reference images, use text clues or select local media you have permission to use.','On this domain, use text clues or original stat profiles. Picture and silhouette modes require local media you have permission to use.')??'';
+if(hosted){
+ const note=document.querySelector('.catalog-source-note p');if(note)note.textContent='This site automatically loads pinned game data into browser storage. Original stat profiles are used instead of official character artwork. Choose demo to opt out.';
+}
+if(hostedPreviewCatalog()&&siteBrand.confirmedOrigin){
+ const anchor=document.querySelector('#catalog-disclosure');
+ if(anchor){
+  const target=new URL(siteBrand.confirmedOrigin);target.pathname=location.pathname;target.search=location.search;target.hash=location.hash;
+  const note=document.createElement('p');note.id='legacy-origin-notice';note.className='fine';
+  const link=document.createElement('a');link.id='legacy-domain-link';link.href=target.href;link.textContent='Open this tool on critterslate.com';
+  note.append(link,document.createTextNode(' · Saved history stays on this domain. Export or copy important results before switching.'));anchor.after(note);
+ }
 }
 if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':'Demo selected or shared demo link. Real data is available on request.';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
