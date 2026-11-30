@@ -41,31 +41,18 @@ export async function loadEggSource(allowed:Set<number>,includeLearnsets=false){
  return {snapshot,manifest,learnsets:includeLearnsets?normalizeLearnsets(texts.pokemon_moves,csv(texts.version_groups),csv(texts.moves),csv(texts.move_names),csv(texts.pokemon_move_methods),allowed):undefined};
 }
 let staticData:Promise<EggSnapshot>|undefined;
-const perSpecies=new Map<number,Promise<Record<string,string[]>>>();
+
 async function readStatic(path:string){
  if(!/^\/data\/pokemon-egg-moves-v1-de6760be38b6-[a-f0-9]{64}\.json$/.test(path))throw Error('Invalid egg move snapshot URL');
  const r=await fetch(path,{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Egg move snapshot HTTP '+r.status);
  const bytes=await r.arrayBuffer();if(bytes.byteLength>4000000||!path.endsWith('-'+await digest(bytes)+'.json'))throw Error('Egg move snapshot size or checksum mismatch');
  const data:unknown=JSON.parse(new TextDecoder().decode(bytes));if(!validEggSnapshot(data))throw Error('Invalid egg move snapshot schema');return data;
 }
-async function readSpecies(id:number,identifier:string){
- const url='https://raw.githubusercontent.com/PokeAPI/api-data/'+apiPin+'/data/api/v2/pokemon/'+id+'/index.json';
- const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Species move source HTTP '+r.status);
- const bytes=await r.arrayBuffer();if(bytes.byteLength>4000000)throw Error('Species move source exceeds budget');
- const data=JSON.parse(new TextDecoder().decode(bytes));if(data.id!==id||data.name!==identifier||!Array.isArray(data.moves))throw Error('Species move source does not match selected form');
- const groups:Record<string,string[]>={};
- for(const m of data.moves){if(typeof m.move?.name!=='string'||!/^[a-z0-9-]+$/.test(m.move.name)||!Array.isArray(m.version_group_details))throw Error('Invalid move source entry');
- for(const v of m.version_group_details){if(v.move_learn_method?.name!=='egg')continue;const version=v.version_group?.name;if(typeof version!=='string'||!/^[a-z0-9-]+$/.test(version))throw Error('Invalid version group');(groups[version]??=[]).push(m.move.name);}}
- for(const version of Object.keys(groups))groups[version]=[...new Set(groups[version])].sort();
- return groups;
-}
 export async function getEggMoves(id:number,identifier:string){
  if(!positive(id)||!identifier)throw Error('Load real game data first');
  const marker=document.querySelector<HTMLMetaElement>('meta[name="atlas-static-egg-moves"]');
- if(marker){staticData??=readStatic(marker.content).catch(e=>{staticData=undefined;throw e;});return {groups:eggMovesFor(await staticData,id),source:'Pinned PokéAPI CSV · '+pin.slice(0,12)};}
- if(document.querySelector('meta[name="atlas-release-profile"][content="public"]'))throw Error('Versioned egg move snapshot unavailable');
- if(!perSpecies.has(id))perSpecies.set(id,readSpecies(id,identifier).catch(e=>{perSpecies.delete(id);throw e;}));
- return {groups:await perSpecies.get(id)!,source:'Pinned PokéAPI/api-data · '+apiPin.slice(0,12)+' · source identifiers'};
+ if(marker&&!learnCache.has(id)){staticData??=readStatic(marker.content).catch(e=>{staticData=undefined;throw e;});return {groups:eggMovesFor(await staticData,id),source:'Pinned PokéAPI CSV · '+pin.slice(0,12)};}
+ const record=await getLearnset(id,identifier);const groups:Record<string,string[]>={};for(const [v,method,move] of record.rows)if(method==='egg')(groups[v]??=[]).push(move);for(const v of Object.keys(groups))groups[v]=[...new Set(groups[v])].sort((a,b)=>a.localeCompare(b,'en'));return {groups,source:record.source};
 }
 
 export type LearnRow=[string,string,string,number];
@@ -91,3 +78,7 @@ async function readLearnForm(id:number,identifier:string,marker:string|null){
  if(!validLearnRows(rows))throw Error('Invalid form source rows');return rows;
 }
 export async function getLearnset(id:number,identifier:string){if(!positive(id)||!identifier)throw Error('Load game data first');const marker=document.querySelector<HTMLMetaElement>('meta[name="atlas-static-learnsets"]')?.content||null;if(!learnCache.has(id))learnCache.set(id,readLearnForm(id,identifier,marker).catch(e=>{learnCache.delete(id);throw e;}));return {rows:await learnCache.get(id)!,source:marker?'Pinned PokéAPI CSV · '+pin.slice(0,12):'Pinned PokéAPI/api-data · '+apiPin.slice(0,12)+' · source identifiers'};}
+
+// Pinned source version_groups.csv order column.
+const versionOrder=["red-green-japan","blue-japan","red-blue","yellow","gold-silver","crystal","ruby-sapphire","emerald","colosseum","xd","firered-leafgreen","diamond-pearl","platinum","heartgold-soulsilver","black-white","black-2-white-2","x-y","omega-ruby-alpha-sapphire","sun-moon","ultra-sun-ultra-moon","lets-go-pikachu-lets-go-eevee","sword-shield","the-isle-of-armor","the-crown-tundra","brilliant-diamond-shining-pearl","legends-arceus","scarlet-violet","the-teal-mask","the-indigo-disk","legends-za","mega-dimension","champions"];
+export function sortGameVersions(values:string[]){const order=(v:string)=>{const i=versionOrder.indexOf(v);return i<0?Infinity:i;};return [...new Set(values)].sort((a,b)=>order(a)-order(b)||a.localeCompare(b));}

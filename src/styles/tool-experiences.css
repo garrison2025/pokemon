@@ -13,3 +13,5 @@
 .compare-learn-results{display:grid;gap:8px;margin-top:12px}.compare-learn-results ul{padding-inline-start:18px;max-height:380px;overflow:auto;overscroll-behavior:contain}.ranking-adjust{display:grid;gap:8px;margin-block:12px}.ranking-adjust select{max-width:100%}
 
 .attack-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.attack-chips button{min-height:44px;color:var(--element-ink,inherit);background:var(--element-bg,transparent)}.attack-chips button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px;font-weight:800}.offense-quick select{max-width:100%;margin-top:8px}.table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ranking-adjust button{min-height:44px}
+
+.compare-move-controls{display:grid;gap:8px}.compare-move-controls[hidden]{display:none}.compare-move-controls select,.compare-move-controls input{max-width:100%;min-width:0}.compare-learn-results li{overflow-wrap:anywhere}.compare-learn-results ul:focus-visible{outline:2px solid currentColor}
