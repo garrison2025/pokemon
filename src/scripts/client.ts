@@ -71,12 +71,12 @@ function showResultVisuals(){return realCatalog&&(hostedAutoCatalog()||!!documen
 function refreshLocalArt(){for(const art of result.querySelectorAll<HTMLElement>('[data-local-media-id]')){const c=creatures.find(x=>x.id===Number(art.dataset.localMediaId));if(c)applyLocalArt(art,c,art.dataset.localShiny==='true');}}
 function setupLocalMedia(){
  if(!realCatalog||!['G01','G02','G04','G05','G11'].includes(id))return;
- const panel=node('details','','local-media-panel'),summary=node('summary','Optional local character media');panel.append(summary,node('p','Choose files you have permission to use. Select a batch or a folder; use exact form IDs (1.png, 1-shiny.png, 1.ogg) or source identifiers (bulbasaur.png). A shiny folder marks its images as shiny. PNG, JPEG, WebP, GIF, MP3, OGG or WAV. No remote URLs or uploads.','fine'));
+ const panel=document.querySelector<HTMLDetailsElement>('#local-media-slot')??node('details','','local-media-panel'),summary=node('summary','Optional local character media');panel.replaceChildren();panel.append(summary,node('p','Choose files you have permission to use. Select a batch or a folder; use exact form IDs (1.png, 1-shiny.png, 1.ogg) or source identifiers (bulbasaur.png). A shiny folder marks its images as shiny. PNG, JPEG, WebP, GIF, MP3, OGG or WAV. No remote URLs or uploads.','fine'));
  const input=node('input');input.type='file';input.multiple=true;input.accept='.png,.jpg,.jpeg,.webp,.gif,.ogg,.mp3,.wav';input.setAttribute('aria-label','Choose local character media');
  const folder=node('input');folder.type='file';folder.multiple=true;folder.setAttribute('webkitdirectory','');folder.setAttribute('aria-label','Choose local media folder');
  const folderLabel=node('label','Import a media folder');folderLabel.append(folder);
  const status=node('p','No local media selected.','fine');status.setAttribute('role','status');panel.append(input,folderLabel,status);
- const select=node('select');select.setAttribute('aria-label','Quiz clue style');select.append(...['Text clues','Visual stats','Picture','Silhouette','Sound'].map(v=>new Option(v,v)));if(id==='G05'){const label=node('label','Quiz clue style');label.append(select);const chooser=node('div','','field wide');chooser.append(label,node('p','Visual stats uses an original stat chart, not character art. Picture, silhouette and sound require matching available media.','fine'));form.append(chooser);panel.append(node('p','Media rounds use default species with matching available files. At least two are required. Choose transparent-background images for silhouettes.','fine'));}
+ const select=document.querySelector<HTMLSelectElement>('#quiz-clue-style')??node('select');select.setAttribute('aria-label','Quiz clue style');select.replaceChildren(...['Text clues','Visual stats','Picture','Silhouette','Sound'].map(v=>new Option(v,v)));select.disabled=false;if(id==='G05'){panel.append(node('p','Media rounds use default species with matching available files. At least two are required. Choose transparent-background images for silhouettes.','fine'));}
  const ids=new Set(creatures.map(c=>c.id)),identifiers=new Map(creatures.filter(c=>c.identifier).map(c=>[c.identifier!,c.id]));
  let busy=false,saved=false;
  const syncMediaOptions=()=>{if(id!=='G05')return;const eligible=pool().filter(c=>c.isDefault);for(const option of select.options){if(['Text clues','Visual stats'].includes(option.value))continue;const kind:MediaKind=option.value==='Sound'?'cry':'image';const count=eligible.filter(c=>mediaUrl(c.id,kind)).length;option.disabled=count<2;option.textContent=option.value+(count<2?' · needs 2 files':' · '+count+' available');}if(select.selectedOptions[0]?.disabled)select.value='Text clues';};
@@ -92,7 +92,7 @@ function setupLocalMedia(){
  }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{input.value='';folder.value='';lock(false);}};
  input.addEventListener('change',()=>void importFiles(Array.from(input.files||[])));
  folder.addEventListener('change',()=>void importFiles(Array.from(folder.files||[])));
- form.append(panel);
+ if(!panel.isConnected)form.append(panel);
  // Tool reset does not delete an explicitly saved pack; clearing media is a separate action.
  form.addEventListener('reset',()=>{select.value='Text clues';clueKind='Text clues';queueMicrotask(syncMediaOptions);});
  lock(true);void localMedia.restore(ids).then(restored=>{saved=restored;if(restored){refreshLocalArt();syncMediaOptions();status.textContent=describe();}}).catch(()=>{status.textContent='Saved media could not be restored. Choose files or clear local media.';}).finally(()=>lock(false));

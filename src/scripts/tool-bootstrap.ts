@@ -21,7 +21,7 @@ async function start(){
   const abort=new AbortController();let optedOut=false;const msg=(s:string)=>{if(status)status.textContent=s;};
   const block=(e:Event)=>{e.preventDefault();e.stopImmediatePropagation();msg('Real game data is preparing. You can choose demo or wait for the real catalog.');};
   const choose=()=>{optedOut=true;store('atlas:demo-choice','true');abort.abort();};
-  form?.addEventListener('submit',block,true);demo?.addEventListener('click',choose);if(demo)demo.hidden=false;if(load){load.disabled=true;load.textContent='Loading game data…';}if(mode)mode.textContent='Preparing real Pokémon data';if(help)help.textContent='First visit only. Data is cached locally after loading.';msg('Preparing source files…');
+  form?.addEventListener('submit',block,true);demo?.addEventListener('click',choose);if(demo)demo.hidden=false;if(load){load.disabled=true;load.hidden=true;load.textContent='Loading game data…';}if(mode)mode.textContent='Preparing real Pokémon data';if(help)help.textContent='First visit only · Saved on this device';msg('Preparing source files…');
   try{
    const {loadBrowserCatalog}=await import('../data/catalog-browser-loader');
    const text=await Promise.race([loadBrowserCatalog((n,total)=>{if(!optedOut)msg('Prepared '+n+' of '+total+' source items…');},abort.signal),new Promise<string>((_,reject)=>abort.signal.addEventListener('abort',()=>reject(Error('Demo selected')),{once:true}))]);
@@ -31,7 +31,7 @@ async function start(){
    // Do not automatically start a second full download on a failed first visit.
    if(main)main.dataset.catalogStartupFailed='true';
    msg(optedOut?'Demo selected.':'Could not load game data. Retry or choose demo.');
-  }finally{form?.removeEventListener('submit',block,true);demo?.removeEventListener('click',choose);if(load){load.disabled=false;load.textContent='Load real Pokémon data';}}
+  }finally{form?.removeEventListener('submit',block,true);demo?.removeEventListener('click',choose);if(load){load.disabled=false;load.hidden=false;load.textContent='Load real Pokémon data';}}
  }
  await import('./client');
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-init-submit]'))button.disabled=false;
