@@ -31,7 +31,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
@@ -62,7 +62,7 @@ jobs:
       candidate: ${{ steps.prepare.outputs.candidate }}
       base: ${{ steps.prepare.outputs.base }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 1
@@ -120,7 +120,7 @@ jobs:
       CANDIDATE: ${{ needs.inspect.outputs.candidate }}
       BASE: ${{ needs.inspect.outputs.base }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.inspect.outputs.candidate }}
           fetch-depth: 0
@@ -178,7 +178,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Record actionable failure without exposing credentials
@@ -197,7 +197,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Close exact outstanding maintenance incident after verified recovery
