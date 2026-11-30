@@ -107,6 +107,18 @@ jobs:
           node tests/static-catalog-browser.mjs
           node tests/public-candidate-browser.mjs
           test ! -d dist/data
+      - name: Mobile Lighthouse and dynamic accessibility lab
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-audit"
+          npm install --prefix "$RUNNER_TEMP/atlas-audit" --no-save --package-lock=false --no-audit --no-fund lighthouse@12.8.2 axe-core@4.10.3
+          ATLAS_AUDIT_ROOT="$RUNNER_TEMP/atlas-audit" node tests/final-mobile-lab.mjs
+          git diff --exit-code -- package.json package-lock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-mobile-lab
+          path: qa-output/final-mobile-lab.json
+          if-no-files-found: warn
       - name: Remove isolated static review (never upload)
         if: always()
         run: rm -rf .private-static-review

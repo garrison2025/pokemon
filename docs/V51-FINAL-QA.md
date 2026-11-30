@@ -1,0 +1,5 @@
+# V51 final usability and lab evidence
+
+Scope remains 13 routes, domain deferred, original statistical visuals and optional reviewed/local media only. Ranking snapshots now retain validated form settings; old snapshots and ranking URLs are accepted. Blank guesses do not count unless the user explicitly skips. Offensive quick choices use the same pure type engine; recorded coverage is current default-species typing, not a version-specific legal roster. Learnset comparison uses the pinned CSV version-group order, per-form failures, targeted retries and shared preview JSON promises. Static review uses a compact egg index on first egg-only request; a loaded complete learnset may supply its egg subset.
+
+The final mobile lab records raw Lighthouse scores including intentional noindex penalties. It does not claim indexability, physical mobile testing, field CWV or WCAG certification. Dynamic axe results and cold/warm real-data lab timing are uploaded as a metrics-only artifact. Actual rights and production release remain gated.
