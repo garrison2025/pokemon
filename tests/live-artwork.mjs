@@ -15,7 +15,7 @@ try{
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   const ctx=await browser.newContext({viewport});const page=await ctx.newPage();const errors=[],art=[];let catalogRequests=0;
   page.on('pageerror',e=>errors.push(e.message));
-  page.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))catalogRequests++;if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))art.push(r.url());});
+  ctx.on('request',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/pokeapi/'))catalogRequests++;if(r.url().startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/'))art.push(r.url());});
   const initial=await page.goto(origin+'/?count=3&team=1,25,150&catalog='+catalogVersion,{waitUntil:'domcontentloaded'});assert.match(initial.headers()['x-robots-tag']||'',/noindex/i);
   await page.waitForFunction(()=>document.querySelectorAll('#result .result-card').length===3,null,{timeout:180000});
   assert.deepEqual(await page.locator('#result .result-card strong').allTextContents(),['Bulbasaur','Pikachu','Mewtwo']);

@@ -1,6 +1,8 @@
 import {coverage} from '../data/catalog-version.mjs';
+import {needsAutoCatalog,requiresCatalogForMode} from '../config/catalog-load-policy.mjs';
+import {knownRealCatalog} from '../data/catalog';
 import {siteBrand} from '../config/site-brand.mjs';
-import {browserCatalog,realCatalog,creatures,browserCatalogStorage,validSnapshot,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,hostedAutoCatalog,cleanCatalogCaches} from '../data/catalog';
+import {browserCatalog,realCatalog,creatures,browserCatalogStorage,staticCatalogPath,activeCatalogStorage,demoChosen,downloadStaticCatalog,catalogWrite,catalogRemove,chooseDemo,hostedPreviewCatalog,hostedAutoCatalog,cleanCatalogCaches} from '../data/catalog';
 import {historicalBaseStat} from '../lib/competitor-core';
 import {fields} from '../config/fields';
 const main=document.querySelector<HTMLElement>('main[data-tool]');
@@ -39,9 +41,10 @@ const publicRelease=document.querySelector<HTMLMetaElement>('meta[name="atlas-re
 const hosted=hostedAutoCatalog()&&!staticPath;
 const sharedDemo=new URLSearchParams(location.search).get('catalog')==='fixture-v1';
 const autoStatic=!!staticPath&&!realCatalog&&!demoChosen()&&!sharedDemo;
-const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo;
+const autoHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo&&needsAutoCatalog(id,knownRealCatalog(new URLSearchParams(location.search).get('catalog')));
+const optionalHosted=hosted&&!realCatalog&&!demoChosen()&&!sharedDemo&&!autoHosted;
 if(hosted){
- const note=document.querySelector('.catalog-source-note p');if(note)note.textContent='This site automatically loads pinned game data into browser storage. Original stat profiles are used instead of official character artwork. Choose demo to opt out.';
+ const note=document.querySelector('.catalog-source-note p');if(note)note.textContent='Species-based tools automatically load pinned game data; other tools load it only on request. Original stat profiles replace official artwork. Choose demo to opt out.';
 }
 if(hostedPreviewCatalog()&&siteBrand.confirmedOrigin){
  const anchor=document.querySelector('#catalog-disclosure');
@@ -52,7 +55,7 @@ if(hostedPreviewCatalog()&&siteBrand.confirmedOrigin){
   note.append(link,document.createTextNode(' · Saved history stays on this domain. Export or copy important results before switching.'));anchor.after(note);
  }
 }
-if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':'Demo selected or shared demo link. Real data is available on request.';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
+if(hosted&&!realCatalog){if(help)help.textContent=autoHosted?'Loading real game data from the pinned community source. Choose demo to cancel.':optionalHosted?'Basic tools are ready now. Load game data only for species-based features.':'Demo selected or shared demo link. Real data is available on request.';if(mode&&optionalHosted)mode.textContent='Ready · optional Pokémon catalog';if(clear)clear.hidden=!autoHosted;if(load)load.textContent='Load real Pokémon data';}
 let loadingCatalog=false;
 if(staticPath){
  if(publicRelease&&realCatalog){const disclosure=document.querySelector('#catalog-disclosure span:not(.preview-dot)');if(disclosure)disclosure.textContent='Versioned game data · No official artwork';}
@@ -68,7 +71,7 @@ async function activateCatalog(automatic=false){
  try{
   let text:string;
   if(staticPath){text=await downloadStaticCatalog(staticPath);}
-  else{const {loadCatalog}=await import('../data/catalog-source.mjs');const {default:localLicense}=await import('../../public/notices/pokeapi-license.txt?raw');const snapshot=await loadCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'),{localLicense});if(!validSnapshot(snapshot))throw Error('Unexpected catalog schema');text=JSON.stringify(snapshot);}
+  else{const {loadBrowserCatalog}=await import('../data/catalog-browser-loader');text=await loadBrowserCatalog((n,total)=>msg('Prepared '+n+' of '+total+' source items…'));}
   if(automatic&&demoChosen()){msg('Demo selected. Real game data remains available.');return;}
   const storage=catalogWrite(activeCatalogStorage(),text);if(!storage)throw Error('Browser storage is unavailable. Real catalog requires temporary tab storage; demo and manual calculators still work');
   cleanCatalogCaches();catalogRemove('atlas:demo-choice');
@@ -78,6 +81,9 @@ async function activateCatalog(automatic=false){
 }
 load?.addEventListener('click',()=>void activateCatalog());
 clear?.addEventListener('click',()=>{catalogRemove(activeCatalogStorage());if(!staticPath)catalogRemove(browserCatalogStorage);chooseDemo();location.reload();});
+if(optionalHosted){
+ form?.addEventListener('submit',e=>{if(demoChosen())return;const value=(name:string)=>(form.elements.namedItem(name) as HTMLSelectElement|null)?.value||'';if(requiresCatalogForMode(id,id==='G07'?value('typeMode'):value('mode'),value('wheelSource'))){e.preventDefault();e.stopImmediatePropagation();msg('This mode requires real Pokémon data. Select Load real Pokémon data above.');document.querySelector('#catalog-control-actions')?.scrollIntoView({block:'nearest'});load?.focus();}},true);
+}
 if(autoStatic||autoHosted){
  form?.addEventListener('submit',e=>{if(loadingCatalog&&!demoChosen()){e.preventDefault();e.stopImmediatePropagation();msg('Real game data is loading. Choose demo to use the manual preview, or retry if loading fails.');}},true);
  void activateCatalog(true);
