@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "engines": {
-    "node": ">=22 <23"
+    "node": ">=22.23.4 <23"
   },
   "scripts": {
     "dev": "astro dev",
@@ -25,10 +25,10 @@
     "release:commercial-readiness": "node scripts/commercial-readiness.mjs"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "7.4.13"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "0.9.12",
     "typescript": "^5.7.3"
   }
 }
