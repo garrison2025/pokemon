@@ -30,3 +30,6 @@
 .comparison-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;margin:0 0 12px}.comparison-media-card{min-width:0;text-align:center;overflow-wrap:anywhere}.comparison-media-card .creature-art,.wheel-media-result .creature-art{position:relative;height:126px;overflow:hidden;border-radius:12px}.wheel-media-result{max-width:210px;margin:8px auto}.comparison-media-card strong{display:block;margin:6px 0}.comparison-media-card .fixture-mark,.wheel-media-result .fixture-mark{z-index:1}
 
 .quiz-clue .quiz-stat-visual{display:block;width:min(100%,280px);height:auto;max-height:210px;margin:12px auto;color:var(--accent);overflow:visible}.quiz-clue .quiz-stat-visual text{fill:var(--ink)}
+
+/* Numerical clues work without artwork, network requests, or guessing the character likeness. */
+.quiz-clue .quiz-stat-visual{width:min(100%,240px);max-height:180px;margin:8px auto;aspect-ratio:4/3}.quiz-clue .profile-grid{opacity:.8}
