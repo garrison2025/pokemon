@@ -64,7 +64,7 @@ export async function assembleHostedIndex(root){
  assert.ok(headers.includes("script-src 'self'")&&headers.includes("frame-ancestors 'none'"));await writeFile(join(root,'_headers'),headers);
  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexPaths.map(p=>'  <url><loc>'+new URL(p,indexPolicy.origin).href+'</loc></url>').join('\n')+'\n</urlset>\n';
  assertHostedSitemap(xml,indexPaths);await writeFile(join(root,'sitemap.xml'),xml,{flag:'wx'});
- await writeFile(join(root,'robots.txt'),'User-agent: *\nDisallow:\nSitemap: '+indexPolicy.origin+'/sitemap.xml\n');
+ await writeFile(join(root,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+indexPolicy.origin+'/sitemap.xml\n');
  await writeFile(join(root,'build-info.json'),JSON.stringify(next,null,2)+'\n');
  console.log('Indexed reference metadata assembled: '+toolPaths.length+' tools + '+supportPaths.length+' support pages; legacy/preview noindex via host headers; ads off.');
  return next;

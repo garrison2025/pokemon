@@ -24,7 +24,7 @@ try{
   const html=await read(join(path,'index.html'));assertHostedIndexPage(info,indexPolicy.origin,path,'',html);assertHostedIndexPage(info,'https://pokemon-5nj.pages.dev',path,'noindex',html);
   if(toolPaths.includes(path)){const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];assert.equal(graph.find(x=>x['@type']==='WebPage').url,indexPolicy.origin+path);assert.equal(graph.find(x=>x['@type']==='WebApplication').url,indexPolicy.origin+path);}
  }
- assertHostedSitemap(await read('sitemap.xml'),indexPaths);assert.match(await read('robots.txt'),/Sitemap: https:\/\/critterslate\.com\/sitemap\.xml/);
+ assertHostedSitemap(await read('sitemap.xml'),indexPaths);assert.equal(await read('robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: https://critterslate.com/sitemap.xml\n');
  assert.match(await read('404.html'),/noindex/);
  await assert.rejects(access(join(stage,'data')));await assert.rejects(access(join(stage,'ads.txt')));
  assert.equal(await readFile('dist/build-info.json','utf8'),before);await assert.rejects(access('dist/sitemap.xml'));
