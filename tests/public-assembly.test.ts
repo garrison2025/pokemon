@@ -42,3 +42,10 @@ test('production schema uses canonical origin and visible two-item breadcrumb on
  assert.equal(data['@graph'][0].name,siteBrand.name);assert.equal(data['@graph'][1].url,path);assert.equal(data['@graph'][3].itemListElement[1].item,path);assert.match(out,/aria-label="Breadcrumb"/);assert.match(out,/aria-current="page">Type calculator/);
  assert.doesNotMatch(publicSeoGraph(sample,{canonical:'https://example.test/'}),/BreadcrumbList/);
 });
+
+
+test('public privacy profile rewrites only data path paragraphs and keeps other protections',()=>{
+ const source=readFileSync('src/pages/privacy.astro','utf8');
+ const out=publicSupportHtml(source,'privacy','https://example.test','contact@example.test');
+ assert.match(out,/This website has no analytics, ads or accounts/);assert.match(out,/versioned main-series catalog loads from this website/);assert.match(out,/Evolution conditions, egg moves and selected form learnsets are requested from this website/);assert.match(out,/Optional local media files are never uploaded/);assert.match(out,/child-directed treatment/);assert.match(out,/Share links can contain/);assert.doesNotMatch(out,/automatically requests 17 pinned/);assert.throws(()=>publicSupportHtml(source.replace('id="catalog-network-policy"','id="wrong"'),'privacy','https://example.test','contact@example.test'));
+});
