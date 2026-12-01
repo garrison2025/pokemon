@@ -31,7 +31,7 @@ export async function assemblePublicCandidate({decision,review,stage}){
  const {xml}=draftMetadata(decision.plan);
  await writeFile(join(stage,'sitemap.xml'),xml);
  // Keep non-indexable HTML crawlable so crawlers can observe its noindex directive.
- await writeFile(join(stage,'robots.txt'),'User-agent: *\nDisallow:\n'+(decision.plan.indexable.length?'Sitemap: '+decision.origin+'/sitemap.xml\n':''));
+ await writeFile(join(stage,'robots.txt'),'User-agent: *\nAllow: /\n'+(decision.plan.indexable.length?'\nSitemap: '+decision.origin+'/sitemap.xml\n':''));
  const info=JSON.parse(await readFile(join(stage,'build-info.json'),'utf8'));
  await writeFile(join(stage,'build-info.json'),JSON.stringify({...info,profile:'public',origin:decision.origin,indexing:decision.plan.indexable.length>0,ads:false,catalogSha256:data.sha256,evolutionSha256:data.evolution.sha256,eggMoveSha256:data.eggMoves.sha256,learnsetSha256:data.learnsets.sha256},null,2)+'\n');
 
